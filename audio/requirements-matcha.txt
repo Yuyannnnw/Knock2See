@@ -1,0 +1,8 @@
+# Tested project environment. Install the CPU wheels first when appropriate:
+# pip install torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+torch==2.8.0
+torchaudio==2.8.0
+torchaudio-augmentations==0.2.4
+numpy==2.0.2
+soundfile==0.13.1
+# Shared libsox.so must also be available to the dynamic linker.

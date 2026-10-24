@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "impact-audio-teacher"
+version = "0.1.0"
+description = "A lightweight impact-sound material classifier"
+requires-python = ">=3.9"
+dependencies = [
+  "numpy>=1.23",
+  "soundfile>=0.12",
+  "torch>=2.1",
+  "torchaudio>=2.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+matcha = ["torchaudio-augmentations==0.2.4", "torchaudio>=2.1,<2.9"]
+
+[project.scripts]
+train-audio-teacher = "audio_teacher.train:main"
+predict-audio-teacher = "audio_teacher.predict:main"
+
+[tool.setuptools.packages.find]
+include = ["audio_teacher*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+

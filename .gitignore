@@ -1,0 +1,24 @@
+# Virtual environments
+.venv/
+venv/
+
+# Python cache and package metadata
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Test and coverage output
+.coverage
+htmlcov/
+
+# Trained models and generated metrics
+artifacts/
+
+# Local editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+
