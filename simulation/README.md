@@ -97,6 +97,7 @@ On macOS, the passive viewer requires `mjpython` instead of `python`.
 2. Connect knocks to the [frozen audio teacher](../audio/README.md), saving clip IDs and probabilities.
 3. Add sorting bins and VLM skill dispatch with explicit manual/policy control ownership.
 4. Add varied visual assets and held-out objects for training and evaluation.
+   Procedural cups in four materials: [cups/README.md](cups/README.md).
 
 The planned sampler draws from the struck material's [RealImpact recordings](../audio/data/realimpact/README.md).
 That pool includes teacher training clips; use separate evaluation pools for
