@@ -1,4 +1,0 @@
-# Optional dependencies for --augmentation full (not needed for the saved teacher).
--r requirements.txt
-torchaudio-augmentations==0.2.4
-# Shared libsox.so must also be available to the dynamic linker.

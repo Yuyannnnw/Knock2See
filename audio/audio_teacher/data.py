@@ -8,7 +8,7 @@ import torch
 import soundfile as sf
 from torch.utils.data import Dataset
 
-from .audio import LightAugmentation, build_matcha_augmentation, prepare_waveform
+from .audio import LightAugmentation, prepare_waveform
 from .config import AudioConfig, MATERIAL_CLASSES
 
 
@@ -19,7 +19,7 @@ class AudioExample:
 
 
 def _candidate_dirs(root: Path, class_name: str, split: str) -> tuple[Path, Path]:
-    # Matcha uses <root>/<class>/<split>; <root>/<split>/<class> is also common.
+    # Support both <root>/<class>/<split> and <root>/<split>/<class> layouts.
     return root / class_name / split, root / split / class_name
 
 
@@ -80,16 +80,15 @@ class ImpactAudioDataset(Dataset[tuple[torch.Tensor, int]]):
         training: bool = False,
         augment: bool = False,
         cache_audio: bool = False,
-        augmentation_mode: str = "full",
+        augmentation_mode: str = "light",
     ) -> None:
         self.examples = list(examples)
         self.audio_config = audio_config
         self.training = training
         self.augment = augment
-        if augmentation_mode not in ("full", "light", "none"):
-            raise ValueError("augmentation_mode must be full, light, or none")
-        self.augmentation = (LightAugmentation() if augmentation_mode == "light"
-                             else build_matcha_augmentation(audio_config)) if augment and augmentation_mode != "none" else None
+        if augmentation_mode not in ("light", "none"):
+            raise ValueError("augmentation_mode must be light or none")
+        self.augmentation = LightAugmentation() if augment and augmentation_mode == "light" else None
         self.audio_cache = None
         if cache_audio:
             self.audio_cache = []

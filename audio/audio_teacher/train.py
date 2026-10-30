@@ -1,4 +1,4 @@
-"""Train the Matcha CNN with resampling and validation-based model selection."""
+"""Train the impact CNN with resampling and validation-based model selection."""
 from __future__ import annotations
 
 import argparse
@@ -53,7 +53,7 @@ def run_epoch(model, loader, loss_fn, device, optimizer=None) -> EpochMetrics:
             current = torch.bincount((labels * classes + logits.argmax(1)).detach().cpu(),
                                      minlength=classes * classes).reshape(classes, classes)
             confusion = current if confusion is None else confusion + current
-    # Released Matcha selects by the unweighted mean of batch losses.
+    # Report the unweighted mean of batch losses.
     tp = confusion.diag().float()
     recall = tp / confusion.sum(1).clamp_min(1)
     f1 = 2 * tp / (confusion.sum(0) + confusion.sum(1)).clamp_min(1)
@@ -215,7 +215,7 @@ def build_parser():
     parser.add_argument("--peak-target", type=float, default=0.5)
     parser.add_argument("--crop-mode", choices=("onset", "random_early"), default="onset",
                         help="Preserve the pre-aligned impact at sample 0; random_early randomly offsets training crops")
-    parser.add_argument("--augmentation", choices=("light", "full", "none"), default="light")
+    parser.add_argument("--augmentation", choices=("light", "none"), default="light")
     parser.add_argument("--selection-metric", choices=("macro_f1", "loss"), default="loss",
                         help="macro_f1 maximizes validation F1 with loss as tie-breaker")
     parser.add_argument("--scheduler", choices=("plateau", "none"), default="plateau")
@@ -229,7 +229,7 @@ def build_parser():
     parser.add_argument("--seed", type=int, default=7)
     parser.add_argument("--num-workers", type=int, default=0)
     parser.add_argument("--device")
-    parser.add_argument("--no-augment", action="store_true", help="Ablation only; differs from released training")
+    parser.add_argument("--no-augment", action="store_true", help="Disable training augmentation")
     parser.add_argument("--calibrate", action=argparse.BooleanOptionalAction, default=True,
                         help="Fit temperature on validation predictions (default: enabled)")
     return parser

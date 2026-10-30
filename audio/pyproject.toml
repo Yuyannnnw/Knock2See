@@ -16,7 +16,6 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=7"]
-matcha = ["torchaudio-augmentations==0.2.4", "torchaudio>=2.1,<2.9"]
 
 [project.scripts]
 train-audio-teacher = "audio_teacher.train:main"

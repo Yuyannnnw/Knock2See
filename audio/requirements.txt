@@ -1,4 +1,4 @@
-# Core environment for the retained teacher; full augmentation is optional.
+# Core environment for the audio teacher.
 torch==2.8.0
 torchaudio==2.8.0
 numpy==2.0.2

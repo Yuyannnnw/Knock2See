@@ -74,7 +74,7 @@ they are not independent objects or strikes. Validation and test each contain
 one object per material, with no objects shared across splits. These are project
 development splits, not an official RealImpact benchmark. Full-pool performance
 includes training clips and describes the simulator's recording pool; it does
-not establish generalization to new objects, arbitrary microphones, or Matcha.
+not establish generalization to new objects or arbitrary microphones.
 
 ## Citation
 

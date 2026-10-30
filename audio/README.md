@@ -10,7 +10,7 @@ The intended simulator first chooses a material, samples a recording uniformly
 from that material's 2,000 RealImpact clips, and uses that clip's probability
 vector. Ceramic/glass ambiguity is acceptable. The full-pool audit measures this
 fixed-database use case and includes training recordings; it is not an unseen-object
-benchmark. Matcha is retained as a small external comparison dataset.
+benchmark.
 
 ## Layout
 
@@ -19,11 +19,9 @@ audio/
 ├── README.md
 ├── pyproject.toml
 ├── requirements.txt                 # tested core package versions
-├── requirements-matcha.txt          # optional full augmentation
 ├── audio_teacher/                  # model, preprocessing, inference and tools
 ├── data/
-│   ├── realimpact/                  # 8,000 active WAVs, manifests and citation
-│   └── matcha/                     # 79 original stereo WAVs
+│   └── realimpact/                  # 8,000 active WAVs, manifests and citation
 └── artifacts/
     ├── README.md
     ├── audio_teacher.pt
@@ -52,9 +50,8 @@ python3 -m venv .venv
 ```
 
 The tested core uses PyTorch/TorchAudio 2.8.0, NumPy 2.0.2, and SoundFile 0.13.1.
-Inference and default light augmentation need no SoX augmentation package.
-`--augmentation full` additionally needs `requirements-matcha.txt` and the shared
-`libsox.so` library. Keep torch and torchaudio versions aligned.
+Keep torch and torchaudio versions aligned. Training supports light augmentation
+or no augmentation; no additional augmentation package is required.
 
 ## Predict a recording
 
@@ -75,7 +72,7 @@ Python API:
 from audio_teacher import AudioTeacher
 
 teacher = AudioTeacher.from_checkpoint("artifacts/audio_teacher.pt", device="cpu")
-prediction = teacher.predict("data/matcha/ceramic/test/Clip_1.wav")
+prediction = teacher.predict("data/realimpact/ceramic/test/78_CeramicCup_row_000000.wav")
 print(prediction.probabilities)
 # Arrays are supported too: teacher.predict(samples, sample_rate=48000)
 ```
@@ -114,16 +111,6 @@ It verifies exactly 8,000 active recordings, unique waveform hashes, the
 1,600/200/200 per-material split quotas, object separation, and agreement between
 batch inference and the single-clip API. Backup folders are not sampled.
 
-For an external Matcha check:
-
-```bash
-.venv/bin/python -m audio_teacher.evaluate --data-root data/matcha --split test
-```
-
-Matcha audio differs from the processed RealImpact signals. The retained teacher
-performed poorly on Matcha ceramic/glass; it is intended for the fixed RealImpact
-pool, not arbitrary microphone recordings.
-
 ## Training and selected checkpoint
 
 To repeat the selected configuration into a new checkpoint:
@@ -141,8 +128,7 @@ To repeat the selected configuration into a new checkpoint:
 Training refuses to overwrite an existing checkpoint or its metrics file.
 The default output is `artifacts/audio_teacher.pt`, so use a new output name
 when the selected model is already installed. `--skip-test` leaves test evaluation
-to a separate command. Matcha has no validation directory, so training on Matcha
-uses a seeded, class-stratified recording split from its training files.
+to a separate command.
 
 The retained run used Adam, batch size 8, learning rate 0.0003, light augmentation,
 and a ReduceLROnPlateau scheduler (factor 0.5, patience 5). Training stopped after
@@ -182,7 +168,7 @@ splits and calibrated outputs do not establish broad generalization.
 
 | Module | Purpose |
 |---|---|
-| `config.py`, `model.py` | Serialized audio/model settings and Matcha CNN |
+| `config.py`, `model.py` | Serialized audio/model settings and impact CNN |
 | `audio.py`, `data.py` | Waveform preprocessing, augmentation and loading |
 | `inference.py`, `predict.py` | Frozen API and single-WAV command |
 | `train.py` | Training, checkpoint selection and temperature fitting |
@@ -190,6 +176,5 @@ splits and calibrated outputs do not establish broad generalization.
 | `distributions.py` | Probability summaries, CSV and HTML report |
 | `audit_database.py` | Complete recording-pool integrity audit and evaluation reports |
 
-See [data/README.md](data/README.md) for the retained datasets,
-[RealImpact documentation](data/realimpact/README.md) for provenance and split
+See [RealImpact documentation](data/realimpact/README.md) for provenance and split
 details, and [artifacts/README.md](artifacts/README.md) for saved output semantics.
