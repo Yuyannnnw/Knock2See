@@ -1,0 +1,71 @@
+{
+  "count": 800,
+  "correct": 658,
+  "accuracy": 0.8224999904632568,
+  "nll": 0.38684776425361633,
+  "macro_f1": 0.7981557250022888,
+  "classes": [
+    "ceramic",
+    "glass",
+    "metal",
+    "plastic"
+  ],
+  "confusion_matrix": [
+    [
+      60,
+      140,
+      0,
+      0
+    ],
+    [
+      0,
+      198,
+      0,
+      2
+    ],
+    [
+      0,
+      0,
+      200,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      200
+    ]
+  ],
+  "per_class": {
+    "ceramic": {
+      "precision": 1.0,
+      "recall": 0.30000001192092896,
+      "f1": 0.4615384638309479,
+      "support": 200
+    },
+    "glass": {
+      "precision": 0.5857987999916077,
+      "recall": 0.9900000095367432,
+      "f1": 0.7360594868659973,
+      "support": 200
+    },
+    "metal": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 200
+    },
+    "plastic": {
+      "precision": 0.9900990128517151,
+      "recall": 1.0,
+      "f1": 0.9950248599052429,
+      "support": 200
+    }
+  },
+  "mean_confidence": 0.7587323188781738,
+  "mean_entropy": 0.667438805103302,
+  "split": "test",
+  "seed": 7,
+  "preprocessing": "project",
+  "test_used_for_selection": false
+}

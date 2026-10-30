@@ -1,2 +1,6 @@
--r requirements-matcha.txt
+# Core environment for the retained teacher; full augmentation is optional.
+torch==2.8.0
+torchaudio==2.8.0
+numpy==2.0.2
+soundfile==0.13.1
 

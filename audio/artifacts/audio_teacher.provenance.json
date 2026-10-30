@@ -1,0 +1,12 @@
+{
+  "checkpoint": "artifacts/audio_teacher.pt",
+  "checkpoint_sha256": "835747884d8bb3077dc4d9a9088fbad68cea0afec067e6d775aa4ca4265a35aa",
+  "original_checkpoint_name": "audio_teacher_v5_soft.pt",
+  "original_checkpoint_sha256": "a715ad0bd730fc003347149ad32816ff6d3c3d6ab0212f0e828b470616bbb2c1",
+  "original_dataset_name": "realimpact_v5",
+  "dataset": "data/realimpact",
+  "metadata_changes": "Renamed stored training paths and output path; no retraining.",
+  "weights_bitwise_equal": true,
+  "configuration_and_temperature_unchanged": true,
+  "all_8000_waveform_hashes_preserved": true
+}

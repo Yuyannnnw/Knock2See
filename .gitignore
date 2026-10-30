@@ -13,9 +13,7 @@ dist/
 # Test and coverage output
 .coverage
 htmlcov/
-
-# Trained models and generated metrics
-artifacts/
+/audio/tests/
 
 # Local editor and operating-system files
 .vscode/

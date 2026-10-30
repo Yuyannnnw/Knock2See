@@ -39,13 +39,37 @@ def prepare_waveform(source: WaveformInput, config: AudioConfig, *,
         raise ValueError("Waveform must be nonempty and finite")
     if sample_rate != config.sample_rate:
         waveform = AF.resample(waveform, sample_rate, config.sample_rate)
-    start = random.randint(0, waveform.numel() // 10) if training else 0
+    start = random.randint(0, waveform.numel() // 10) if training and config.crop_mode == "random_early" else 0
     waveform = waveform[start:start + config.num_samples]
-    return F.pad(waveform, (0, config.num_samples - waveform.numel()))
+    waveform = F.pad(waveform, (0, config.num_samples - waveform.numel()))
+    if config.normalization == "peak":
+        waveform = waveform * (config.peak_target / waveform.abs().max().clamp_min(1e-8))
+    return waveform
+
+
+class LinearGain(torch.nn.Module):
+    """The same random dB gain range as Matcha, without Vol's hard clipping."""
+    def forward(self, waveform):
+        gain_db = random.uniform(-20.0, -1.0)
+        return waveform * (10.0 ** (gain_db / 20.0))
+
+
+class LightAugmentation(torch.nn.Module):
+    """Onset-preserving polarity, linear gain, and moderate relative noise."""
+    def forward(self, waveform):
+        if random.random() < 0.5:
+            waveform = -waveform
+        if random.random() < 0.5:
+            waveform = LinearGain()(waveform)
+        if random.random() < 0.3:
+            rms = waveform.square().mean().sqrt()
+            noise_rms = rms / (10 ** (random.uniform(20., 35.) / 20.))
+            waveform = waveform + torch.randn_like(waveform) * noise_rms
+        return waveform
 
 
 def build_matcha_augmentation(config: AudioConfig):
-    """Original transform list and probabilities from Sound/sound_module.py."""
+    """Matcha effects; onset mode omits the onset-destroying resized crop."""
     try:
         from torchaudio_augmentations import (
             Compose, RandomResizedCrop, RandomApply, PolarityInversion,
@@ -55,14 +79,14 @@ def build_matcha_augmentation(config: AudioConfig):
         raise RuntimeError(
             "Matcha augmentation requires torchaudio-augmentations==0.2.4, "
             "torchaudio<2.9 and shared libsox.so. Install the [matcha] extra "
-            "and the SoX development library. --no-augment is an ablation only."
+            "and the SoX development library, or select --augmentation light."
         ) from exc
     rate, size = config.sample_rate, config.num_samples
-    return Compose(transforms=[
-        RandomResizedCrop(n_samples=size),
+    transforms = [] if config.crop_mode == "onset" else [RandomResizedCrop(n_samples=size)]
+    return Compose(transforms=transforms + [
         RandomApply([PolarityInversion()], p=0.8),
         RandomApply([Noise(min_snr=0.3, max_snr=0.5)], p=0.3),
-        RandomApply([Gain()], p=0.2),
+        RandomApply([LinearGain() if config.normalization == "peak" else Gain()], p=0.2),
         RandomApply([HighLowPass(sample_rate=rate)], p=0.8),
         RandomApply([Delay(sample_rate=rate)], p=0.5),
         RandomApply([PitchShift(n_samples=size, sample_rate=rate)], p=0.4),

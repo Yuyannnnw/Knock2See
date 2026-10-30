@@ -41,8 +41,8 @@ def evaluate_model(model, loader, device, classes, temperature=1.0):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--checkpoint", type=Path, required=True)
-    parser.add_argument("--data-root", type=Path, default=Path("data/matcha"))
+    parser.add_argument("--checkpoint", type=Path, default=Path("artifacts/audio_teacher.pt"))
+    parser.add_argument("--data-root", type=Path, default=Path("data/realimpact"))
     parser.add_argument("--split", default="test")
     parser.add_argument("--batch-size", type=int, default=8)
     parser.add_argument("--seed", type=int, default=7)

@@ -19,8 +19,12 @@ Counts:
 
 All files are stereo. Seventy use a 48,000 Hz sample rate and nine use 44,100 Hz.
 The audio teacher selects channel 0 and resamples to 22,050 Hz before producing
-one-second inputs. See the root README for training and evaluation instructions.
+one-second inputs. See the [audio guide](../../README.md) for training and
+evaluation instructions. The retained `artifacts/audio_teacher.pt` was trained
+on RealImpact, not Matcha. These 79 recordings are an external comparison;
+they are not included in the RealImpact simulator recording pool.
 
-This dataset is very small and imbalanced. Use it to establish the pipeline, not
-as evidence that the teacher will generalize to new objects or simulated audio.
+This dataset is very small and imbalanced. The selected teacher performs poorly
+on its ceramic/glass recordings. Use it to inspect the recording-domain mismatch,
+not as evidence that the teacher generalizes to new objects or simulated audio.
 

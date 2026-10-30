@@ -17,10 +17,19 @@ class AudioConfig:
     f_min: float = 0.0
     f_max: float | None = None
     preprocessing: str = "project"
+    normalization: str = "none"
+    peak_target: float = 0.5
+    crop_mode: str = "random_early"
 
     def __post_init__(self):
         if self.preprocessing != "project":
             raise ValueError("Only project preprocessing is supported")
+        if self.normalization not in ("none", "peak"):
+            raise ValueError("normalization must be none or peak")
+        if not 0 < self.peak_target <= 1:
+            raise ValueError("peak_target must be in (0, 1]")
+        if self.crop_mode not in ("random_early", "onset"):
+            raise ValueError("crop_mode must be random_early or onset")
 
     @property
     def num_samples(self) -> int:

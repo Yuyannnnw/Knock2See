@@ -1,0 +1,7742 @@
+{
+  "100_Frisbee": {
+    "material": "plastic",
+    "split": "test",
+    "count": 200,
+    "classes": [
+      "ceramic",
+      "glass",
+      "metal",
+      "plastic"
+    ],
+    "top1_accuracy": 1.0,
+    "top2_accuracy": 1.0,
+    "nll": 0.04951818160896366,
+    "brier_score_sum_over_classes": 0.0032635818002431645,
+    "mean_probability_matrix": [
+      null,
+      null,
+      null,
+      [
+        0.01979731680406575,
+        0.012069405840156375,
+        0.016395075810309488,
+        0.9517382015454683
+      ]
+    ],
+    "per_true_material": {
+      "ceramic": {
+        "count": 0
+      },
+      "glass": {
+        "count": 0
+      },
+      "metal": {
+        "count": 0
+      },
+      "plastic": {
+        "count": 200,
+        "mean_probabilities": {
+          "ceramic": 0.01979731680406575,
+          "glass": 0.012069405840156375,
+          "metal": 0.016395075810309488,
+          "plastic": 0.9517382015454683
+        },
+        "std_probabilities": {
+          "ceramic": 0.0038509070112354043,
+          "glass": 0.0029542960453563696,
+          "metal": 0.003065875381122247,
+          "plastic": 0.009747863745007456
+        },
+        "top1_accuracy": 1.0,
+        "top2_accuracy": 1.0,
+        "mean_true_probability": 0.9517382015454683,
+        "true_probability_quantiles": {
+          "p05": 0.9343196852723306,
+          "p25": 0.9471087375143623,
+          "p50": 0.953043841481128,
+          "p75": 0.9579167071243766,
+          "p95": 0.9647565402772664
+        },
+        "true_class_rank_counts": {
+          "1": 200,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "second_choice_counts": {
+          "ceramic": 200,
+          "glass": 0,
+          "metal": 0,
+          "plastic": 0
+        },
+        "true_probability_histogram": {
+          "edges": [
+            0.0,
+            0.05,
+            0.1,
+            0.15000000000000002,
+            0.2,
+            0.25,
+            0.30000000000000004,
+            0.35000000000000003,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6000000000000001,
+            0.65,
+            0.7000000000000001,
+            0.75,
+            0.8,
+            0.8500000000000001,
+            0.9,
+            0.9500000000000001,
+            1.0
+          ],
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            64,
+            136
+          ]
+        }
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        200
+      ]
+    ],
+    "simulation_diagnostics": {
+      "all": {
+        "count": 200,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "mean_plausible_family_probability": 0.9517382015454683,
+        "family_probability_quantiles": {
+          "p05": 0.9343196852723306,
+          "p50": 0.953043841481128,
+          "p95": 0.9647565402772664
+        }
+      },
+      "plastic": {
+        "count": 200,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "mean_plausible_family_probability": 0.9517382015454683,
+        "family_probability_quantiles": {
+          "p05": 0.9343196852723306,
+          "p50": 0.953043841481128,
+          "p95": 0.9647565402772664
+        }
+      }
+    }
+  },
+  "10_bowl": {
+    "material": "ceramic",
+    "split": "train",
+    "count": 229,
+    "classes": [
+      "ceramic",
+      "glass",
+      "metal",
+      "plastic"
+    ],
+    "top1_accuracy": 1.0,
+    "top2_accuracy": 1.0,
+    "nll": 0.15021974973481644,
+    "brier_score_sum_over_classes": 0.03976424699791752,
+    "mean_probability_matrix": [
+      [
+        0.8684769603683334,
+        0.06015664858241241,
+        0.0535856790601157,
+        0.017780711989138512
+      ],
+      null,
+      null,
+      null
+    ],
+    "per_true_material": {
+      "ceramic": {
+        "count": 229,
+        "mean_probabilities": {
+          "ceramic": 0.8684769603683334,
+          "glass": 0.06015664858241241,
+          "metal": 0.0535856790601157,
+          "plastic": 0.017780711989138512
+        },
+        "std_probabilities": {
+          "ceramic": 0.10508484725931098,
+          "glass": 0.047015968354383375,
+          "metal": 0.04508468648109847,
+          "plastic": 0.019328233163179675
+        },
+        "top1_accuracy": 1.0,
+        "top2_accuracy": 1.0,
+        "mean_true_probability": 0.8684769603683334,
+        "true_probability_quantiles": {
+          "p05": 0.620723521815281,
+          "p25": 0.8500426071676749,
+          "p50": 0.8987033372812603,
+          "p75": 0.9353674698659834,
+          "p95": 0.9614732028578415
+        },
+        "true_class_rank_counts": {
+          "1": 229,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "second_choice_counts": {
+          "ceramic": 0,
+          "glass": 135,
+          "metal": 94,
+          "plastic": 0
+        },
+        "true_probability_histogram": {
+          "edges": [
+            0.0,
+            0.05,
+            0.1,
+            0.15000000000000002,
+            0.2,
+            0.25,
+            0.30000000000000004,
+            0.35000000000000003,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6000000000000001,
+            0.65,
+            0.7000000000000001,
+            0.75,
+            0.8,
+            0.8500000000000001,
+            0.9,
+            0.9500000000000001,
+            1.0
+          ],
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            1,
+            5,
+            1,
+            6,
+            2,
+            7,
+            11,
+            22,
+            61,
+            77,
+            34
+          ]
+        }
+      },
+      "glass": {
+        "count": 0
+      },
+      "metal": {
+        "count": 0
+      },
+      "plastic": {
+        "count": 0
+      }
+    },
+    "confusion_matrix": [
+      [
+        229,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "simulation_diagnostics": {
+      "all": {
+        "count": 229,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "mean_plausible_family_probability": 0.928633608950746,
+        "family_probability_quantiles": {
+          "p05": 0.8080255290545754,
+          "p50": 0.9454587577559312,
+          "p95": 0.9773942303512084
+        }
+      },
+      "ceramic": {
+        "count": 229,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "mean_plausible_family_probability": 0.928633608950746,
+        "family_probability_quantiles": {
+          "p05": 0.8080255290545754,
+          "p50": 0.9454587577559312,
+          "p95": 0.9773942303512084
+        }
+      }
+    }
+  },
+  "17_IronSkillet": {
+    "material": "metal",
+    "split": "valid",
+    "count": 200,
+    "classes": [
+      "ceramic",
+      "glass",
+      "metal",
+      "plastic"
+    ],
+    "top1_accuracy": 1.0,
+    "top2_accuracy": 1.0,
+    "nll": 0.15845037330986828,
+    "brier_score_sum_over_classes": 0.03396317848211019,
+    "mean_probability_matrix": [
+      null,
+      null,
+      [
+        0.04351223715187825,
+        0.07744562939063977,
+        0.8552784469861927,
+        0.023763686471289236
+      ],
+      null
+    ],
+    "per_true_material": {
+      "ceramic": {
+        "count": 0
+      },
+      "glass": {
+        "count": 0
+      },
+      "metal": {
+        "count": 200,
+        "mean_probabilities": {
+          "ceramic": 0.04351223715187825,
+          "glass": 0.07744562939063977,
+          "metal": 0.8552784469861927,
+          "plastic": 0.023763686471289236
+        },
+        "std_probabilities": {
+          "ceramic": 0.021543017641347115,
+          "glass": 0.03126521877574392,
+          "metal": 0.05469490101795161,
+          "plastic": 0.011395164564347117
+        },
+        "top1_accuracy": 1.0,
+        "top2_accuracy": 1.0,
+        "mean_true_probability": 0.8552784469861926,
+        "true_probability_quantiles": {
+          "p05": 0.7585526619799319,
+          "p25": 0.8228378759849323,
+          "p50": 0.8640671255291518,
+          "p75": 0.8975771215685997,
+          "p95": 0.9297905719065824
+        },
+        "true_class_rank_counts": {
+          "1": 200,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "second_choice_counts": {
+          "ceramic": 11,
+          "glass": 187,
+          "metal": 0,
+          "plastic": 2
+        },
+        "true_probability_histogram": {
+          "edges": [
+            0.0,
+            0.05,
+            0.1,
+            0.15000000000000002,
+            0.2,
+            0.25,
+            0.30000000000000004,
+            0.35000000000000003,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6000000000000001,
+            0.65,
+            0.7000000000000001,
+            0.75,
+            0.8,
+            0.8500000000000001,
+            0.9,
+            0.9500000000000001,
+            1.0
+          ],
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            6,
+            26,
+            49,
+            69,
+            48,
+            0
+          ]
+        }
+      },
+      "plastic": {
+        "count": 0
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        200,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "simulation_diagnostics": {
+      "all": {
+        "count": 200,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "mean_plausible_family_probability": 0.8552784469861927,
+        "family_probability_quantiles": {
+          "p05": 0.7585526619799319,
+          "p50": 0.8640671255291518,
+          "p95": 0.9297905719065824
+        }
+      },
+      "metal": {
+        "count": 200,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "mean_plausible_family_probability": 0.8552784469861927,
+        "family_probability_quantiles": {
+          "p05": 0.7585526619799319,
+          "p50": 0.8640671255291518,
+          "p95": 0.9297905719065824
+        }
+      }
+    }
+  },
+  "19_Pan": {
+    "material": "metal",
+    "split": "train",
+    "count": 200,
+    "classes": [
+      "ceramic",
+      "glass",
+      "metal",
+      "plastic"
+    ],
+    "top1_accuracy": 1.0,
+    "top2_accuracy": 1.0,
+    "nll": 0.08477756880757889,
+    "brier_score_sum_over_classes": 0.009711742044542922,
+    "mean_probability_matrix": [
+      null,
+      null,
+      [
+        0.028487183476709036,
+        0.02697091142925303,
+        0.9190938887330574,
+        0.025448016360980343
+      ],
+      null
+    ],
+    "per_true_material": {
+      "ceramic": {
+        "count": 0
+      },
+      "glass": {
+        "count": 0
+      },
+      "metal": {
+        "count": 200,
+        "mean_probabilities": {
+          "ceramic": 0.028487183476709036,
+          "glass": 0.02697091142925303,
+          "metal": 0.9190938887330574,
+          "plastic": 0.025448016360980343
+        },
+        "std_probabilities": {
+          "ceramic": 0.009233452955102282,
+          "glass": 0.009547168606130522,
+          "metal": 0.026198003475443096,
+          "plastic": 0.010800533031648865
+        },
+        "top1_accuracy": 1.0,
+        "top2_accuracy": 1.0,
+        "mean_true_probability": 0.9190938887330578,
+        "true_probability_quantiles": {
+          "p05": 0.8740447293478163,
+          "p25": 0.9030667340096519,
+          "p50": 0.9188943771908658,
+          "p75": 0.9380681168562643,
+          "p95": 0.9570385071152575
+        },
+        "true_class_rank_counts": {
+          "1": 200,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "second_choice_counts": {
+          "ceramic": 79,
+          "glass": 67,
+          "metal": 0,
+          "plastic": 54
+        },
+        "true_probability_histogram": {
+          "edges": [
+            0.0,
+            0.05,
+            0.1,
+            0.15000000000000002,
+            0.2,
+            0.25,
+            0.30000000000000004,
+            0.35000000000000003,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6000000000000001,
+            0.65,
+            0.7000000000000001,
+            0.75,
+            0.8,
+            0.8500000000000001,
+            0.9,
+            0.9500000000000001,
+            1.0
+          ],
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            42,
+            128,
+            28
+          ]
+        }
+      },
+      "plastic": {
+        "count": 0
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        200,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "simulation_diagnostics": {
+      "all": {
+        "count": 200,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "mean_plausible_family_probability": 0.9190938887330575,
+        "family_probability_quantiles": {
+          "p05": 0.8740447293478163,
+          "p50": 0.9188943771908658,
+          "p95": 0.9570385071152575
+        }
+      },
+      "metal": {
+        "count": 200,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "mean_plausible_family_probability": 0.9190938887330575,
+        "family_probability_quantiles": {
+          "p05": 0.8740447293478163,
+          "p50": 0.9188943771908658,
+          "p95": 0.9570385071152575
+        }
+      }
+    }
+  },
+  "22_Cup": {
+    "material": "glass",
+    "split": "train",
+    "count": 267,
+    "classes": [
+      "ceramic",
+      "glass",
+      "metal",
+      "plastic"
+    ],
+    "top1_accuracy": 1.0,
+    "top2_accuracy": 1.0,
+    "nll": 0.2215584120240278,
+    "brier_score_sum_over_classes": 0.0613944880302205,
+    "mean_probability_matrix": [
+      null,
+      [
+        0.1274570033461565,
+        0.8027675253351945,
+        0.04985092765621954,
+        0.019924543662429475
+      ],
+      null,
+      null
+    ],
+    "per_true_material": {
+      "ceramic": {
+        "count": 0
+      },
+      "glass": {
+        "count": 267,
+        "mean_probabilities": {
+          "ceramic": 0.1274570033461565,
+          "glass": 0.8027675253351945,
+          "metal": 0.04985092765621954,
+          "plastic": 0.019924543662429475
+        },
+        "std_probabilities": {
+          "ceramic": 0.027857718942739487,
+          "glass": 0.04786632571599086,
+          "metal": 0.015251512477182979,
+          "plastic": 0.008161039297164085
+        },
+        "top1_accuracy": 1.0,
+        "top2_accuracy": 1.0,
+        "mean_true_probability": 0.8027675253351945,
+        "true_probability_quantiles": {
+          "p05": 0.7120833688392585,
+          "p25": 0.7763819433072343,
+          "p50": 0.816237703483021,
+          "p75": 0.8380316994748174,
+          "p95": 0.8586491838444866
+        },
+        "true_class_rank_counts": {
+          "1": 267,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "second_choice_counts": {
+          "ceramic": 267,
+          "glass": 0,
+          "metal": 0,
+          "plastic": 0
+        },
+        "true_probability_histogram": {
+          "edges": [
+            0.0,
+            0.05,
+            0.1,
+            0.15000000000000002,
+            0.2,
+            0.25,
+            0.30000000000000004,
+            0.35000000000000003,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6000000000000001,
+            0.65,
+            0.7000000000000001,
+            0.75,
+            0.8,
+            0.8500000000000001,
+            0.9,
+            0.9500000000000001,
+            1.0
+          ],
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            7,
+            33,
+            58,
+            136,
+            31,
+            0,
+            0
+          ]
+        }
+      },
+      "metal": {
+        "count": 0
+      },
+      "plastic": {
+        "count": 0
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        267,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "simulation_diagnostics": {
+      "all": {
+        "count": 267,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "mean_plausible_family_probability": 0.930224528681351,
+        "family_probability_quantiles": {
+          "p05": 0.887164947130645,
+          "p50": 0.9374110540504058,
+          "p95": 0.955972833151181
+        }
+      },
+      "glass": {
+        "count": 267,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "mean_plausible_family_probability": 0.930224528681351,
+        "family_probability_quantiles": {
+          "p05": 0.887164947130645,
+          "p50": 0.9374110540504058,
+          "p95": 0.955972833151181
+        }
+      }
+    }
+  },
+  "23_PurpleScoop": {
+    "material": "plastic",
+    "split": "train",
+    "count": 229,
+    "classes": [
+      "ceramic",
+      "glass",
+      "metal",
+      "plastic"
+    ],
+    "top1_accuracy": 1.0,
+    "top2_accuracy": 1.0,
+    "nll": 0.1721261982167186,
+    "brier_score_sum_over_classes": 0.04203830416299348,
+    "mean_probability_matrix": [
+      null,
+      null,
+      null,
+      [
+        0.06020963043774482,
+        0.048590656657735036,
+        0.04298932065281883,
+        0.8482103922517013
+      ]
+    ],
+    "per_true_material": {
+      "ceramic": {
+        "count": 0
+      },
+      "glass": {
+        "count": 0
+      },
+      "metal": {
+        "count": 0
+      },
+      "plastic": {
+        "count": 229,
+        "mean_probabilities": {
+          "ceramic": 0.06020963043774482,
+          "glass": 0.048590656657735036,
+          "metal": 0.04298932065281883,
+          "plastic": 0.8482103922517013
+        },
+        "std_probabilities": {
+          "ceramic": 0.03199558399043046,
+          "glass": 0.042522450993725515,
+          "metal": 0.01610465015743096,
+          "plastic": 0.08984792680103873
+        },
+        "top1_accuracy": 1.0,
+        "top2_accuracy": 1.0,
+        "mean_true_probability": 0.8482103922517013,
+        "true_probability_quantiles": {
+          "p05": 0.5969055564872843,
+          "p25": 0.8519166314122959,
+          "p50": 0.8714482116838838,
+          "p75": 0.8900383166397747,
+          "p95": 0.9064974463949634
+        },
+        "true_class_rank_counts": {
+          "1": 229,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "second_choice_counts": {
+          "ceramic": 217,
+          "glass": 12,
+          "metal": 0,
+          "plastic": 0
+        },
+        "true_probability_histogram": {
+          "edges": [
+            0.0,
+            0.05,
+            0.1,
+            0.15000000000000002,
+            0.2,
+            0.25,
+            0.30000000000000004,
+            0.35000000000000003,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6000000000000001,
+            0.65,
+            0.7000000000000001,
+            0.75,
+            0.8,
+            0.8500000000000001,
+            0.9,
+            0.9500000000000001,
+            1.0
+          ],
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            4,
+            2,
+            4,
+            3,
+            1,
+            0,
+            4,
+            31,
+            154,
+            24,
+            0
+          ]
+        }
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        229
+      ]
+    ],
+    "simulation_diagnostics": {
+      "all": {
+        "count": 229,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 6,
+          "fraction": 0.026200873362445413
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 6,
+          "fraction": 0.026200873362445413
+        },
+        "mean_plausible_family_probability": 0.8482103922517013,
+        "family_probability_quantiles": {
+          "p05": 0.5969055564872843,
+          "p50": 0.8714482116838838,
+          "p95": 0.9064974463949634
+        }
+      },
+      "plastic": {
+        "count": 229,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 6,
+          "fraction": 0.026200873362445413
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 6,
+          "fraction": 0.026200873362445413
+        },
+        "mean_plausible_family_probability": 0.8482103922517013,
+        "family_probability_quantiles": {
+          "p05": 0.5969055564872843,
+          "p50": 0.8714482116838838,
+          "p95": 0.9064974463949634
+        }
+      }
+    }
+  },
+  "35_MeasuringCup": {
+    "material": "plastic",
+    "split": "train",
+    "count": 229,
+    "classes": [
+      "ceramic",
+      "glass",
+      "metal",
+      "plastic"
+    ],
+    "top1_accuracy": 1.0,
+    "top2_accuracy": 1.0,
+    "nll": 0.0810959434059345,
+    "brier_score_sum_over_classes": 0.01415109294540387,
+    "mean_probability_matrix": [
+      null,
+      null,
+      null,
+      [
+        0.029781721318463468,
+        0.017410695576106538,
+        0.02708096090302449,
+        0.9257266222024054
+      ]
+    ],
+    "per_true_material": {
+      "ceramic": {
+        "count": 0
+      },
+      "glass": {
+        "count": 0
+      },
+      "metal": {
+        "count": 0
+      },
+      "plastic": {
+        "count": 229,
+        "mean_probabilities": {
+          "ceramic": 0.029781721318463468,
+          "glass": 0.017410695576106538,
+          "metal": 0.02708096090302449,
+          "plastic": 0.9257266222024054
+        },
+        "std_probabilities": {
+          "ceramic": 0.02651693449301856,
+          "glass": 0.025411859627006657,
+          "metal": 0.019934729535007224,
+          "plastic": 0.07046128540645873
+        },
+        "top1_accuracy": 1.0,
+        "top2_accuracy": 1.0,
+        "mean_true_probability": 0.9257266222024054,
+        "true_probability_quantiles": {
+          "p05": 0.8329007344507756,
+          "p25": 0.9113386339821657,
+          "p50": 0.9458344072240189,
+          "p75": 0.9641856016190156,
+          "p95": 0.9753333937982865
+        },
+        "true_class_rank_counts": {
+          "1": 229,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "second_choice_counts": {
+          "ceramic": 126,
+          "glass": 1,
+          "metal": 102,
+          "plastic": 0
+        },
+        "true_probability_histogram": {
+          "edges": [
+            0.0,
+            0.05,
+            0.1,
+            0.15000000000000002,
+            0.2,
+            0.25,
+            0.30000000000000004,
+            0.35000000000000003,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6000000000000001,
+            0.65,
+            0.7000000000000001,
+            0.75,
+            0.8,
+            0.8500000000000001,
+            0.9,
+            0.9500000000000001,
+            1.0
+          ],
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            3,
+            7,
+            29,
+            77,
+            108
+          ]
+        }
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        229
+      ]
+    ],
+    "simulation_diagnostics": {
+      "all": {
+        "count": 229,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 2,
+          "fraction": 0.008733624454148471
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 2,
+          "fraction": 0.008733624454148471
+        },
+        "mean_plausible_family_probability": 0.9257266222024054,
+        "family_probability_quantiles": {
+          "p05": 0.8329007344507756,
+          "p50": 0.9458344072240189,
+          "p95": 0.9753333937982865
+        }
+      },
+      "plastic": {
+        "count": 229,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 2,
+          "fraction": 0.008733624454148471
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 2,
+          "fraction": 0.008733624454148471
+        },
+        "mean_plausible_family_probability": 0.9257266222024054,
+        "family_probability_quantiles": {
+          "p05": 0.8329007344507756,
+          "p50": 0.9458344072240189,
+          "p95": 0.9753333937982865
+        }
+      }
+    }
+  },
+  "36_SmallMeasuringCup": {
+    "material": "plastic",
+    "split": "train",
+    "count": 229,
+    "classes": [
+      "ceramic",
+      "glass",
+      "metal",
+      "plastic"
+    ],
+    "top1_accuracy": 0.9956331877729258,
+    "top2_accuracy": 0.9956331877729258,
+    "nll": 0.03710382447991917,
+    "brier_score_sum_over_classes": 0.00595346489841817,
+    "mean_probability_matrix": [
+      null,
+      null,
+      null,
+      [
+        0.011543752441679449,
+        0.005537836103781097,
+        0.014366496893481167,
+        0.9685519145610583
+      ]
+    ],
+    "per_true_material": {
+      "ceramic": {
+        "count": 0
+      },
+      "glass": {
+        "count": 0
+      },
+      "metal": {
+        "count": 0
+      },
+      "plastic": {
+        "count": 229,
+        "mean_probabilities": {
+          "ceramic": 0.011543752441679449,
+          "glass": 0.005537836103781097,
+          "metal": 0.014366496893481167,
+          "plastic": 0.9685519145610583
+        },
+        "std_probabilities": {
+          "ceramic": 0.011271723796783522,
+          "glass": 0.01106972248226019,
+          "metal": 0.03426141930180775,
+          "plastic": 0.0563091943890707
+        },
+        "top1_accuracy": 0.9956331877729258,
+        "top2_accuracy": 0.9956331877729258,
+        "mean_true_probability": 0.9685519145610582,
+        "true_probability_quantiles": {
+          "p05": 0.9595504746591831,
+          "p25": 0.9692880686819216,
+          "p50": 0.9736872146494843,
+          "p75": 0.9768524492544609,
+          "p95": 0.9807643697706545
+        },
+        "true_class_rank_counts": {
+          "1": 228,
+          "2": 0,
+          "3": 0,
+          "4": 1
+        },
+        "second_choice_counts": {
+          "ceramic": 79,
+          "glass": 0,
+          "metal": 150,
+          "plastic": 0
+        },
+        "true_probability_histogram": {
+          "edges": [
+            0.0,
+            0.05,
+            0.1,
+            0.15000000000000002,
+            0.2,
+            0.25,
+            0.30000000000000004,
+            0.35000000000000003,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6000000000000001,
+            0.65,
+            0.7000000000000001,
+            0.75,
+            0.8,
+            0.8500000000000001,
+            0.9,
+            0.9500000000000001,
+            1.0
+          ],
+          "counts": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            224
+          ]
+        }
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        228
+      ]
+    ],
+    "simulation_diagnostics": {
+      "all": {
+        "count": 229,
+        "outside_family_top1": {
+          "count": 1,
+          "fraction": 0.004366812227074236
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 1,
+          "fraction": 0.004366812227074236
+        },
+        "true_probability_lt_25pct": {
+          "count": 1,
+          "fraction": 0.004366812227074236
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 1,
+          "fraction": 0.004366812227074236
+        },
+        "mean_plausible_family_probability": 0.9685519145610584,
+        "family_probability_quantiles": {
+          "p05": 0.9595504746591831,
+          "p50": 0.9736872146494843,
+          "p95": 0.9807643697706545
+        }
+      },
+      "plastic": {
+        "count": 229,
+        "outside_family_top1": {
+          "count": 1,
+          "fraction": 0.004366812227074236
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 1,
+          "fraction": 0.004366812227074236
+        },
+        "true_probability_lt_25pct": {
+          "count": 1,
+          "fraction": 0.004366812227074236
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 1,
+          "fraction": 0.004366812227074236
+        },
+        "mean_plausible_family_probability": 0.9685519145610584,
+        "family_probability_quantiles": {
+          "p05": 0.9595504746591831,
+          "p50": 0.9736872146494843,
+          "p95": 0.9807643697706545
+        }
+      }
+    }
+  },
+  "37_PiePan": {
+    "material": "metal",
+    "split": "train",
+    "count": 200,
+    "classes": [
+      "ceramic",
+      "glass",
+      "metal",
+      "plastic"
+    ],
+    "top1_accuracy": 1.0,
+    "top2_accuracy": 1.0,
+    "nll": 0.17315980454305205,
+    "brier_score_sum_over_classes": 0.035713242583971946,
+    "mean_probability_matrix": [
+      null,
+      null,
+      [
+        0.047932620815399896,
+        0.03789631108427658,
+        0.8416901238464436,
+        0.0724809442538798
+      ],
+      null
+    ],
+    "per_true_material": {
+      "ceramic": {
+        "count": 0
+      },
+      "glass": {
+        "count": 0
+      },
+      "metal": {
+        "count": 200,
+        "mean_probabilities": {
+          "ceramic": 0.047932620815399896,
+          "glass": 0.03789631108427658,
+          "metal": 0.8416901238464436,
+          "plastic": 0.0724809442538798
+        },
+        "std_probabilities": {
+          "ceramic": 0.013145982106983041,
+          "glass": 0.00744066065441903,
+          "metal": 0.03370559488137258,
+          "plastic": 0.0173154405492863
+        },
+        "top1_accuracy": 1.0,
+        "top2_accuracy": 1.0,
+        "mean_true_probability": 0.8416901238464437,
+        "true_probability_quantiles": {
+          "p05": 0.7877468489939566,
+          "p25": 0.8193724038153395,
+          "p50": 0.8420770066145737,
+          "p75": 0.8663440663936971,
+          "p95": 0.8943287534340588
+        },
+        "true_class_rank_counts": {
+          "1": 200,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "second_choice_counts": {
+          "ceramic": 3,
+          "glass": 0,
+          "metal": 0,
+          "plastic": 197
+        },
+        "true_probability_histogram": {
+          "edges": [
+            0.0,
+            0.05,
+            0.1,
+            0.15000000000000002,
+            0.2,
+            0.25,
+            0.30000000000000004,
+            0.35000000000000003,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6000000000000001,
+            0.65,
+            0.7000000000000001,
+            0.75,
+            0.8,
+            0.8500000000000001,
+            0.9,
+            0.9500000000000001,
+            1.0
+          ],
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            21,
+            91,
+            84,
+            2,
+            0
+          ]
+        }
+      },
+      "plastic": {
+        "count": 0
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        200,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "simulation_diagnostics": {
+      "all": {
+        "count": 200,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "mean_plausible_family_probability": 0.8416901238464436,
+        "family_probability_quantiles": {
+          "p05": 0.7877468489939566,
+          "p50": 0.8420770066145737,
+          "p95": 0.8943287534340588
+        }
+      },
+      "metal": {
+        "count": 200,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "mean_plausible_family_probability": 0.8416901238464436,
+        "family_probability_quantiles": {
+          "p05": 0.7877468489939566,
+          "p50": 0.8420770066145737,
+          "p95": 0.8943287534340588
+        }
+      }
+    }
+  },
+  "3_CeramicKoiBowl": {
+    "material": "ceramic",
+    "split": "train",
+    "count": 229,
+    "classes": [
+      "ceramic",
+      "glass",
+      "metal",
+      "plastic"
+    ],
+    "top1_accuracy": 1.0,
+    "top2_accuracy": 1.0,
+    "nll": 0.21328959099323816,
+    "brier_score_sum_over_classes": 0.06048907450868517,
+    "mean_probability_matrix": [
+      [
+        0.8104534329525288,
+        0.029356112040792182,
+        0.13141781223149143,
+        0.028772642775187617
+      ],
+      null,
+      null,
+      null
+    ],
+    "per_true_material": {
+      "ceramic": {
+        "count": 229,
+        "mean_probabilities": {
+          "ceramic": 0.8104534329525288,
+          "glass": 0.029356112040792182,
+          "metal": 0.13141781223149143,
+          "plastic": 0.028772642775187617
+        },
+        "std_probabilities": {
+          "ceramic": 0.0592612450303363,
+          "glass": 0.013925646454911332,
+          "metal": 0.0425534080633552,
+          "plastic": 0.009180111193925856
+        },
+        "top1_accuracy": 1.0,
+        "top2_accuracy": 1.0,
+        "mean_true_probability": 0.8104534329525287,
+        "true_probability_quantiles": {
+          "p05": 0.7191813162007766,
+          "p25": 0.7906506225366631,
+          "p50": 0.8197388089580692,
+          "p75": 0.8468663466423734,
+          "p95": 0.8783964237255155
+        },
+        "true_class_rank_counts": {
+          "1": 229,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "second_choice_counts": {
+          "ceramic": 0,
+          "glass": 0,
+          "metal": 229,
+          "plastic": 0
+        },
+        "true_probability_histogram": {
+          "edges": [
+            0.0,
+            0.05,
+            0.1,
+            0.15000000000000002,
+            0.2,
+            0.25,
+            0.30000000000000004,
+            0.35000000000000003,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6000000000000001,
+            0.65,
+            0.7000000000000001,
+            0.75,
+            0.8,
+            0.8500000000000001,
+            0.9,
+            0.9500000000000001,
+            1.0
+          ],
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            2,
+            1,
+            4,
+            14,
+            47,
+            112,
+            45,
+            2,
+            0
+          ]
+        }
+      },
+      "glass": {
+        "count": 0
+      },
+      "metal": {
+        "count": 0
+      },
+      "plastic": {
+        "count": 0
+      }
+    },
+    "confusion_matrix": [
+      [
+        229,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "simulation_diagnostics": {
+      "all": {
+        "count": 229,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "mean_plausible_family_probability": 0.8398095449933209,
+        "family_probability_quantiles": {
+          "p05": 0.7536959086356322,
+          "p50": 0.8481596874516422,
+          "p95": 0.8997324008981415
+        }
+      },
+      "ceramic": {
+        "count": 229,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "mean_plausible_family_probability": 0.8398095449933209,
+        "family_probability_quantiles": {
+          "p05": 0.7536959086356322,
+          "p50": 0.8481596874516422,
+          "p95": 0.8997324008981415
+        }
+      }
+    }
+  },
+  "43_IronMortar": {
+    "material": "metal",
+    "split": "train",
+    "count": 200,
+    "classes": [
+      "ceramic",
+      "glass",
+      "metal",
+      "plastic"
+    ],
+    "top1_accuracy": 1.0,
+    "top2_accuracy": 1.0,
+    "nll": 0.3536279017608102,
+    "brier_score_sum_over_classes": 0.13121857058739256,
+    "mean_probability_matrix": [
+      null,
+      null,
+      [
+        0.14095823019022347,
+        0.09150043111247187,
+        0.7097469172710545,
+        0.05779442142625017
+      ],
+      null
+    ],
+    "per_true_material": {
+      "ceramic": {
+        "count": 0
+      },
+      "glass": {
+        "count": 0
+      },
+      "metal": {
+        "count": 200,
+        "mean_probabilities": {
+          "ceramic": 0.14095823019022347,
+          "glass": 0.09150043111247187,
+          "metal": 0.7097469172710545,
+          "plastic": 0.05779442142625017
+        },
+        "std_probabilities": {
+          "ceramic": 0.060436699360446856,
+          "glass": 0.040442722360139106,
+          "metal": 0.09948039440161366,
+          "plastic": 0.014332290878581762
+        },
+        "top1_accuracy": 1.0,
+        "top2_accuracy": 1.0,
+        "mean_true_probability": 0.7097469172710545,
+        "true_probability_quantiles": {
+          "p05": 0.5363038226743199,
+          "p25": 0.653792418620327,
+          "p50": 0.7193658827206644,
+          "p75": 0.7821948450480236,
+          "p95": 0.8482975710413524
+        },
+        "true_class_rank_counts": {
+          "1": 200,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "second_choice_counts": {
+          "ceramic": 183,
+          "glass": 16,
+          "metal": 0,
+          "plastic": 1
+        },
+        "true_probability_histogram": {
+          "edges": [
+            0.0,
+            0.05,
+            0.1,
+            0.15000000000000002,
+            0.2,
+            0.25,
+            0.30000000000000004,
+            0.35000000000000003,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6000000000000001,
+            0.65,
+            0.7000000000000001,
+            0.75,
+            0.8,
+            0.8500000000000001,
+            0.9,
+            0.9500000000000001,
+            1.0
+          ],
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            3,
+            8,
+            17,
+            19,
+            35,
+            42,
+            32,
+            32,
+            9,
+            0,
+            0
+          ]
+        }
+      },
+      "plastic": {
+        "count": 0
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        200,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "simulation_diagnostics": {
+      "all": {
+        "count": 200,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 6,
+          "fraction": 0.03
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 6,
+          "fraction": 0.03
+        },
+        "mean_plausible_family_probability": 0.7097469172710543,
+        "family_probability_quantiles": {
+          "p05": 0.5363038226743199,
+          "p50": 0.7193658827206644,
+          "p95": 0.8482975710413524
+        }
+      },
+      "metal": {
+        "count": 200,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 6,
+          "fraction": 0.03
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 6,
+          "fraction": 0.03
+        },
+        "mean_plausible_family_probability": 0.7097469172710543,
+        "family_probability_quantiles": {
+          "p05": 0.5363038226743199,
+          "p50": 0.7193658827206644,
+          "p95": 0.8482975710413524
+        }
+      }
+    }
+  },
+  "48_PlasticBowl": {
+    "material": "plastic",
+    "split": "train",
+    "count": 229,
+    "classes": [
+      "ceramic",
+      "glass",
+      "metal",
+      "plastic"
+    ],
+    "top1_accuracy": 1.0,
+    "top2_accuracy": 1.0,
+    "nll": 0.03626469840448501,
+    "brier_score_sum_over_classes": 0.0022695022325775367,
+    "mean_probability_matrix": [
+      null,
+      null,
+      null,
+      [
+        0.0164770511370101,
+        0.007556014362565151,
+        0.011356876066752846,
+        0.9646100584336719
+      ]
+    ],
+    "per_true_material": {
+      "ceramic": {
+        "count": 0
+      },
+      "glass": {
+        "count": 0
+      },
+      "metal": {
+        "count": 0
+      },
+      "plastic": {
+        "count": 229,
+        "mean_probabilities": {
+          "ceramic": 0.0164770511370101,
+          "glass": 0.007556014362565151,
+          "metal": 0.011356876066752846,
+          "plastic": 0.9646100584336719
+        },
+        "std_probabilities": {
+          "ceramic": 0.009073601667941683,
+          "glass": 0.005806734799840742,
+          "metal": 0.005667874708043241,
+          "plastic": 0.0202809232364965
+        },
+        "top1_accuracy": 1.0,
+        "top2_accuracy": 1.0,
+        "mean_true_probability": 0.9646100584336719,
+        "true_probability_quantiles": {
+          "p05": 0.9342819952695546,
+          "p25": 0.9610201186699855,
+          "p50": 0.9688909017031163,
+          "p75": 0.9763133262378393,
+          "p95": 0.9814438944193016
+        },
+        "true_class_rank_counts": {
+          "1": 229,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "second_choice_counts": {
+          "ceramic": 228,
+          "glass": 0,
+          "metal": 1,
+          "plastic": 0
+        },
+        "true_probability_histogram": {
+          "edges": [
+            0.0,
+            0.05,
+            0.1,
+            0.15000000000000002,
+            0.2,
+            0.25,
+            0.30000000000000004,
+            0.35000000000000003,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6000000000000001,
+            0.65,
+            0.7000000000000001,
+            0.75,
+            0.8,
+            0.8500000000000001,
+            0.9,
+            0.9500000000000001,
+            1.0
+          ],
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            4,
+            18,
+            205
+          ]
+        }
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        229
+      ]
+    ],
+    "simulation_diagnostics": {
+      "all": {
+        "count": 229,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "mean_plausible_family_probability": 0.9646100584336719,
+        "family_probability_quantiles": {
+          "p05": 0.9342819952695546,
+          "p50": 0.9688909017031163,
+          "p95": 0.9814438944193016
+        }
+      },
+      "plastic": {
+        "count": 229,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "mean_plausible_family_probability": 0.9646100584336719,
+        "family_probability_quantiles": {
+          "p05": 0.9342819952695546,
+          "p50": 0.9688909017031163,
+          "p95": 0.9814438944193016
+        }
+      }
+    }
+  },
+  "49_PlasticBowl": {
+    "material": "plastic",
+    "split": "train",
+    "count": 228,
+    "classes": [
+      "ceramic",
+      "glass",
+      "metal",
+      "plastic"
+    ],
+    "top1_accuracy": 1.0,
+    "top2_accuracy": 1.0,
+    "nll": 0.0287192880517343,
+    "brier_score_sum_over_classes": 0.001443579758692276,
+    "mean_probability_matrix": [
+      null,
+      null,
+      null,
+      [
+        0.012729575114127157,
+        0.005766280499579694,
+        0.009670032515433753,
+        0.9718341118708594
+      ]
+    ],
+    "per_true_material": {
+      "ceramic": {
+        "count": 0
+      },
+      "glass": {
+        "count": 0
+      },
+      "metal": {
+        "count": 0
+      },
+      "plastic": {
+        "count": 228,
+        "mean_probabilities": {
+          "ceramic": 0.012729575114127157,
+          "glass": 0.005766280499579694,
+          "metal": 0.009670032515433753,
+          "plastic": 0.9718341118708594
+        },
+        "std_probabilities": {
+          "ceramic": 0.007206910080931199,
+          "glass": 0.004747313777208775,
+          "metal": 0.004522034494082021,
+          "plastic": 0.016325916984165266
+        },
+        "top1_accuracy": 1.0,
+        "top2_accuracy": 1.0,
+        "mean_true_probability": 0.9718341118708593,
+        "true_probability_quantiles": {
+          "p05": 0.9567387068707882,
+          "p25": 0.9695679591429466,
+          "p50": 0.9752813971082639,
+          "p75": 0.9792959535493817,
+          "p95": 0.9831410916947672
+        },
+        "true_class_rank_counts": {
+          "1": 228,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "second_choice_counts": {
+          "ceramic": 224,
+          "glass": 0,
+          "metal": 4,
+          "plastic": 0
+        },
+        "true_probability_histogram": {
+          "edges": [
+            0.0,
+            0.05,
+            0.1,
+            0.15000000000000002,
+            0.2,
+            0.25,
+            0.30000000000000004,
+            0.35000000000000003,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6000000000000001,
+            0.65,
+            0.7000000000000001,
+            0.75,
+            0.8,
+            0.8500000000000001,
+            0.9,
+            0.9500000000000001,
+            1.0
+          ],
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            7,
+            218
+          ]
+        }
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        228
+      ]
+    ],
+    "simulation_diagnostics": {
+      "all": {
+        "count": 228,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "mean_plausible_family_probability": 0.9718341118708593,
+        "family_probability_quantiles": {
+          "p05": 0.9567387068707882,
+          "p50": 0.9752813971082639,
+          "p95": 0.9831410916947672
+        }
+      },
+      "plastic": {
+        "count": 228,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "mean_plausible_family_probability": 0.9718341118708593,
+        "family_probability_quantiles": {
+          "p05": 0.9567387068707882,
+          "p50": 0.9752813971082639,
+          "p95": 0.9831410916947672
+        }
+      }
+    }
+  },
+  "50_PlasticBowl": {
+    "material": "plastic",
+    "split": "train",
+    "count": 228,
+    "classes": [
+      "ceramic",
+      "glass",
+      "metal",
+      "plastic"
+    ],
+    "top1_accuracy": 0.9868421052631579,
+    "top2_accuracy": 0.9868421052631579,
+    "nll": 0.07914033858554742,
+    "brier_score_sum_over_classes": 0.0188091275450198,
+    "mean_probability_matrix": [
+      null,
+      null,
+      null,
+      [
+        0.026992413428105145,
+        0.013347124261778876,
+        0.02041011208981286,
+        0.9392503502203032
+      ]
+    ],
+    "per_true_material": {
+      "ceramic": {
+        "count": 0
+      },
+      "glass": {
+        "count": 0
+      },
+      "metal": {
+        "count": 0
+      },
+      "plastic": {
+        "count": 228,
+        "mean_probabilities": {
+          "ceramic": 0.026992413428105145,
+          "glass": 0.013347124261778876,
+          "metal": 0.02041011208981286,
+          "plastic": 0.9392503502203032
+        },
+        "std_probabilities": {
+          "ceramic": 0.020191842134294116,
+          "glass": 0.027043887434663762,
+          "metal": 0.053594298230920594,
+          "plastic": 0.0989134352511946
+        },
+        "top1_accuracy": 0.9868421052631579,
+        "top2_accuracy": 0.9868421052631579,
+        "mean_true_probability": 0.9392503502203031,
+        "true_probability_quantiles": {
+          "p05": 0.9228777540128128,
+          "p25": 0.9461165440528922,
+          "p50": 0.9544702859580011,
+          "p75": 0.960549613189716,
+          "p95": 0.9685435341910631
+        },
+        "true_class_rank_counts": {
+          "1": 225,
+          "2": 0,
+          "3": 0,
+          "4": 3
+        },
+        "second_choice_counts": {
+          "ceramic": 225,
+          "glass": 3,
+          "metal": 0,
+          "plastic": 0
+        },
+        "true_probability_histogram": {
+          "edges": [
+            0.0,
+            0.05,
+            0.1,
+            0.15000000000000002,
+            0.2,
+            0.25,
+            0.30000000000000004,
+            0.35000000000000003,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6000000000000001,
+            0.65,
+            0.7000000000000001,
+            0.75,
+            0.8,
+            0.8500000000000001,
+            0.9,
+            0.9500000000000001,
+            1.0
+          ],
+          "counts": [
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            3,
+            69,
+            151
+          ]
+        }
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        3,
+        225
+      ]
+    ],
+    "simulation_diagnostics": {
+      "all": {
+        "count": 228,
+        "outside_family_top1": {
+          "count": 3,
+          "fraction": 0.013157894736842105
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 3,
+          "fraction": 0.013157894736842105
+        },
+        "true_probability_lt_25pct": {
+          "count": 3,
+          "fraction": 0.013157894736842105
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 3,
+          "fraction": 0.013157894736842105
+        },
+        "mean_plausible_family_probability": 0.9392503502203031,
+        "family_probability_quantiles": {
+          "p05": 0.9228777540128128,
+          "p50": 0.9544702859580011,
+          "p95": 0.9685435341910631
+        }
+      },
+      "plastic": {
+        "count": 228,
+        "outside_family_top1": {
+          "count": 3,
+          "fraction": 0.013157894736842105
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 3,
+          "fraction": 0.013157894736842105
+        },
+        "true_probability_lt_25pct": {
+          "count": 3,
+          "fraction": 0.013157894736842105
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 3,
+          "fraction": 0.013157894736842105
+        },
+        "mean_plausible_family_probability": 0.9392503502203031,
+        "family_probability_quantiles": {
+          "p05": 0.9228777540128128,
+          "p50": 0.9544702859580011,
+          "p95": 0.9685435341910631
+        }
+      }
+    }
+  },
+  "51_ShellPlate": {
+    "material": "glass",
+    "split": "train",
+    "count": 267,
+    "classes": [
+      "ceramic",
+      "glass",
+      "metal",
+      "plastic"
+    ],
+    "top1_accuracy": 1.0,
+    "top2_accuracy": 1.0,
+    "nll": 0.31857058263816906,
+    "brier_score_sum_over_classes": 0.11096562518497662,
+    "mean_probability_matrix": [
+      null,
+      [
+        0.1065755637422203,
+        0.7336572704427399,
+        0.12657618428913936,
+        0.03319098152590044
+      ],
+      null,
+      null
+    ],
+    "per_true_material": {
+      "ceramic": {
+        "count": 0
+      },
+      "glass": {
+        "count": 267,
+        "mean_probabilities": {
+          "ceramic": 0.1065755637422203,
+          "glass": 0.7336572704427399,
+          "metal": 0.12657618428913936,
+          "plastic": 0.03319098152590044
+        },
+        "std_probabilities": {
+          "ceramic": 0.03398817160025397,
+          "glass": 0.08927731988058328,
+          "metal": 0.042154323358771555,
+          "plastic": 0.025358045952275296
+        },
+        "top1_accuracy": 1.0,
+        "top2_accuracy": 1.0,
+        "mean_true_probability": 0.7336572704427399,
+        "true_probability_quantiles": {
+          "p05": 0.5483862412748588,
+          "p25": 0.7016057942766976,
+          "p50": 0.7592419772535711,
+          "p75": 0.7935841510091115,
+          "p95": 0.8283057003397257
+        },
+        "true_class_rank_counts": {
+          "1": 267,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "second_choice_counts": {
+          "ceramic": 79,
+          "glass": 0,
+          "metal": 188,
+          "plastic": 0
+        },
+        "true_probability_histogram": {
+          "edges": [
+            0.0,
+            0.05,
+            0.1,
+            0.15000000000000002,
+            0.2,
+            0.25,
+            0.30000000000000004,
+            0.35000000000000003,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6000000000000001,
+            0.65,
+            0.7000000000000001,
+            0.75,
+            0.8,
+            0.8500000000000001,
+            0.9,
+            0.9500000000000001,
+            1.0
+          ],
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            1,
+            5,
+            7,
+            8,
+            16,
+            27,
+            58,
+            83,
+            57,
+            3,
+            0,
+            0
+          ]
+        }
+      },
+      "metal": {
+        "count": 0
+      },
+      "plastic": {
+        "count": 0
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        267,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "simulation_diagnostics": {
+      "all": {
+        "count": 267,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "mean_plausible_family_probability": 0.8402328341849602,
+        "family_probability_quantiles": {
+          "p05": 0.7114396444077918,
+          "p50": 0.8595857992869628,
+          "p95": 0.9055542653203308
+        }
+      },
+      "glass": {
+        "count": 267,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "mean_plausible_family_probability": 0.8402328341849602,
+        "family_probability_quantiles": {
+          "p05": 0.7114396444077918,
+          "p50": 0.8595857992869628,
+          "p95": 0.9055542653203308
+        }
+      }
+    }
+  },
+  "59_stand": {
+    "material": "glass",
+    "split": "train",
+    "count": 267,
+    "classes": [
+      "ceramic",
+      "glass",
+      "metal",
+      "plastic"
+    ],
+    "top1_accuracy": 1.0,
+    "top2_accuracy": 1.0,
+    "nll": 0.5833853578267538,
+    "brier_score_sum_over_classes": 0.2724556937033332,
+    "mean_probability_matrix": [
+      null,
+      [
+        0.22063890147617843,
+        0.5614569957085105,
+        0.08434094797017723,
+        0.13356315484513384
+      ],
+      null,
+      null
+    ],
+    "per_true_material": {
+      "ceramic": {
+        "count": 0
+      },
+      "glass": {
+        "count": 267,
+        "mean_probabilities": {
+          "ceramic": 0.22063890147617843,
+          "glass": 0.5614569957085105,
+          "metal": 0.08434094797017723,
+          "plastic": 0.13356315484513384
+        },
+        "std_probabilities": {
+          "ceramic": 0.019766328637609624,
+          "glass": 0.06159318847930619,
+          "metal": 0.011524860679994788,
+          "plastic": 0.046737986482829286
+        },
+        "top1_accuracy": 1.0,
+        "top2_accuracy": 1.0,
+        "mean_true_probability": 0.5614569957085105,
+        "true_probability_quantiles": {
+          "p05": 0.4567814386659975,
+          "p25": 0.5228028404073877,
+          "p50": 0.5611825295871783,
+          "p75": 0.6064634496621538,
+          "p95": 0.6686512160599969
+        },
+        "true_class_rank_counts": {
+          "1": 267,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "second_choice_counts": {
+          "ceramic": 256,
+          "glass": 0,
+          "metal": 0,
+          "plastic": 11
+        },
+        "true_probability_histogram": {
+          "edges": [
+            0.0,
+            0.05,
+            0.1,
+            0.15000000000000002,
+            0.2,
+            0.25,
+            0.30000000000000004,
+            0.35000000000000003,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6000000000000001,
+            0.65,
+            0.7000000000000001,
+            0.75,
+            0.8,
+            0.8500000000000001,
+            0.9,
+            0.9500000000000001,
+            1.0
+          ],
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            11,
+            35,
+            63,
+            84,
+            51,
+            22,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "metal": {
+        "count": 0
+      },
+      "plastic": {
+        "count": 0
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        267,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "simulation_diagnostics": {
+      "all": {
+        "count": 267,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "mean_plausible_family_probability": 0.782095897184689,
+        "family_probability_quantiles": {
+          "p05": 0.6915876678856924,
+          "p50": 0.7865268043215812,
+          "p95": 0.8616579743546705
+        }
+      },
+      "glass": {
+        "count": 267,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "mean_plausible_family_probability": 0.782095897184689,
+        "family_probability_quantiles": {
+          "p05": 0.6915876678856924,
+          "p50": 0.7865268043215812,
+          "p95": 0.8616579743546705
+        }
+      }
+    }
+  },
+  "60_SkullCup": {
+    "material": "glass",
+    "split": "train",
+    "count": 267,
+    "classes": [
+      "ceramic",
+      "glass",
+      "metal",
+      "plastic"
+    ],
+    "top1_accuracy": 0.9962546816479401,
+    "top2_accuracy": 1.0,
+    "nll": 0.2873809832542069,
+    "brier_score_sum_over_classes": 0.1026815482892951,
+    "mean_probability_matrix": [
+      null,
+      [
+        0.1593876876717984,
+        0.7585867860810471,
+        0.05809928432121608,
+        0.02392624192593838
+      ],
+      null,
+      null
+    ],
+    "per_true_material": {
+      "ceramic": {
+        "count": 0
+      },
+      "glass": {
+        "count": 267,
+        "mean_probabilities": {
+          "ceramic": 0.1593876876717984,
+          "glass": 0.7585867860810471,
+          "metal": 0.05809928432121608,
+          "plastic": 0.02392624192593838
+        },
+        "std_probabilities": {
+          "ceramic": 0.050564403846060584,
+          "glass": 0.10194537921966289,
+          "metal": 0.03981837451265911,
+          "plastic": 0.022664053753454014
+        },
+        "top1_accuracy": 0.9962546816479401,
+        "top2_accuracy": 1.0,
+        "mean_true_probability": 0.7585867860810471,
+        "true_probability_quantiles": {
+          "p05": 0.5382681251874244,
+          "p25": 0.7232998471705822,
+          "p50": 0.7874292972730412,
+          "p75": 0.8262016245129034,
+          "p95": 0.8713731536977056
+        },
+        "true_class_rank_counts": {
+          "1": 266,
+          "2": 1,
+          "3": 0,
+          "4": 0
+        },
+        "second_choice_counts": {
+          "ceramic": 266,
+          "glass": 1,
+          "metal": 0,
+          "plastic": 0
+        },
+        "true_probability_histogram": {
+          "edges": [
+            0.0,
+            0.05,
+            0.1,
+            0.15000000000000002,
+            0.2,
+            0.25,
+            0.30000000000000004,
+            0.35000000000000003,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6000000000000001,
+            0.65,
+            0.7000000000000001,
+            0.75,
+            0.8,
+            0.8500000000000001,
+            0.9,
+            0.9500000000000001,
+            1.0
+          ],
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            2,
+            7,
+            5,
+            7,
+            16,
+            14,
+            36,
+            66,
+            79,
+            34,
+            0,
+            0
+          ]
+        }
+      },
+      "metal": {
+        "count": 0
+      },
+      "plastic": {
+        "count": 0
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        266,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "simulation_diagnostics": {
+      "all": {
+        "count": 267,
+        "outside_family_top1": {
+          "count": 1,
+          "fraction": 0.003745318352059925
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 1,
+          "fraction": 0.003745318352059925
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 1,
+          "fraction": 0.003745318352059925
+        },
+        "mean_plausible_family_probability": 0.9179744737528456,
+        "family_probability_quantiles": {
+          "p05": 0.8171196931097401,
+          "p50": 0.9338521389163658,
+          "p95": 0.9746035450186337
+        }
+      },
+      "glass": {
+        "count": 267,
+        "outside_family_top1": {
+          "count": 1,
+          "fraction": 0.003745318352059925
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 1,
+          "fraction": 0.003745318352059925
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 1,
+          "fraction": 0.003745318352059925
+        },
+        "mean_plausible_family_probability": 0.9179744737528456,
+        "family_probability_quantiles": {
+          "p05": 0.8171196931097401,
+          "p50": 0.9338521389163658,
+          "p95": 0.9746035450186337
+        }
+      }
+    }
+  },
+  "61_PlanterCeramic": {
+    "material": "ceramic",
+    "split": "train",
+    "count": 229,
+    "classes": [
+      "ceramic",
+      "glass",
+      "metal",
+      "plastic"
+    ],
+    "top1_accuracy": 1.0,
+    "top2_accuracy": 1.0,
+    "nll": 0.1387546268037776,
+    "brier_score_sum_over_classes": 0.027316202455625348,
+    "mean_probability_matrix": [
+      [
+        0.872032808741195,
+        0.038539804904338525,
+        0.07209952062409077,
+        0.01732786573037577
+      ],
+      null,
+      null,
+      null
+    ],
+    "per_true_material": {
+      "ceramic": {
+        "count": 229,
+        "mean_probabilities": {
+          "ceramic": 0.872032808741195,
+          "glass": 0.038539804904338525,
+          "metal": 0.07209952062409077,
+          "plastic": 0.01732786573037577
+        },
+        "std_probabilities": {
+          "ceramic": 0.050833675032612886,
+          "glass": 0.014261336123166329,
+          "metal": 0.03300524084865106,
+          "plastic": 0.008938338832410539
+        },
+        "top1_accuracy": 1.0,
+        "top2_accuracy": 1.0,
+        "mean_true_probability": 0.8720328087411948,
+        "true_probability_quantiles": {
+          "p05": 0.7831428418544197,
+          "p25": 0.8511424925767042,
+          "p50": 0.8826400101533096,
+          "p75": 0.9084707696025311,
+          "p95": 0.927352597771595
+        },
+        "true_class_rank_counts": {
+          "1": 229,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "second_choice_counts": {
+          "ceramic": 0,
+          "glass": 10,
+          "metal": 219,
+          "plastic": 0
+        },
+        "true_probability_histogram": {
+          "edges": [
+            0.0,
+            0.05,
+            0.1,
+            0.15000000000000002,
+            0.2,
+            0.25,
+            0.30000000000000004,
+            0.35000000000000003,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6000000000000001,
+            0.65,
+            0.7000000000000001,
+            0.75,
+            0.8,
+            0.8500000000000001,
+            0.9,
+            0.9500000000000001,
+            1.0
+          ],
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            4,
+            15,
+            34,
+            90,
+            83,
+            0
+          ]
+        }
+      },
+      "glass": {
+        "count": 0
+      },
+      "metal": {
+        "count": 0
+      },
+      "plastic": {
+        "count": 0
+      }
+    },
+    "confusion_matrix": [
+      [
+        229,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "simulation_diagnostics": {
+      "all": {
+        "count": 229,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "mean_plausible_family_probability": 0.9105726136455334,
+        "family_probability_quantiles": {
+          "p05": 0.8298036629472898,
+          "p50": 0.9213559734272615,
+          "p95": 0.9525425829654606
+        }
+      },
+      "ceramic": {
+        "count": 229,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "mean_plausible_family_probability": 0.9105726136455334,
+        "family_probability_quantiles": {
+          "p05": 0.8298036629472898,
+          "p50": 0.9213559734272615,
+          "p95": 0.9525425829654606
+        }
+      }
+    }
+  },
+  "62_Pot_Hexagonal": {
+    "material": "ceramic",
+    "split": "train",
+    "count": 229,
+    "classes": [
+      "ceramic",
+      "glass",
+      "metal",
+      "plastic"
+    ],
+    "top1_accuracy": 1.0,
+    "top2_accuracy": 1.0,
+    "nll": 0.13287806054939516,
+    "brier_score_sum_over_classes": 0.025875413459427402,
+    "mean_probability_matrix": [
+      [
+        0.8772046408218939,
+        0.021372210917295936,
+        0.07753033075158625,
+        0.023892817509223875
+      ],
+      null,
+      null,
+      null
+    ],
+    "per_true_material": {
+      "ceramic": {
+        "count": 229,
+        "mean_probabilities": {
+          "ceramic": 0.8772046408218939,
+          "glass": 0.021372210917295936,
+          "metal": 0.07753033075158625,
+          "plastic": 0.023892817509223875
+        },
+        "std_probabilities": {
+          "ceramic": 0.05014276290292974,
+          "glass": 0.010440517117033756,
+          "metal": 0.03186098230230285,
+          "plastic": 0.010940733375617106
+        },
+        "top1_accuracy": 1.0,
+        "top2_accuracy": 1.0,
+        "mean_true_probability": 0.877204640821894,
+        "true_probability_quantiles": {
+          "p05": 0.7836426355422638,
+          "p25": 0.8666867519220725,
+          "p50": 0.8904139896270666,
+          "p75": 0.9069570859262769,
+          "p95": 0.9242504897493186
+        },
+        "true_class_rank_counts": {
+          "1": 229,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "second_choice_counts": {
+          "ceramic": 0,
+          "glass": 0,
+          "metal": 229,
+          "plastic": 0
+        },
+        "true_probability_histogram": {
+          "edges": [
+            0.0,
+            0.05,
+            0.1,
+            0.15000000000000002,
+            0.2,
+            0.25,
+            0.30000000000000004,
+            0.35000000000000003,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6000000000000001,
+            0.65,
+            0.7000000000000001,
+            0.75,
+            0.8,
+            0.8500000000000001,
+            0.9,
+            0.9500000000000001,
+            1.0
+          ],
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            0,
+            2,
+            12,
+            22,
+            109,
+            81,
+            0
+          ]
+        }
+      },
+      "glass": {
+        "count": 0
+      },
+      "metal": {
+        "count": 0
+      },
+      "plastic": {
+        "count": 0
+      }
+    },
+    "confusion_matrix": [
+      [
+        229,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "simulation_diagnostics": {
+      "all": {
+        "count": 229,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "mean_plausible_family_probability": 0.8985768517391899,
+        "family_probability_quantiles": {
+          "p05": 0.8210851372610891,
+          "p50": 0.9085542527552567,
+          "p95": 0.9394931015582076
+        }
+      },
+      "ceramic": {
+        "count": 229,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "mean_plausible_family_probability": 0.8985768517391899,
+        "family_probability_quantiles": {
+          "p05": 0.8210851372610891,
+          "p50": 0.9085542527552567,
+          "p95": 0.9394931015582076
+        }
+      }
+    }
+  },
+  "64_CeramicMug": {
+    "material": "ceramic",
+    "split": "valid",
+    "count": 200,
+    "classes": [
+      "ceramic",
+      "glass",
+      "metal",
+      "plastic"
+    ],
+    "top1_accuracy": 0.43,
+    "top2_accuracy": 0.995,
+    "nll": 1.1124440396090278,
+    "brier_score_sum_over_classes": 0.6422884964582027,
+    "mean_probability_matrix": [
+      [
+        0.33283094413862335,
+        0.35617105823735945,
+        0.22316387585102626,
+        0.08783412177299088
+      ],
+      null,
+      null,
+      null
+    ],
+    "per_true_material": {
+      "ceramic": {
+        "count": 200,
+        "mean_probabilities": {
+          "ceramic": 0.33283094413862335,
+          "glass": 0.35617105823735945,
+          "metal": 0.22316387585102626,
+          "plastic": 0.08783412177299088
+        },
+        "std_probabilities": {
+          "ceramic": 0.0518726676280969,
+          "glass": 0.08625488896869397,
+          "metal": 0.043463474233001634,
+          "plastic": 0.027918149841584836
+        },
+        "top1_accuracy": 0.43,
+        "top2_accuracy": 0.995,
+        "mean_true_probability": 0.33283094413862335,
+        "true_probability_quantiles": {
+          "p05": 0.24844756501121426,
+          "p25": 0.2937585206764927,
+          "p50": 0.33427335657661933,
+          "p75": 0.36977786907850724,
+          "p95": 0.41412266968181877
+        },
+        "true_class_rank_counts": {
+          "1": 86,
+          "2": 113,
+          "3": 1,
+          "4": 0
+        },
+        "second_choice_counts": {
+          "ceramic": 113,
+          "glass": 60,
+          "metal": 27,
+          "plastic": 0
+        },
+        "true_probability_histogram": {
+          "edges": [
+            0.0,
+            0.05,
+            0.1,
+            0.15000000000000002,
+            0.2,
+            0.25,
+            0.30000000000000004,
+            0.35000000000000003,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6000000000000001,
+            0.65,
+            0.7000000000000001,
+            0.75,
+            0.8,
+            0.8500000000000001,
+            0.9,
+            0.9500000000000001,
+            1.0
+          ],
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            12,
+            45,
+            69,
+            54,
+            17,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "glass": {
+        "count": 0
+      },
+      "metal": {
+        "count": 0
+      },
+      "plastic": {
+        "count": 0
+      }
+    },
+    "confusion_matrix": [
+      [
+        86,
+        113,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "simulation_diagnostics": {
+      "all": {
+        "count": 200,
+        "outside_family_top1": {
+          "count": 1,
+          "fraction": 0.005
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 1,
+          "fraction": 0.005
+        },
+        "true_probability_lt_25pct": {
+          "count": 12,
+          "fraction": 0.06
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 13,
+          "fraction": 0.065
+        },
+        "mean_plausible_family_probability": 0.6890020023759829,
+        "family_probability_quantiles": {
+          "p05": 0.6106415570545926,
+          "p50": 0.6945550013491419,
+          "p95": 0.759739473068849
+        }
+      },
+      "ceramic": {
+        "count": 200,
+        "outside_family_top1": {
+          "count": 1,
+          "fraction": 0.005
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 1,
+          "fraction": 0.005
+        },
+        "true_probability_lt_25pct": {
+          "count": 12,
+          "fraction": 0.06
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 13,
+          "fraction": 0.065
+        },
+        "mean_plausible_family_probability": 0.6890020023759829,
+        "family_probability_quantiles": {
+          "p05": 0.6106415570545926,
+          "p50": 0.6945550013491419,
+          "p95": 0.759739473068849
+        }
+      }
+    }
+  },
+  "65_PitcherCeramic": {
+    "material": "ceramic",
+    "split": "train",
+    "count": 228,
+    "classes": [
+      "ceramic",
+      "glass",
+      "metal",
+      "plastic"
+    ],
+    "top1_accuracy": 1.0,
+    "top2_accuracy": 1.0,
+    "nll": 0.268803144529603,
+    "brier_score_sum_over_classes": 0.08381865645195767,
+    "mean_probability_matrix": [
+      [
+        0.7700439371045757,
+        0.0889204533727744,
+        0.10423638582179098,
+        0.036799223700858884
+      ],
+      null,
+      null,
+      null
+    ],
+    "per_true_material": {
+      "ceramic": {
+        "count": 228,
+        "mean_probabilities": {
+          "ceramic": 0.7700439371045757,
+          "glass": 0.0889204533727744,
+          "metal": 0.10423638582179098,
+          "plastic": 0.036799223700858884
+        },
+        "std_probabilities": {
+          "ceramic": 0.08751732096038053,
+          "glass": 0.02779377573392847,
+          "metal": 0.04158529309887087,
+          "plastic": 0.025524488783310404
+        },
+        "top1_accuracy": 1.0,
+        "top2_accuracy": 1.0,
+        "mean_true_probability": 0.7700439371045757,
+        "true_probability_quantiles": {
+          "p05": 0.5871598549393807,
+          "p25": 0.7273947551471172,
+          "p50": 0.7949841265483504,
+          "p75": 0.8329316054498471,
+          "p95": 0.8626821208320613
+        },
+        "true_class_rank_counts": {
+          "1": 228,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "second_choice_counts": {
+          "ceramic": 0,
+          "glass": 72,
+          "metal": 156,
+          "plastic": 0
+        },
+        "true_probability_histogram": {
+          "edges": [
+            0.0,
+            0.05,
+            0.1,
+            0.15000000000000002,
+            0.2,
+            0.25,
+            0.30000000000000004,
+            0.35000000000000003,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6000000000000001,
+            0.65,
+            0.7000000000000001,
+            0.75,
+            0.8,
+            0.8500000000000001,
+            0.9,
+            0.9500000000000001,
+            1.0
+          ],
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            2,
+            3,
+            7,
+            10,
+            19,
+            28,
+            51,
+            80,
+            27,
+            0,
+            0
+          ]
+        }
+      },
+      "glass": {
+        "count": 0
+      },
+      "metal": {
+        "count": 0
+      },
+      "plastic": {
+        "count": 0
+      }
+    },
+    "confusion_matrix": [
+      [
+        228,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "simulation_diagnostics": {
+      "all": {
+        "count": 228,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "mean_plausible_family_probability": 0.8589643904773501,
+        "family_probability_quantiles": {
+          "p05": 0.7363909697311053,
+          "p50": 0.8782431854900028,
+          "p95": 0.9285994433239608
+        }
+      },
+      "ceramic": {
+        "count": 228,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "mean_plausible_family_probability": 0.8589643904773501,
+        "family_probability_quantiles": {
+          "p05": 0.7363909697311053,
+          "p50": 0.8782431854900028,
+          "p95": 0.9285994433239608
+        }
+      }
+    }
+  },
+  "67_IronPlate": {
+    "material": "metal",
+    "split": "train",
+    "count": 200,
+    "classes": [
+      "ceramic",
+      "glass",
+      "metal",
+      "plastic"
+    ],
+    "top1_accuracy": 1.0,
+    "top2_accuracy": 1.0,
+    "nll": 0.06665185593870132,
+    "brier_score_sum_over_classes": 0.009679602917825462,
+    "mean_probability_matrix": [
+      null,
+      null,
+      [
+        0.024676937264865507,
+        0.020412432833867653,
+        0.9374483144081337,
+        0.017462315493133068
+      ],
+      null
+    ],
+    "per_true_material": {
+      "ceramic": {
+        "count": 0
+      },
+      "glass": {
+        "count": 0
+      },
+      "metal": {
+        "count": 200,
+        "mean_probabilities": {
+          "ceramic": 0.024676937264865507,
+          "glass": 0.020412432833867653,
+          "metal": 0.9374483144081337,
+          "plastic": 0.017462315493133068
+        },
+        "std_probabilities": {
+          "ceramic": 0.024842303896337573,
+          "glass": 0.02191995017740932,
+          "metal": 0.05627798191582389,
+          "plastic": 0.013095911992408093
+        },
+        "top1_accuracy": 1.0,
+        "top2_accuracy": 1.0,
+        "mean_true_probability": 0.9374483144081337,
+        "true_probability_quantiles": {
+          "p05": 0.8268697757304732,
+          "p25": 0.9301027290426586,
+          "p50": 0.955384589003303,
+          "p75": 0.9708346200773079,
+          "p95": 0.9788739033723862
+        },
+        "true_class_rank_counts": {
+          "1": 200,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "second_choice_counts": {
+          "ceramic": 103,
+          "glass": 74,
+          "metal": 0,
+          "plastic": 23
+        },
+        "true_probability_histogram": {
+          "edges": [
+            0.0,
+            0.05,
+            0.1,
+            0.15000000000000002,
+            0.2,
+            0.25,
+            0.30000000000000004,
+            0.35000000000000003,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6000000000000001,
+            0.65,
+            0.7000000000000001,
+            0.75,
+            0.8,
+            0.8500000000000001,
+            0.9,
+            0.9500000000000001,
+            1.0
+          ],
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            3,
+            2,
+            9,
+            11,
+            56,
+            117
+          ]
+        }
+      },
+      "plastic": {
+        "count": 0
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        200,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "simulation_diagnostics": {
+      "all": {
+        "count": 200,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "mean_plausible_family_probability": 0.9374483144081338,
+        "family_probability_quantiles": {
+          "p05": 0.8268697757304732,
+          "p50": 0.955384589003303,
+          "p95": 0.9788739033723862
+        }
+      },
+      "metal": {
+        "count": 200,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "mean_plausible_family_probability": 0.9374483144081338,
+        "family_probability_quantiles": {
+          "p05": 0.8268697757304732,
+          "p50": 0.955384589003303,
+          "p95": 0.9788739033723862
+        }
+      }
+    }
+  },
+  "6_Bowl": {
+    "material": "glass",
+    "split": "valid",
+    "count": 200,
+    "classes": [
+      "ceramic",
+      "glass",
+      "metal",
+      "plastic"
+    ],
+    "top1_accuracy": 0.09,
+    "top2_accuracy": 0.79,
+    "nll": 1.752572425608684,
+    "brier_score_sum_over_classes": 1.0736334505020835,
+    "mean_probability_matrix": [
+      null,
+      [
+        0.5478088239909189,
+        0.2046414807348375,
+        0.09033133608884157,
+        0.15721835918540203
+      ],
+      null,
+      null
+    ],
+    "per_true_material": {
+      "ceramic": {
+        "count": 0
+      },
+      "glass": {
+        "count": 200,
+        "mean_probabilities": {
+          "ceramic": 0.5478088239909189,
+          "glass": 0.2046414807348375,
+          "metal": 0.09033133608884157,
+          "plastic": 0.15721835918540203
+        },
+        "std_probabilities": {
+          "ceramic": 0.2635663133549236,
+          "glass": 0.10577585496077276,
+          "metal": 0.04984402124006049,
+          "plastic": 0.15788048158649973
+        },
+        "top1_accuracy": 0.09,
+        "top2_accuracy": 0.79,
+        "mean_true_probability": 0.2046414807348375,
+        "true_probability_quantiles": {
+          "p05": 0.05817706474743909,
+          "p25": 0.10213766537974252,
+          "p50": 0.22111524724615256,
+          "p75": 0.2765235757536707,
+          "p95": 0.3600386833334105
+        },
+        "true_class_rank_counts": {
+          "1": 18,
+          "2": 140,
+          "3": 42,
+          "4": 0
+        },
+        "second_choice_counts": {
+          "ceramic": 44,
+          "glass": 140,
+          "metal": 3,
+          "plastic": 13
+        },
+        "true_probability_histogram": {
+          "edges": [
+            0.0,
+            0.05,
+            0.1,
+            0.15000000000000002,
+            0.2,
+            0.25,
+            0.30000000000000004,
+            0.35000000000000003,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6000000000000001,
+            0.65,
+            0.7000000000000001,
+            0.75,
+            0.8,
+            0.8500000000000001,
+            0.9,
+            0.9500000000000001,
+            1.0
+          ],
+          "counts": [
+            4,
+            46,
+            21,
+            19,
+            33,
+            51,
+            15,
+            4,
+            5,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "metal": {
+        "count": 0
+      },
+      "plastic": {
+        "count": 0
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        136,
+        18,
+        0,
+        46
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "simulation_diagnostics": {
+      "all": {
+        "count": 200,
+        "outside_family_top1": {
+          "count": 46,
+          "fraction": 0.23
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 22,
+          "fraction": 0.11
+        },
+        "true_probability_lt_25pct": {
+          "count": 123,
+          "fraction": 0.615
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 58,
+          "fraction": 0.29
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 141,
+          "fraction": 0.705
+        },
+        "mean_plausible_family_probability": 0.7524503047257565,
+        "family_probability_quantiles": {
+          "p05": 0.44002474048239404,
+          "p50": 0.7754118574257242,
+          "p95": 0.9696132268773291
+        }
+      },
+      "glass": {
+        "count": 200,
+        "outside_family_top1": {
+          "count": 46,
+          "fraction": 0.23
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 22,
+          "fraction": 0.11
+        },
+        "true_probability_lt_25pct": {
+          "count": 123,
+          "fraction": 0.615
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 58,
+          "fraction": 0.29
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 141,
+          "fraction": 0.705
+        },
+        "mean_plausible_family_probability": 0.7524503047257565,
+        "family_probability_quantiles": {
+          "p05": 0.44002474048239404,
+          "p50": 0.7754118574257242,
+          "p95": 0.9696132268773291
+        }
+      }
+    }
+  },
+  "73_PlasticBin": {
+    "material": "plastic",
+    "split": "train",
+    "count": 228,
+    "classes": [
+      "ceramic",
+      "glass",
+      "metal",
+      "plastic"
+    ],
+    "top1_accuracy": 1.0,
+    "top2_accuracy": 1.0,
+    "nll": 0.04151796460313056,
+    "brier_score_sum_over_classes": 0.002336351891721426,
+    "mean_probability_matrix": [
+      null,
+      null,
+      null,
+      [
+        0.014920480343207254,
+        0.007814575684200825,
+        0.017902819668096377,
+        0.9593621243044956
+      ]
+    ],
+    "per_true_material": {
+      "ceramic": {
+        "count": 0
+      },
+      "glass": {
+        "count": 0
+      },
+      "metal": {
+        "count": 0
+      },
+      "plastic": {
+        "count": 228,
+        "mean_probabilities": {
+          "ceramic": 0.014920480343207254,
+          "glass": 0.007814575684200825,
+          "metal": 0.017902819668096377,
+          "plastic": 0.9593621243044956
+        },
+        "std_probabilities": {
+          "ceramic": 0.0027959998722648276,
+          "glass": 0.0018056469693657027,
+          "metal": 0.0034862132736940346,
+          "plastic": 0.007581821190207099
+        },
+        "top1_accuracy": 1.0,
+        "top2_accuracy": 1.0,
+        "mean_true_probability": 0.9593621243044955,
+        "true_probability_quantiles": {
+          "p05": 0.9459531409245241,
+          "p25": 0.9547695574332795,
+          "p50": 0.9596950658594241,
+          "p75": 0.9636513542189211,
+          "p95": 0.9717074500370451
+        },
+        "true_class_rank_counts": {
+          "1": 228,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "second_choice_counts": {
+          "ceramic": 17,
+          "glass": 0,
+          "metal": 211,
+          "plastic": 0
+        },
+        "true_probability_histogram": {
+          "edges": [
+            0.0,
+            0.05,
+            0.1,
+            0.15000000000000002,
+            0.2,
+            0.25,
+            0.30000000000000004,
+            0.35000000000000003,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6000000000000001,
+            0.65,
+            0.7000000000000001,
+            0.75,
+            0.8,
+            0.8500000000000001,
+            0.9,
+            0.9500000000000001,
+            1.0
+          ],
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            21,
+            207
+          ]
+        }
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        228
+      ]
+    ],
+    "simulation_diagnostics": {
+      "all": {
+        "count": 228,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "mean_plausible_family_probability": 0.9593621243044955,
+        "family_probability_quantiles": {
+          "p05": 0.9459531409245241,
+          "p50": 0.9596950658594241,
+          "p95": 0.9717074500370451
+        }
+      },
+      "plastic": {
+        "count": 228,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "mean_plausible_family_probability": 0.9593621243044955,
+        "family_probability_quantiles": {
+          "p05": 0.9459531409245241,
+          "p50": 0.9596950658594241,
+          "p95": 0.9717074500370451
+        }
+      }
+    }
+  },
+  "74_FlowerPotLargeCeramic": {
+    "material": "ceramic",
+    "split": "train",
+    "count": 228,
+    "classes": [
+      "ceramic",
+      "glass",
+      "metal",
+      "plastic"
+    ],
+    "top1_accuracy": 1.0,
+    "top2_accuracy": 1.0,
+    "nll": 0.24748189994926473,
+    "brier_score_sum_over_classes": 0.07932741119779033,
+    "mean_probability_matrix": [
+      [
+        0.7900083323342922,
+        0.07060446598430492,
+        0.09919645209262527,
+        0.04019074958877756
+      ],
+      null,
+      null,
+      null
+    ],
+    "per_true_material": {
+      "ceramic": {
+        "count": 228,
+        "mean_probabilities": {
+          "ceramic": 0.7900083323342922,
+          "glass": 0.07060446598430492,
+          "metal": 0.09919645209262527,
+          "plastic": 0.04019074958877756
+        },
+        "std_probabilities": {
+          "ceramic": 0.1160593822378275,
+          "glass": 0.04465700119283151,
+          "metal": 0.05233748467682506,
+          "plastic": 0.024237313553785046
+        },
+        "top1_accuracy": 1.0,
+        "top2_accuracy": 1.0,
+        "mean_true_probability": 0.7900083323342922,
+        "true_probability_quantiles": {
+          "p05": 0.5794390738406875,
+          "p25": 0.7038061356046432,
+          "p50": 0.8117534293070667,
+          "p75": 0.8874406808941693,
+          "p95": 0.92961701191669
+        },
+        "true_class_rank_counts": {
+          "1": 228,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "second_choice_counts": {
+          "ceramic": 0,
+          "glass": 15,
+          "metal": 212,
+          "plastic": 1
+        },
+        "true_probability_histogram": {
+          "edges": [
+            0.0,
+            0.05,
+            0.1,
+            0.15000000000000002,
+            0.2,
+            0.25,
+            0.30000000000000004,
+            0.35000000000000003,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6000000000000001,
+            0.65,
+            0.7000000000000001,
+            0.75,
+            0.8,
+            0.8500000000000001,
+            0.9,
+            0.9500000000000001,
+            1.0
+          ],
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            7,
+            8,
+            24,
+            16,
+            20,
+            32,
+            23,
+            53,
+            41,
+            3
+          ]
+        }
+      },
+      "glass": {
+        "count": 0
+      },
+      "metal": {
+        "count": 0
+      },
+      "plastic": {
+        "count": 0
+      }
+    },
+    "confusion_matrix": [
+      [
+        228,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "simulation_diagnostics": {
+      "all": {
+        "count": 228,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "mean_plausible_family_probability": 0.8606127983185973,
+        "family_probability_quantiles": {
+          "p05": 0.7317141556129495,
+          "p50": 0.8773419100672739,
+          "p95": 0.954270125565314
+        }
+      },
+      "ceramic": {
+        "count": 228,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "mean_plausible_family_probability": 0.8606127983185973,
+        "family_probability_quantiles": {
+          "p05": 0.7317141556129495,
+          "p50": 0.8773419100672739,
+          "p95": 0.954270125565314
+        }
+      }
+    }
+  },
+  "78_CeramicCup": {
+    "material": "ceramic",
+    "split": "test",
+    "count": 200,
+    "classes": [
+      "ceramic",
+      "glass",
+      "metal",
+      "plastic"
+    ],
+    "top1_accuracy": 0.3,
+    "top2_accuracy": 1.0,
+    "nll": 1.0756973069598188,
+    "brier_score_sum_over_classes": 0.6393006568027804,
+    "mean_probability_matrix": [
+      [
+        0.3468221822576347,
+        0.41262364700849474,
+        0.12321990443078956,
+        0.11733426630308101
+      ],
+      null,
+      null,
+      null
+    ],
+    "per_true_material": {
+      "ceramic": {
+        "count": 200,
+        "mean_probabilities": {
+          "ceramic": 0.3468221822576347,
+          "glass": 0.41262364700849474,
+          "metal": 0.12321990443078956,
+          "plastic": 0.11733426630308101
+        },
+        "std_probabilities": {
+          "ceramic": 0.06461043074400073,
+          "glass": 0.08784465627457136,
+          "metal": 0.025782584426162804,
+          "plastic": 0.02991175668663694
+        },
+        "top1_accuracy": 0.3,
+        "top2_accuracy": 1.0,
+        "mean_true_probability": 0.3468221822576347,
+        "true_probability_quantiles": {
+          "p05": 0.2587695604193552,
+          "p25": 0.29637442497109917,
+          "p50": 0.33792783774865376,
+          "p75": 0.37856716784538624,
+          "p95": 0.4677948345247857
+        },
+        "true_class_rank_counts": {
+          "1": 60,
+          "2": 140,
+          "3": 0,
+          "4": 0
+        },
+        "second_choice_counts": {
+          "ceramic": 140,
+          "glass": 60,
+          "metal": 0,
+          "plastic": 0
+        },
+        "true_probability_histogram": {
+          "edges": [
+            0.0,
+            0.05,
+            0.1,
+            0.15000000000000002,
+            0.2,
+            0.25,
+            0.30000000000000004,
+            0.35000000000000003,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6000000000000001,
+            0.65,
+            0.7000000000000001,
+            0.75,
+            0.8,
+            0.8500000000000001,
+            0.9,
+            0.9500000000000001,
+            1.0
+          ],
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            6,
+            51,
+            55,
+            49,
+            17,
+            19,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "glass": {
+        "count": 0
+      },
+      "metal": {
+        "count": 0
+      },
+      "plastic": {
+        "count": 0
+      }
+    },
+    "confusion_matrix": [
+      [
+        60,
+        140,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "simulation_diagnostics": {
+      "all": {
+        "count": 200,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 6,
+          "fraction": 0.03
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 6,
+          "fraction": 0.03
+        },
+        "mean_plausible_family_probability": 0.7594458292661294,
+        "family_probability_quantiles": {
+          "p05": 0.6842998580637388,
+          "p50": 0.7611105859478872,
+          "p95": 0.8278632447760137
+        }
+      },
+      "ceramic": {
+        "count": 200,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 6,
+          "fraction": 0.03
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 6,
+          "fraction": 0.03
+        },
+        "mean_plausible_family_probability": 0.7594458292661294,
+        "family_probability_quantiles": {
+          "p05": 0.6842998580637388,
+          "p50": 0.7611105859478872,
+          "p95": 0.8278632447760137
+        }
+      }
+    }
+  },
+  "79_LargeSwanCeramic": {
+    "material": "ceramic",
+    "split": "train",
+    "count": 228,
+    "classes": [
+      "ceramic",
+      "glass",
+      "metal",
+      "plastic"
+    ],
+    "top1_accuracy": 0.7192982456140351,
+    "top2_accuracy": 1.0,
+    "nll": 0.5669466628687415,
+    "brier_score_sum_over_classes": 0.3145731738155391,
+    "mean_probability_matrix": [
+      [
+        0.6101525075220686,
+        0.05967591438967049,
+        0.28492115749969865,
+        0.04525042058856225
+      ],
+      null,
+      null,
+      null
+    ],
+    "per_true_material": {
+      "ceramic": {
+        "count": 228,
+        "mean_probabilities": {
+          "ceramic": 0.6101525075220686,
+          "glass": 0.05967591438967049,
+          "metal": 0.28492115749969865,
+          "plastic": 0.04525042058856225
+        },
+        "std_probabilities": {
+          "ceramic": 0.21333376922038935,
+          "glass": 0.030120105034579427,
+          "metal": 0.16945921180805396,
+          "plastic": 0.02585116685714564
+        },
+        "top1_accuracy": 0.7192982456140351,
+        "top2_accuracy": 1.0,
+        "mean_true_probability": 0.6101525075220686,
+        "true_probability_quantiles": {
+          "p05": 0.27882822979565364,
+          "p25": 0.40093806952622335,
+          "p50": 0.6717389094713748,
+          "p75": 0.8105065146466618,
+          "p95": 0.8771297950471387
+        },
+        "true_class_rank_counts": {
+          "1": 164,
+          "2": 64,
+          "3": 0,
+          "4": 0
+        },
+        "second_choice_counts": {
+          "ceramic": 64,
+          "glass": 0,
+          "metal": 164,
+          "plastic": 0
+        },
+        "true_probability_histogram": {
+          "edges": [
+            0.0,
+            0.05,
+            0.1,
+            0.15000000000000002,
+            0.2,
+            0.25,
+            0.30000000000000004,
+            0.35000000000000003,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6000000000000001,
+            0.65,
+            0.7000000000000001,
+            0.75,
+            0.8,
+            0.8500000000000001,
+            0.9,
+            0.9500000000000001,
+            1.0
+          ],
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            2,
+            18,
+            15,
+            20,
+            19,
+            14,
+            8,
+            4,
+            12,
+            9,
+            16,
+            29,
+            36,
+            20,
+            6,
+            0
+          ]
+        }
+      },
+      "glass": {
+        "count": 0
+      },
+      "metal": {
+        "count": 0
+      },
+      "plastic": {
+        "count": 0
+      }
+    },
+    "confusion_matrix": [
+      [
+        164,
+        0,
+        64,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "simulation_diagnostics": {
+      "all": {
+        "count": 228,
+        "outside_family_top1": {
+          "count": 64,
+          "fraction": 0.2807017543859649
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 62,
+          "fraction": 0.2719298245614035
+        },
+        "true_probability_lt_25pct": {
+          "count": 2,
+          "fraction": 0.008771929824561403
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 66,
+          "fraction": 0.2894736842105263
+        },
+        "mean_plausible_family_probability": 0.6698284219117392,
+        "family_probability_quantiles": {
+          "p05": 0.34976104026075405,
+          "p50": 0.7254921376549146,
+          "p95": 0.9077048712378605
+        }
+      },
+      "ceramic": {
+        "count": 228,
+        "outside_family_top1": {
+          "count": 64,
+          "fraction": 0.2807017543859649
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 62,
+          "fraction": 0.2719298245614035
+        },
+        "true_probability_lt_25pct": {
+          "count": 2,
+          "fraction": 0.008771929824561403
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 66,
+          "fraction": 0.2894736842105263
+        },
+        "mean_plausible_family_probability": 0.6698284219117392,
+        "family_probability_quantiles": {
+          "p05": 0.34976104026075405,
+          "p50": 0.7254921376549146,
+          "p95": 0.9077048712378605
+        }
+      }
+    }
+  },
+  "86_MetalHoledSpoon": {
+    "material": "metal",
+    "split": "train",
+    "count": 200,
+    "classes": [
+      "ceramic",
+      "glass",
+      "metal",
+      "plastic"
+    ],
+    "top1_accuracy": 1.0,
+    "top2_accuracy": 1.0,
+    "nll": 0.10036537854846721,
+    "brier_score_sum_over_classes": 0.013430398142514677,
+    "mean_probability_matrix": [
+      null,
+      null,
+      [
+        0.04388153810044477,
+        0.027986770137970275,
+        0.9049123880825999,
+        0.023219303678984976
+      ],
+      null
+    ],
+    "per_true_material": {
+      "ceramic": {
+        "count": 0
+      },
+      "glass": {
+        "count": 0
+      },
+      "metal": {
+        "count": 200,
+        "mean_probabilities": {
+          "ceramic": 0.04388153810044477,
+          "glass": 0.027986770137970275,
+          "metal": 0.9049123880825999,
+          "plastic": 0.023219303678984976
+        },
+        "std_probabilities": {
+          "ceramic": 0.015495289455905755,
+          "glass": 0.009482614834869436,
+          "metal": 0.026912898034600955,
+          "plastic": 0.009296848399198875
+        },
+        "top1_accuracy": 1.0,
+        "top2_accuracy": 1.0,
+        "mean_true_probability": 0.9049123880825999,
+        "true_probability_quantiles": {
+          "p05": 0.8602855011571159,
+          "p25": 0.8870572547052452,
+          "p50": 0.9084890625813504,
+          "p75": 0.9254310573510491,
+          "p95": 0.9421988239785672
+        },
+        "true_class_rank_counts": {
+          "1": 200,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "second_choice_counts": {
+          "ceramic": 184,
+          "glass": 2,
+          "metal": 0,
+          "plastic": 14
+        },
+        "true_probability_histogram": {
+          "edges": [
+            0.0,
+            0.05,
+            0.1,
+            0.15000000000000002,
+            0.2,
+            0.25,
+            0.30000000000000004,
+            0.35000000000000003,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6000000000000001,
+            0.65,
+            0.7000000000000001,
+            0.75,
+            0.8,
+            0.8500000000000001,
+            0.9,
+            0.9500000000000001,
+            1.0
+          ],
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            72,
+            119,
+            3
+          ]
+        }
+      },
+      "plastic": {
+        "count": 0
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        200,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "simulation_diagnostics": {
+      "all": {
+        "count": 200,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "mean_plausible_family_probability": 0.9049123880825999,
+        "family_probability_quantiles": {
+          "p05": 0.8602855011571159,
+          "p50": 0.9084890625813504,
+          "p95": 0.9421988239785672
+        }
+      },
+      "metal": {
+        "count": 200,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "mean_plausible_family_probability": 0.9049123880825999,
+        "family_probability_quantiles": {
+          "p05": 0.8602855011571159,
+          "p50": 0.9084890625813504,
+          "p95": 0.9421988239785672
+        }
+      }
+    }
+  },
+  "89_MetalSpatula": {
+    "material": "metal",
+    "split": "train",
+    "count": 200,
+    "classes": [
+      "ceramic",
+      "glass",
+      "metal",
+      "plastic"
+    ],
+    "top1_accuracy": 1.0,
+    "top2_accuracy": 1.0,
+    "nll": 0.04450713745982661,
+    "brier_score_sum_over_classes": 0.002867626415355461,
+    "mean_probability_matrix": [
+      null,
+      null,
+      [
+        0.014125564328710115,
+        0.009322000128771268,
+        0.9565777947336871,
+        0.01997464080883152
+      ],
+      null
+    ],
+    "per_true_material": {
+      "ceramic": {
+        "count": 0
+      },
+      "glass": {
+        "count": 0
+      },
+      "metal": {
+        "count": 200,
+        "mean_probabilities": {
+          "ceramic": 0.014125564328710115,
+          "glass": 0.009322000128771268,
+          "metal": 0.9565777947336871,
+          "plastic": 0.01997464080883152
+        },
+        "std_probabilities": {
+          "ceramic": 0.005662628496590909,
+          "glass": 0.003092998096228134,
+          "metal": 0.014360000905147476,
+          "plastic": 0.006991376903655014
+        },
+        "top1_accuracy": 1.0,
+        "top2_accuracy": 1.0,
+        "mean_true_probability": 0.9565777947336871,
+        "true_probability_quantiles": {
+          "p05": 0.9319929366287345,
+          "p25": 0.9487478153173305,
+          "p50": 0.9593629225252547,
+          "p75": 0.966730354625225,
+          "p95": 0.9760198505956588
+        },
+        "true_class_rank_counts": {
+          "1": 200,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "second_choice_counts": {
+          "ceramic": 16,
+          "glass": 1,
+          "metal": 0,
+          "plastic": 183
+        },
+        "true_probability_histogram": {
+          "edges": [
+            0.0,
+            0.05,
+            0.1,
+            0.15000000000000002,
+            0.2,
+            0.25,
+            0.30000000000000004,
+            0.35000000000000003,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6000000000000001,
+            0.65,
+            0.7000000000000001,
+            0.75,
+            0.8,
+            0.8500000000000001,
+            0.9,
+            0.9500000000000001,
+            1.0
+          ],
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            54,
+            145
+          ]
+        }
+      },
+      "plastic": {
+        "count": 0
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        200,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "simulation_diagnostics": {
+      "all": {
+        "count": 200,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "mean_plausible_family_probability": 0.9565777947336869,
+        "family_probability_quantiles": {
+          "p05": 0.9319929366287345,
+          "p50": 0.9593629225252547,
+          "p95": 0.9760198505956588
+        }
+      },
+      "metal": {
+        "count": 200,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "mean_plausible_family_probability": 0.9565777947336869,
+        "family_probability_quantiles": {
+          "p05": 0.9319929366287345,
+          "p50": 0.9593629225252547,
+          "p95": 0.9760198505956588
+        }
+      }
+    }
+  },
+  "90_MetalLadle": {
+    "material": "metal",
+    "split": "test",
+    "count": 200,
+    "classes": [
+      "ceramic",
+      "glass",
+      "metal",
+      "plastic"
+    ],
+    "top1_accuracy": 1.0,
+    "top2_accuracy": 1.0,
+    "nll": 0.11440929701734992,
+    "brier_score_sum_over_classes": 0.01855180316412135,
+    "mean_probability_matrix": [
+      null,
+      null,
+      [
+        0.050760622166659136,
+        0.039827300264929456,
+        0.8929562503291848,
+        0.016455827239226617
+      ],
+      null
+    ],
+    "per_true_material": {
+      "ceramic": {
+        "count": 0
+      },
+      "glass": {
+        "count": 0
+      },
+      "metal": {
+        "count": 200,
+        "mean_probabilities": {
+          "ceramic": 0.050760622166659136,
+          "glass": 0.039827300264929456,
+          "metal": 0.8929562503291848,
+          "plastic": 0.016455827239226617
+        },
+        "std_probabilities": {
+          "ceramic": 0.020896658252370623,
+          "glass": 0.018874247082241957,
+          "metal": 0.04280249478214025,
+          "plastic": 0.005901599160711768
+        },
+        "top1_accuracy": 1.0,
+        "top2_accuracy": 1.0,
+        "mean_true_probability": 0.8929562503291847,
+        "true_probability_quantiles": {
+          "p05": 0.8135161473723888,
+          "p25": 0.8702746951789575,
+          "p50": 0.9004377826391423,
+          "p75": 0.9238506312266592,
+          "p95": 0.9511284178191813
+        },
+        "true_class_rank_counts": {
+          "1": 200,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "second_choice_counts": {
+          "ceramic": 168,
+          "glass": 31,
+          "metal": 0,
+          "plastic": 1
+        },
+        "true_probability_histogram": {
+          "edges": [
+            0.0,
+            0.05,
+            0.1,
+            0.15000000000000002,
+            0.2,
+            0.25,
+            0.30000000000000004,
+            0.35000000000000003,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6000000000000001,
+            0.65,
+            0.7000000000000001,
+            0.75,
+            0.8,
+            0.8500000000000001,
+            0.9,
+            0.9500000000000001,
+            1.0
+          ],
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            5,
+            20,
+            71,
+            91,
+            12
+          ]
+        }
+      },
+      "plastic": {
+        "count": 0
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        200,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "simulation_diagnostics": {
+      "all": {
+        "count": 200,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "mean_plausible_family_probability": 0.8929562503291848,
+        "family_probability_quantiles": {
+          "p05": 0.8135161473723888,
+          "p50": 0.9004377826391423,
+          "p95": 0.9511284178191813
+        }
+      },
+      "metal": {
+        "count": 200,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "mean_plausible_family_probability": 0.8929562503291848,
+        "family_probability_quantiles": {
+          "p05": 0.8135161473723888,
+          "p50": 0.9004377826391423,
+          "p95": 0.9511284178191813
+        }
+      }
+    }
+  },
+  "91_MetalSpoon": {
+    "material": "metal",
+    "split": "train",
+    "count": 200,
+    "classes": [
+      "ceramic",
+      "glass",
+      "metal",
+      "plastic"
+    ],
+    "top1_accuracy": 1.0,
+    "top2_accuracy": 1.0,
+    "nll": 0.058803509222451276,
+    "brier_score_sum_over_classes": 0.005011438023648508,
+    "mean_probability_matrix": [
+      null,
+      null,
+      [
+        0.025955042644932754,
+        0.013984202758371214,
+        0.9431110749426831,
+        0.016949679654013002
+      ],
+      null
+    ],
+    "per_true_material": {
+      "ceramic": {
+        "count": 0
+      },
+      "glass": {
+        "count": 0
+      },
+      "metal": {
+        "count": 200,
+        "mean_probabilities": {
+          "ceramic": 0.025955042644932754,
+          "glass": 0.013984202758371214,
+          "metal": 0.9431110749426831,
+          "plastic": 0.016949679654013002
+        },
+        "std_probabilities": {
+          "ceramic": 0.011513725964024476,
+          "glass": 0.004983359077004386,
+          "metal": 0.020210259810157845,
+          "plastic": 0.007260858678641907
+        },
+        "top1_accuracy": 1.0,
+        "top2_accuracy": 1.0,
+        "mean_true_probability": 0.9431110749426831,
+        "true_probability_quantiles": {
+          "p05": 0.9078570740390624,
+          "p25": 0.9296934094928017,
+          "p50": 0.9452758226072826,
+          "p75": 0.9599597273268755,
+          "p95": 0.9682368575000473
+        },
+        "true_class_rank_counts": {
+          "1": 200,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "second_choice_counts": {
+          "ceramic": 170,
+          "glass": 1,
+          "metal": 0,
+          "plastic": 29
+        },
+        "true_probability_histogram": {
+          "edges": [
+            0.0,
+            0.05,
+            0.1,
+            0.15000000000000002,
+            0.2,
+            0.25,
+            0.30000000000000004,
+            0.35000000000000003,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6000000000000001,
+            0.65,
+            0.7000000000000001,
+            0.75,
+            0.8,
+            0.8500000000000001,
+            0.9,
+            0.9500000000000001,
+            1.0
+          ],
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            108,
+            86
+          ]
+        }
+      },
+      "plastic": {
+        "count": 0
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        200,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "simulation_diagnostics": {
+      "all": {
+        "count": 200,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "mean_plausible_family_probability": 0.943111074942683,
+        "family_probability_quantiles": {
+          "p05": 0.9078570740390624,
+          "p50": 0.9452758226072826,
+          "p95": 0.9682368575000473
+        }
+      },
+      "metal": {
+        "count": 200,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "mean_plausible_family_probability": 0.943111074942683,
+        "family_probability_quantiles": {
+          "p05": 0.9078570740390624,
+          "p50": 0.9452758226072826,
+          "p95": 0.9682368575000473
+        }
+      }
+    }
+  },
+  "92_MetalSpatula": {
+    "material": "metal",
+    "split": "train",
+    "count": 200,
+    "classes": [
+      "ceramic",
+      "glass",
+      "metal",
+      "plastic"
+    ],
+    "top1_accuracy": 1.0,
+    "top2_accuracy": 1.0,
+    "nll": 0.10911709197348797,
+    "brier_score_sum_over_classes": 0.015454467179208764,
+    "mean_probability_matrix": [
+      null,
+      null,
+      [
+        0.036739241760462976,
+        0.029021207735079,
+        0.8971205147685214,
+        0.03711903573593656
+      ],
+      null
+    ],
+    "per_true_material": {
+      "ceramic": {
+        "count": 0
+      },
+      "glass": {
+        "count": 0
+      },
+      "metal": {
+        "count": 200,
+        "mean_probabilities": {
+          "ceramic": 0.036739241760462976,
+          "glass": 0.029021207735079,
+          "metal": 0.8971205147685214,
+          "plastic": 0.03711903573593656
+        },
+        "std_probabilities": {
+          "ceramic": 0.017027047608652413,
+          "glass": 0.007570893961660293,
+          "metal": 0.02946661632601828,
+          "plastic": 0.009215923006507499
+        },
+        "top1_accuracy": 1.0,
+        "top2_accuracy": 1.0,
+        "mean_true_probability": 0.8971205147685214,
+        "true_probability_quantiles": {
+          "p05": 0.8337996771133034,
+          "p25": 0.8827270985766273,
+          "p50": 0.9024860349639059,
+          "p75": 0.9187059802665986,
+          "p95": 0.9328111647559684
+        },
+        "true_class_rank_counts": {
+          "1": 200,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "second_choice_counts": {
+          "ceramic": 71,
+          "glass": 26,
+          "metal": 0,
+          "plastic": 103
+        },
+        "true_probability_histogram": {
+          "edges": [
+            0.0,
+            0.05,
+            0.1,
+            0.15000000000000002,
+            0.2,
+            0.25,
+            0.30000000000000004,
+            0.35000000000000003,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6000000000000001,
+            0.65,
+            0.7000000000000001,
+            0.75,
+            0.8,
+            0.8500000000000001,
+            0.9,
+            0.9500000000000001,
+            1.0
+          ],
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            15,
+            80,
+            103,
+            1
+          ]
+        }
+      },
+      "plastic": {
+        "count": 0
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        200,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "simulation_diagnostics": {
+      "all": {
+        "count": 200,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "mean_plausible_family_probability": 0.8971205147685214,
+        "family_probability_quantiles": {
+          "p05": 0.8337996771133034,
+          "p50": 0.9024860349639059,
+          "p95": 0.9328111647559684
+        }
+      },
+      "metal": {
+        "count": 200,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "mean_plausible_family_probability": 0.8971205147685214,
+        "family_probability_quantiles": {
+          "p05": 0.8337996771133034,
+          "p50": 0.9024860349639059,
+          "p95": 0.9328111647559684
+        }
+      }
+    }
+  },
+  "93_GreenGoblet": {
+    "material": "glass",
+    "split": "test",
+    "count": 200,
+    "classes": [
+      "ceramic",
+      "glass",
+      "metal",
+      "plastic"
+    ],
+    "top1_accuracy": 0.99,
+    "top2_accuracy": 1.0,
+    "nll": 0.30776617543571433,
+    "brier_score_sum_over_classes": 0.11165863820242805,
+    "mean_probability_matrix": [
+      null,
+      [
+        0.16545435957067728,
+        0.7419301151277696,
+        0.06287930397247912,
+        0.029736221329073994
+      ],
+      null,
+      null
+    ],
+    "per_true_material": {
+      "ceramic": {
+        "count": 0
+      },
+      "glass": {
+        "count": 200,
+        "mean_probabilities": {
+          "ceramic": 0.16545435957067728,
+          "glass": 0.7419301151277696,
+          "metal": 0.06287930397247912,
+          "plastic": 0.029736221329073994
+        },
+        "std_probabilities": {
+          "ceramic": 0.04451039721295287,
+          "glass": 0.09083192990879468,
+          "metal": 0.02402271665941164,
+          "plastic": 0.0451295028757718
+        },
+        "top1_accuracy": 0.99,
+        "top2_accuracy": 1.0,
+        "mean_true_probability": 0.7419301151277695,
+        "true_probability_quantiles": {
+          "p05": 0.5863222807086738,
+          "p25": 0.6967332805523339,
+          "p50": 0.7681606917641581,
+          "p75": 0.80456722264108,
+          "p95": 0.833163291861478
+        },
+        "true_class_rank_counts": {
+          "1": 198,
+          "2": 2,
+          "3": 0,
+          "4": 0
+        },
+        "second_choice_counts": {
+          "ceramic": 196,
+          "glass": 2,
+          "metal": 0,
+          "plastic": 2
+        },
+        "true_probability_histogram": {
+          "edges": [
+            0.0,
+            0.05,
+            0.1,
+            0.15000000000000002,
+            0.2,
+            0.25,
+            0.30000000000000004,
+            0.35000000000000003,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6000000000000001,
+            0.65,
+            0.7000000000000001,
+            0.75,
+            0.8,
+            0.8500000000000001,
+            0.9,
+            0.9500000000000001,
+            1.0
+          ],
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            2,
+            1,
+            1,
+            8,
+            14,
+            25,
+            30,
+            56,
+            57,
+            4,
+            0,
+            0
+          ]
+        }
+      },
+      "metal": {
+        "count": 0
+      },
+      "plastic": {
+        "count": 0
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        198,
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "simulation_diagnostics": {
+      "all": {
+        "count": 200,
+        "outside_family_top1": {
+          "count": 2,
+          "fraction": 0.01
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 2,
+          "fraction": 0.01
+        },
+        "mean_plausible_family_probability": 0.9073844746984469,
+        "family_probability_quantiles": {
+          "p05": 0.8281339608080984,
+          "p50": 0.9223530471904287,
+          "p95": 0.9549374452571976
+        }
+      },
+      "glass": {
+        "count": 200,
+        "outside_family_top1": {
+          "count": 2,
+          "fraction": 0.01
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 2,
+          "fraction": 0.01
+        },
+        "mean_plausible_family_probability": 0.9073844746984469,
+        "family_probability_quantiles": {
+          "p05": 0.8281339608080984,
+          "p50": 0.9223530471904287,
+          "p95": 0.9549374452571976
+        }
+      }
+    }
+  },
+  "94_GlassGoblet": {
+    "material": "glass",
+    "split": "train",
+    "count": 266,
+    "classes": [
+      "ceramic",
+      "glass",
+      "metal",
+      "plastic"
+    ],
+    "top1_accuracy": 1.0,
+    "top2_accuracy": 1.0,
+    "nll": 0.3729603146914153,
+    "brier_score_sum_over_classes": 0.13846247712836002,
+    "mean_probability_matrix": [
+      null,
+      [
+        0.16609031235056307,
+        0.6911226841238148,
+        0.09098617782075771,
+        0.051800825704864405
+      ],
+      null,
+      null
+    ],
+    "per_true_material": {
+      "ceramic": {
+        "count": 0
+      },
+      "glass": {
+        "count": 266,
+        "mean_probabilities": {
+          "ceramic": 0.16609031235056307,
+          "glass": 0.6911226841238148,
+          "metal": 0.09098617782075771,
+          "plastic": 0.051800825704864405
+        },
+        "std_probabilities": {
+          "ceramic": 0.024921766549073784,
+          "glass": 0.056637858622000534,
+          "metal": 0.018680591441967806,
+          "plastic": 0.018209144318322205
+        },
+        "top1_accuracy": 1.0,
+        "top2_accuracy": 1.0,
+        "mean_true_probability": 0.6911226841238148,
+        "true_probability_quantiles": {
+          "p05": 0.5774563915629336,
+          "p25": 0.6565386336679963,
+          "p50": 0.6992785797361575,
+          "p75": 0.7310617034980177,
+          "p95": 0.7695954042958094
+        },
+        "true_class_rank_counts": {
+          "1": 266,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "second_choice_counts": {
+          "ceramic": 266,
+          "glass": 0,
+          "metal": 0,
+          "plastic": 0
+        },
+        "true_probability_histogram": {
+          "edges": [
+            0.0,
+            0.05,
+            0.1,
+            0.15000000000000002,
+            0.2,
+            0.25,
+            0.30000000000000004,
+            0.35000000000000003,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6000000000000001,
+            0.65,
+            0.7000000000000001,
+            0.75,
+            0.8,
+            0.8500000000000001,
+            0.9,
+            0.9500000000000001,
+            1.0
+          ],
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            16,
+            39,
+            77,
+            90,
+            41,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "metal": {
+        "count": 0
+      },
+      "plastic": {
+        "count": 0
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        266,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "simulation_diagnostics": {
+      "all": {
+        "count": 266,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "mean_plausible_family_probability": 0.857212996474378,
+        "family_probability_quantiles": {
+          "p05": 0.7900678622190709,
+          "p50": 0.8639682773469133,
+          "p95": 0.9011277090818822
+        }
+      },
+      "glass": {
+        "count": 266,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "mean_plausible_family_probability": 0.857212996474378,
+        "family_probability_quantiles": {
+          "p05": 0.7900678622190709,
+          "p50": 0.8639682773469133,
+          "p95": 0.9011277090818822
+        }
+      }
+    }
+  },
+  "96_Bowl": {
+    "material": "glass",
+    "split": "train",
+    "count": 266,
+    "classes": [
+      "ceramic",
+      "glass",
+      "metal",
+      "plastic"
+    ],
+    "top1_accuracy": 1.0,
+    "top2_accuracy": 1.0,
+    "nll": 0.21834985717151795,
+    "brier_score_sum_over_classes": 0.05672012471901532,
+    "mean_probability_matrix": [
+      null,
+      [
+        0.0861934038519668,
+        0.8049122201330361,
+        0.08976300203093643,
+        0.01913137398406066
+      ],
+      null,
+      null
+    ],
+    "per_true_material": {
+      "ceramic": {
+        "count": 0
+      },
+      "glass": {
+        "count": 266,
+        "mean_probabilities": {
+          "ceramic": 0.0861934038519668,
+          "glass": 0.8049122201330361,
+          "metal": 0.08976300203093643,
+          "plastic": 0.01913137398406066
+        },
+        "std_probabilities": {
+          "ceramic": 0.026974916734656473,
+          "glass": 0.040426288064228086,
+          "metal": 0.019927111432998315,
+          "plastic": 0.0070109431837306006
+        },
+        "top1_accuracy": 1.0,
+        "top2_accuracy": 1.0,
+        "mean_true_probability": 0.804912220133036,
+        "true_probability_quantiles": {
+          "p05": 0.7286446185781638,
+          "p25": 0.7862376220874061,
+          "p50": 0.8099419467102933,
+          "p75": 0.8338121342803109,
+          "p95": 0.8559663096167482
+        },
+        "true_class_rank_counts": {
+          "1": 266,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "second_choice_counts": {
+          "ceramic": 115,
+          "glass": 0,
+          "metal": 151,
+          "plastic": 0
+        },
+        "true_probability_histogram": {
+          "edges": [
+            0.0,
+            0.05,
+            0.1,
+            0.15000000000000002,
+            0.2,
+            0.25,
+            0.30000000000000004,
+            0.35000000000000003,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6000000000000001,
+            0.65,
+            0.7000000000000001,
+            0.75,
+            0.8,
+            0.8500000000000001,
+            0.9,
+            0.9500000000000001,
+            1.0
+          ],
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            2,
+            17,
+            81,
+            139,
+            24,
+            0,
+            0
+          ]
+        }
+      },
+      "metal": {
+        "count": 0
+      },
+      "plastic": {
+        "count": 0
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        266,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "simulation_diagnostics": {
+      "all": {
+        "count": 266,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "mean_plausible_family_probability": 0.8911056239850029,
+        "family_probability_quantiles": {
+          "p05": 0.8470170169522575,
+          "p50": 0.8951966323325312,
+          "p95": 0.9181464089770351
+        }
+      },
+      "glass": {
+        "count": 266,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "mean_plausible_family_probability": 0.8911056239850029,
+        "family_probability_quantiles": {
+          "p05": 0.8470170169522575,
+          "p50": 0.8951966323325312,
+          "p95": 0.9181464089770351
+        }
+      }
+    }
+  },
+  "97_PlasticScoop": {
+    "material": "plastic",
+    "split": "valid",
+    "count": 200,
+    "classes": [
+      "ceramic",
+      "glass",
+      "metal",
+      "plastic"
+    ],
+    "top1_accuracy": 1.0,
+    "top2_accuracy": 1.0,
+    "nll": 0.05525288626472709,
+    "brier_score_sum_over_classes": 0.004777634219455287,
+    "mean_probability_matrix": [
+      null,
+      null,
+      null,
+      [
+        0.024838025509002794,
+        0.011844303860079312,
+        0.016682126393966233,
+        0.9466355442369516
+      ]
+    ],
+    "per_true_material": {
+      "ceramic": {
+        "count": 0
+      },
+      "glass": {
+        "count": 0
+      },
+      "metal": {
+        "count": 0
+      },
+      "plastic": {
+        "count": 200,
+        "mean_probabilities": {
+          "ceramic": 0.024838025509002794,
+          "glass": 0.011844303860079312,
+          "metal": 0.016682126393966233,
+          "plastic": 0.9466355442369516
+        },
+        "std_probabilities": {
+          "ceramic": 0.010782594200026854,
+          "glass": 0.008002375792301201,
+          "metal": 0.007379745553500348,
+          "plastic": 0.02568263409369931
+        },
+        "top1_accuracy": 1.0,
+        "top2_accuracy": 1.0,
+        "mean_true_probability": 0.9466355442369516,
+        "true_probability_quantiles": {
+          "p05": 0.9198797567805739,
+          "p25": 0.941432423436187,
+          "p50": 0.9517210212893858,
+          "p75": 0.9574208362280534,
+          "p95": 0.967911475876674
+        },
+        "true_class_rank_counts": {
+          "1": 200,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "second_choice_counts": {
+          "ceramic": 200,
+          "glass": 0,
+          "metal": 0,
+          "plastic": 0
+        },
+        "true_probability_histogram": {
+          "edges": [
+            0.0,
+            0.05,
+            0.1,
+            0.15000000000000002,
+            0.2,
+            0.25,
+            0.30000000000000004,
+            0.35000000000000003,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6000000000000001,
+            0.65,
+            0.7000000000000001,
+            0.75,
+            0.8,
+            0.8500000000000001,
+            0.9,
+            0.9500000000000001,
+            1.0
+          ],
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            1,
+            81,
+            116
+          ]
+        }
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        200
+      ]
+    ],
+    "simulation_diagnostics": {
+      "all": {
+        "count": 200,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "mean_plausible_family_probability": 0.9466355442369516,
+        "family_probability_quantiles": {
+          "p05": 0.9198797567805739,
+          "p50": 0.9517210212893858,
+          "p95": 0.967911475876674
+        }
+      },
+      "plastic": {
+        "count": 200,
+        "outside_family_top1": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "outside_family_mass_gt_50pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "true_probability_lt_25pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_wrong_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "confident_outside_family_ge_80pct": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "review_flag": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "mean_plausible_family_probability": 0.9466355442369516,
+        "family_probability_quantiles": {
+          "p05": 0.9198797567805739,
+          "p50": 0.9517210212893858,
+          "p95": 0.967911475876674
+        }
+      }
+    }
+  }
+}

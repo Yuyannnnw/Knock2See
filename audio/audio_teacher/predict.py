@@ -16,8 +16,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--checkpoint",
         type=Path,
-        default=Path("artifacts/my_matcha_project.pt"),
-        help="trained checkpoint (default: artifacts/my_matcha_project.pt)",
+        default=Path("artifacts/audio_teacher.pt"),
+        help="trained checkpoint (default: artifacts/audio_teacher.pt)",
     )
     parser.add_argument(
         "--device",

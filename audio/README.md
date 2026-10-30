@@ -1,245 +1,195 @@
-# Audio Teacher
+# Audio teacher
 
-The Knock2See audio teacher is an impact-sound classifier for **ceramic, glass,
-metal, and plastic**.
-This component adapts the CNN architecture and audio-augmentation pipeline from
-the [Matcha Agent project](https://github.com/xf-zhao/Matcha-agent), specifically
-its released
-[`Sound/sound_module.py`](https://github.com/xf-zhao/Matcha-agent/blob/4b198ba531136ef0adeaca3c3ac94b2a732dafd1/Sound/sound_module.py).
-It adds correct sample-rate conversion, deterministic inference, and
-validation-based checkpoint selection.
+The audio teacher maps a one-second impact recording to probabilities for
+`ceramic`, `glass`, `metal`, and `plastic`, in that order. The selected model is
+[`artifacts/audio_teacher.pt`](artifacts/audio_teacher.pt). It is the calibrated,
+loss-selected model previously named `audio_teacher_v5_soft.pt`; renaming changes
+only stored paths, not learned weights, preprocessing, or temperature.
 
-## Component layout
+The intended simulator first chooses a material, samples a recording uniformly
+from that material's 2,000 RealImpact clips, and uses that clip's probability
+vector. Ceramic/glass ambiguity is acceptable. The full-pool audit measures this
+fixed-database use case and includes training recordings; it is not an unseen-object
+benchmark. Matcha is retained as a small external comparison dataset.
+
+## Layout
 
 ```text
 audio/
-├── audio_teacher/   # Python package: model, training, and inference
-├── data/matcha/     # WAV dataset
-├── artifacts/       # trained checkpoints and metrics
-├── tests/           # automated tests
+├── README.md
 ├── pyproject.toml
-└── requirements*.txt
+├── requirements.txt                 # tested core package versions
+├── requirements-matcha.txt          # optional full augmentation
+├── audio_teacher/                  # model, preprocessing, inference and tools
+├── data/
+│   ├── realimpact/                  # 8,000 active WAVs, manifests and citation
+│   └── matcha/                     # 79 original stereo WAVs
+└── artifacts/
+    ├── README.md
+    ├── audio_teacher.pt
+    ├── audio_teacher.pt.metrics.json
+    ├── audio_teacher.eval.json
+    ├── audio_teacher.provenance.json
+    ├── distributions/              # test-split probabilities/report
+    └── full_database_audit/         # waveform checks, flags and split/object reports
 ```
 
-## 1. Set up the environment
+Virtual environments, bytecode, and package metadata are excluded from Git.
+The checkpoint, evaluation reports, dataset manifests, and RealImpact WAVs are
+included in the repository's intended contents.
 
-First enter the audio component from the Knock2See root. Run all commands in
-this README from that directory:
+## Environment
+
+Run all commands below from `Knock2See/audio`. The existing environment can be
+used directly with `.venv/bin/python`; activation is optional.
+
+For a fresh environment (Python 3.9 or later):
 
 ```bash
-cd audio
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pip install -e .
 ```
 
-Use Python 3.9–3.12 with the pinned dependencies. For a new CPU environment:
+The tested core uses PyTorch/TorchAudio 2.8.0, NumPy 2.0.2, and SoundFile 0.13.1.
+Inference and default light augmentation need no SoX augmentation package.
+`--augmentation full` additionally needs `requirements-matcha.txt` and the shared
+`libsox.so` library. Keep torch and torchaudio versions aligned.
+
+## Predict a recording
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
-python -m pip install -r requirements.txt
-python -m pip install -e '.[matcha,dev]'
+.venv/bin/python -m audio_teacher.predict \
+  data/realimpact/ceramic/test/78_CeramicCup_row_000000.wav
 ```
 
-The original pitch-shift and reverberation augmentations require **shared
-`libsox.so`**. Install `libsox-dev` on Debian/Ubuntu, or `sox` from conda-forge in
-a conda environment. A command-line SoX executable alone may not provide this
-shared library. TorchAudio 2.9 removed the APIs used by these augmentations;
-the tested version is 2.8.0. For GPU training, install a matching CUDA-enabled
-PyTorch/TorchAudio pair instead of the CPU wheels.
+The checkpoint defaults to `artifacts/audio_teacher.pt`; override it with
+`--checkpoint PATH`. Prediction defaults to CPU; `--device cuda` is available
+with a suitable PyTorch installation. Output is JSON containing the winning
+label, all four probabilities, confidence, entropy, normalized entropy, and
+the gap between the two largest probabilities.
 
-If `audio/.venv` already exists on this machine, activate it from the `audio`
-directory with:
-
-```bash
-source .venv/bin/activate
-```
-
-The existing local environment includes a user-local SoX library and configures
-it on activation. SoX deprecation messages from TorchAudio 2.8 are expected.
-
-## 2. Prepare the data
-
-The included dataset defaults to `data/matcha` and contains:
-
-| Material | Original train | Test |
-|---|---:|---:|
-| ceramic | 25 | 5 |
-| glass | 19 | 5 |
-| metal | 7 | 2 |
-| plastic | 13 | 3 |
-
-For another dataset, use either directory convention:
-
-```text
-dataset/<material>/train/*.wav
-dataset/<material>/valid/*.wav
-dataset/<material>/test/*.wav
-```
-
-or:
-
-```text
-dataset/train/<material>/*.wav
-dataset/valid/<material>/*.wav
-dataset/test/<material>/*.wav
-```
-
-Use the exact class names `ceramic`, `glass`, `metal`, and `plastic`. Do not mix
-layouts. WAV files can be mono or multichannel and can have different sample
-rates. The loader selects channel 0, resamples to 22,050 Hz, and crops or
-right-pads to 22,050 samples (one second). No peak normalization is applied.
-
-Every provided split must contain all four classes. `valid` and `test` are
-optional. Without `valid`, a seeded, material-stratified 20% of training files
-becomes validation data. For the included data, this gives 51 train, 13 validation,
-and 15 test files. Each class needs at least two training files for automatic
-splitting.
-
-For repeated knocks on an object, keep every recording of that object in the
-same split. The automatic split operates on files and does not infer object IDs;
-provide explicit object-disjoint train/valid/test directories for future datasets.
-Recordings should contain one impact near the beginning, since evaluation takes
-the first second. Longer recordings are truncated.
-
-## 3. Train the classifier yourself
-
-Start a fresh training run on the included dataset:
-
-```bash
-python -m audio_teacher.train \
-  --data-root data/matcha \
-  --output artifacts/my_matcha_project.pt \
-  --epochs 300 \
-  --batch-size 8 \
-  --learning-rate 0.001 \
-  --seed 7 \
-  --device cpu
-```
-
-Training starts from random initialization; it does not resume from existing
-weights. Omitting `--device` automatically selects CUDA when available. With no
-arguments, training uses `data/matcha` and writes
-`artifacts/matcha_project.pt`.
-
-The trainer uses ordinary cross-entropy and Adam, without weight decay, label
-smoothing, or a learning-rate scheduler. Training applies a random early crop and
-Matcha's original augmentation sequence: resized crop, polarity inversion,
-noise, gain, high/low-pass filtering, delay, pitch shift, and reverb. Validation,
-testing, and inference use a deterministic crop starting at sample 0 and no
-augmentation.
-
-Each epoch prints training and validation loss/accuracy as JSON. The checkpoint
-with the **lowest validation loss** is saved. The test split is evaluated only
-after checkpoint selection. Training writes:
-
-- `artifacts/my_matcha_project.pt`: best model, preprocessing settings, class
-  names, split file lists, and training arguments.
-- `artifacts/my_matcha_project.pt.metrics.json`: complete epoch history and final
-  test metrics, when a test split exists.
-
-Optional flags:
-
-- `--patience 20`: stop after 20 epochs without validation-loss improvement;
-  default `0` runs all requested epochs.
-- `--val-fraction 0.2`: validation fraction when no explicit `valid` split exists.
-- `--calibrate`: fit a probability temperature on validation data after training;
-  disabled by default. The included 13-file validation set is small for calibration.
-- `--no-augment`: disable augmentation for an ablation or a quick diagnostic.
-
-Inspect all options with `python -m audio_teacher.train --help`.
-
-## 4. Evaluate the saved classifier yourself
-
-Evaluate the checkpoint from your own training run:
-
-```bash
-python -m audio_teacher.evaluate \
-  --checkpoint artifacts/my_matcha_project.pt \
-  --data-root data/matcha \
-  --split test \
-  --device cpu \
-  --output artifacts/my_matcha_project.eval.json
-```
-
-Evaluation loads the saved configuration and weights; it does not retrain or
-require SoX augmentation. The report includes:
-
-- Accuracy and number correct.
-- Macro F1 and per-class precision, recall, F1, and support.
-- Confusion matrix: rows are true classes and columns are predicted classes.
-- Negative log likelihood, mean confidence, and mean entropy.
-
-The class order is always `ceramic, glass, metal, plastic`. The automatically
-created validation subset is stored in checkpoint metadata rather than written
-as new directories; use the training metrics for its recorded validation scores.
-The evaluation CLI discovers directories for the requested split.
-
-The test set is small and does not have verified object-disjoint metadata, so
-treat its metrics as an initial baseline rather than a final benchmark.
-
-## 5. Use the frozen audio teacher
-
-Classify one WAV from the command line:
-
-```bash
-python -m audio_teacher.predict path/to/knock.wav \
-  --checkpoint artifacts/my_matcha_project.pt \
-  --device cpu
-```
-
-Or use the Python API:
+Python API:
 
 ```python
-import soundfile as sf
 from audio_teacher import AudioTeacher
 
-teacher = AudioTeacher.from_checkpoint("artifacts/matcha_project.pt", device="cpu")
-probabilities = teacher.predict_proba("knock.wav")
-print(teacher.classes)  # ('ceramic', 'glass', 'metal', 'plastic')
-
-result = teacher.predict("knock.wav")
-print(result.label, result.probabilities)
-print(result.confidence, result.entropy, result.normalized_entropy, result.margin)
-
-# In-memory samples require their actual recording sample rate:
-waveform, rate = sf.read("knock.wav", dtype="float32")
-probabilities = teacher.predict_proba(waveform, sample_rate=rate)
+teacher = AudioTeacher.from_checkpoint("artifacts/audio_teacher.pt", device="cpu")
+prediction = teacher.predict("data/matcha/ceramic/test/Clip_1.wav")
+print(prediction.probabilities)
+# Arrays are supported too: teacher.predict(samples, sample_rate=48000)
 ```
 
-The teacher loads once, freezes all weights, and uses evaluation mode. Confidence
-is the maximum softmax probability, entropy is in nats, normalized entropy divides
-by log(4), and margin is the top-two probability difference.
+Load the teacher once and reuse it. The wrapper freezes weights, uses evaluation
+mode, and automatically applies the checkpoint's temperature. Do not calibrate
+the returned probabilities a second time.
 
-## Architecture and tests
+## Evaluation and reports
 
-The model has 24,774 parameters: a 128-bin power mel spectrogram (`n_fft=1024`,
-hop 512), dB conversion, input BatchNorm, four Conv/BatchNorm/ReLU/MaxPool/Dropout
-blocks with channels 16→32→32→32, then Linear(32,32), BatchNorm, ReLU,
-Dropout(0.5), and Linear(32,4). Pooling kernels are (3,2), (3,2), (3,3), (3,3).
-The default one-second input is required to produce the expected pooled shape.
-
-Run the test suite with:
+Evaluate the retained model on the 800-recording test split:
 
 ```bash
-python -m pytest -q
+.venv/bin/python -m audio_teacher.evaluate \
+  --split test --device cpu --output artifacts/audio_teacher.eval.json
 ```
 
-## Citation
+Generate per-recording probabilities and an interactive test report:
 
-If you use this audio component, please cite the Matcha Agent project and its
-paper:
-
-```bibtex
-@misc{zhao2023chat,
-  title         = {Chat with the Environment: Interactive Multimodal Perception Using Large Language Models},
-  author        = {Xufeng Zhao and Mengdi Li and Cornelius Weber and Muhammad Burhan Hafez and Stefan Wermter},
-  year          = {2023},
-  eprint        = {2303.08268},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.RO}
-}
+```bash
+.venv/bin/python -m audio_teacher.distributions \
+  --split test --output-dir artifacts/distributions
 ```
 
-- Project: [xf-zhao/Matcha-agent](https://github.com/xf-zhao/Matcha-agent)
-- Paper: [arXiv:2303.08268](https://arxiv.org/abs/2303.08268)
+Audit the entire active recording pool, checking waveform integrity and comparing
+probabilities across materials, splits, and physical objects:
+
+```bash
+.venv/bin/python -m audio_teacher.audit_database \
+  --output-dir artifacts/full_database_audit_new
+```
+
+The audit requires a fresh output directory. The shipped audit is at
+[`full_database_audit/audit.md`](artifacts/full_database_audit/audit.md).
+It verifies exactly 8,000 active recordings, unique waveform hashes, the
+1,600/200/200 per-material split quotas, object separation, and agreement between
+batch inference and the single-clip API. Backup folders are not sampled.
+
+For an external Matcha check:
+
+```bash
+.venv/bin/python -m audio_teacher.evaluate --data-root data/matcha --split test
+```
+
+Matcha audio differs from the processed RealImpact signals. The retained teacher
+performed poorly on Matcha ceramic/glass; it is intended for the fixed RealImpact
+pool, not arbitrary microphone recordings.
+
+## Training and selected checkpoint
+
+To repeat the selected configuration into a new checkpoint:
+
+```bash
+.venv/bin/python -m audio_teacher.train \
+  --data-root data/realimpact \
+  --output artifacts/audio_teacher_retrained.pt \
+  --epochs 300 --batch-size 8 --learning-rate 0.0003 --patience 20 \
+  --normalization peak --peak-target 0.5 --crop-mode onset \
+  --augmentation light --selection-metric loss --scheduler plateau \
+  --validation-fold 0 --seed 7 --calibrate --skip-test
+```
+
+Training refuses to overwrite an existing checkpoint or its metrics file.
+The default output is `artifacts/audio_teacher.pt`, so use a new output name
+when the selected model is already installed. `--skip-test` leaves test evaluation
+to a separate command. Matcha has no validation directory, so training on Matcha
+uses a seeded, class-stratified recording split from its training files.
+
+The retained run used Adam, batch size 8, learning rate 0.0003, light augmentation,
+and a ReduceLROnPlateau scheduler (factor 0.5, patience 5). Training stopped after
+22 epochs; epoch 2 had the lowest validation loss. Temperature calibration searched
+61 logarithmically spaced values from 0.25 to 4 on validation data and selected
+**1.0968250036239624**. Calibration computes `softmax(logits / temperature)`.
+`--no-calibrate` disables it; `--selection-metric macro_f1` is available for
+hard-label experiments. Training still uses cross-entropy in either case.
+Exact arguments and training membership are stored in the checkpoint; the
+metrics JSON contains the complete epoch history. Repeated runs may differ
+across devices and software environments.
+
+The frontend selects channel 0, resamples to 22,050 Hz, takes the first second
+with right-zero-padding if needed, and peak-normalizes to 0.5. `onset` preserves
+the beginning; it does not detect or realign a delayed impact. The CNN uses a
+128-bin log-mel spectrogram (FFT 1024, hop 512), four convolution/pooling blocks,
+and dense layers. Saved settings are authoritative when loading a checkpoint.
+
+## Current results
+
+| Pool | Recordings | Top-1 | Top-2 | NLL | Brier (sum over classes) |
+|---|---:|---:|---:|---:|---:|
+| Train | 6,400 | 98.92% | 99.94% | 0.1927 | 0.0635 |
+| Validation | 800 | 63.00% | 94.62% | 0.7697 | 0.4387 |
+| Test | 800 | 82.25% | 100.00% | 0.3868 | 0.1932 |
+| Full database | 8,000 | 93.66% | 99.41% | 0.2698 | 0.1140 |
+
+Allowing ceramic/glass interchangeability, 118/8,000 recordings predict outside
+their permitted material family. Of those, 64 are from `79_LargeSwanCeramic` and
+46 from `6_Bowl`. No outside-family winning prediction has confidence >=80%.
+Another 58 glass-bowl recordings confidently predict ceramic. Review the full
+probability vectors instead of treating top-1 accuracy as the only criterion.
+There is only one validation and one test object per material; these development
+splits and calibrated outputs do not establish broad generalization.
+
+## Code map
+
+| Module | Purpose |
+|---|---|
+| `config.py`, `model.py` | Serialized audio/model settings and Matcha CNN |
+| `audio.py`, `data.py` | Waveform preprocessing, augmentation and loading |
+| `inference.py`, `predict.py` | Frozen API and single-WAV command |
+| `train.py` | Training, checkpoint selection and temperature fitting |
+| `evaluate.py` | Confusion matrix and class metrics |
+| `distributions.py` | Probability summaries, CSV and HTML report |
+| `audit_database.py` | Complete recording-pool integrity audit and evaluation reports |
+
+See [data/README.md](data/README.md) for the retained datasets,
+[RealImpact documentation](data/realimpact/README.md) for provenance and split
+details, and [artifacts/README.md](artifacts/README.md) for saved output semantics.
