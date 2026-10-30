@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Knock2See · Simulation console</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><div class="brand"><span class="logo">K₂</span><div>Knock2See<small>SIMULATION WORKSPACE</small></div></div><span id="status" role="status">Connecting…</span></header>
+<main>
+<section class="workspace">
+<div class="section-heading"><div><span class="eyebrow">ENVIRONMENT / 01</span><h1>Franka tabletop</h1></div><span class="tag">PANDA · 7 DOF</span></div>
+<div class="viewport"><img id="frame" alt="Live MuJoCo simulation of the Franka Panda tabletop"><div id="loading">Starting simulator…</div><span class="live">● LIVE SIMULATION</span></div>
+<div class="viewbar"><label>Camera <select id="camera"><option value="overview">Overview</option><option value="agentview">Tabletop</option><option value="robot0_eye_in_hand">Wrist</option></select></label><span id="simtime">0.00 s</span><button id="pause">Pause</button><button id="reset">Reset scene</button></div>
+<div class="telemetry"><div><small>END EFFECTOR / WORLD METERS</small><strong id="position">X — &nbsp; Y — &nbsp; Z —</strong></div><div><small>GRIPPER COMMAND</small><strong id="gripper-state">—</strong></div><div><small>EPISODE SEED</small><strong id="seed">—</strong></div></div>
+<p id="error" role="alert"></p>
+</section>
+<aside>
+<span class="eyebrow">MANUAL CONTROL</span><h2>Move the arm</h2><p class="muted">Hold a button or key to move. Release to hold position.</p>
+<fieldset id="controls" disabled>
+<div class="control-title">Position <span>ROBOT-BASE FRAME</span></div>
+<div class="axis-grid">
+<button data-axis="0" data-sign="1">+X <kbd>W</kbd></button><button data-axis="0" data-sign="-1">−X <kbd>S</kbd></button>
+<button data-axis="1" data-sign="1">+Y <kbd>A</kbd></button><button data-axis="1" data-sign="-1">−Y <kbd>D</kbd></button>
+<button data-axis="2" data-sign="1">↑ Z <kbd>E</kbd></button><button data-axis="2" data-sign="-1">↓ Z <kbd>Q</kbd></button>
+</div>
+<div class="control-title">Orientation</div><div class="axis-grid rotation">
+<button data-axis="3" data-sign="1">+Rx <kbd>I</kbd></button><button data-axis="3" data-sign="-1">−Rx <kbd>K</kbd></button>
+<button data-axis="4" data-sign="1">+Ry <kbd>J</kbd></button><button data-axis="4" data-sign="-1">−Ry <kbd>L</kbd></button>
+<button data-axis="5" data-sign="1">+Rz <kbd>U</kbd></button><button data-axis="5" data-sign="-1">−Rz <kbd>O</kbd></button>
+</div>
+<label class="speed-label" for="speed">Movement speed <output id="speed-value">0.15</output></label><input id="speed" type="range" min="0.03" max="0.3" step="0.01" value="0.15">
+<div class="control-title">Gripper <span>G TO TOGGLE</span></div><div class="axis-grid"><button id="open">Open</button><button id="close">Close</button></div>
+</fieldset>
+<button id="stop" class="stop">Stop motion <kbd>SPACE</kbd></button>
+<div class="note"><strong>Connected to a shared simulation</strong><p>All tabs control the same arm. This is simulated hardware; contact and joint limits still affect movement.</p></div>
+</aside>
+</main><footer><span>ROBOSUITE + MUJOCO</span><span>Manual skills today. Multimodal policies next.</span></footer>
+<script src="/app.js"></script>
+</body></html>
