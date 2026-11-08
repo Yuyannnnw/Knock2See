@@ -49,7 +49,10 @@ OPAQUE_MATERIALS = ("ceramic", "metal")  # never translucent: alpha is always 1
 # ---------------------------------------------------------------------------
 # Material-independent settings.
 # ---------------------------------------------------------------------------
-BASE_SHAPE = dict(top_radius=0.040, bottom_radius=0.032, height=0.095)  # metres, before scaling
+# Metres, before scaling. Sized so that even the largest cup (scale 1.2) fits the Panda's
+# top-down grasp: the fingers can only reach the top ~3 cm of a cup, and
+# knock2see_sim/primitives.py accepts at most 7.2 cm across there (scale 1.2 gives ~7.0 cm).
+BASE_SHAPE = dict(top_radius=0.031, bottom_radius=0.025, height=0.075)
 SCALE_RANGE = (0.8, 1.2)        # random overall size
 SATURATION_RANGE = (0.0, 0.7)   # random colour (HSV), hue is uniform
 VALUE_RANGE = (0.55, 0.95)

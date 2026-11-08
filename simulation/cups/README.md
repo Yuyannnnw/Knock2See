@@ -54,7 +54,9 @@ Material-dependent cues. Each cup's value is
 Alpha is the exception: ceramic and metal are always opaque, and glass/plastic mix toward
 opaque (noise scaled by `cue_strength` too), so at `cue_strength` 0 every cup is opaque.
 
-Random but independent of material: colour (HSV) and overall size (x0.8–1.2).
+Random but independent of material: colour (HSV) and overall size (x0.8–1.2 of a base cup
+with 6.2 cm rim diameter, 5.0 cm base diameter and 7.5 cm height). The base is small enough
+for the Panda gripper's top-down grasp at every size.
 
 Fixed for every cup: shape outline, mass (0.2 kg), friction, collision shape
 (MuJoCo uses the mesh's convex hull).
