@@ -1,11 +1,12 @@
 # Franka tabletop simulation
 
 A robosuite/MuJoCo environment with a Franka Panda, parallel-jaw gripper,
-80 × 80 cm table, four movable cubes, and live browser controls.
+80 × 80 cm table, one object at a fixed spawn point, four material bins, and live browser controls.
 
-**Working:** manual movement, cameras, gripper control, pause/reset, and telemetry.
+**Working:** scripted KNOCK and SORT skills, manual movement, cameras, gripper control,
+pause/reset, and telemetry.
 
-**Planned:** automated grab/knock/sort skills, impact detection, audio feedback, and VLM integration.
+**Planned:** audio feedback and VLM integration.
 
 ## 1. Setup
 
@@ -91,12 +92,60 @@ plus **R** to reset and **Escape** to exit. Click the window to focus it;
 mouse drag/scroll controls the view. Use `--speed 0.1` for smaller nudges.
 On macOS, the passive viewer requires `mjpython` instead of `python`.
 
+## Scene layout and scripted skills
+
+Every episode starts with one object upright at the same spawn point, (x, y) = (-0.15, 0) m.
+Four open bins (15 cm inside, 6 cm walls) stand in one row in front of the robot at x = 0.10 m.
+Seen from the robot, left to right: **ceramic, glass, metal, plastic** (y = 0.27, 0.09,
+-0.09, -0.27 m; the robot's left is +y). In the default overview camera the row appears
+reversed, with ceramic at the far end. Layout constants are in
+[layout.py](knock2see_sim/layout.py).
+
+Pass a generated cup with `make_env(object_xml="cups/generated/cups/cup_0000/cup.xml")`; its
+`meta.json` gives `env.object_material`. Without `object_xml` the object is a 5 cm cube.
+
+[primitives.py](knock2see_sim/primitives.py) provides five scripted skills:
+
+| Skill | What it does |
+| --- | --- |
+| `knock` | Picks the object up (unless already held), carries it to the spawn point, strikes it on the table from about 10 cm, lifts it back up, and **keeps holding it** |
+| `sort_ceramic` / `sort_glass` / `sort_metal` / `sort_plastic` | Picks the object up (unless already held), drops it in that bin, returns home, and succeeds only once the object rests in that bin |
+
+So `knock` followed by any `sort_*` runs without regrasping. `runner.run(name)` returns a
+`PrimitiveResult` with `success`, a failure `message`, the step count, and details: the landed
+bin for sorts; impact time, drop height and a control-rate sample of the contact force for
+knocks. The skill methods themselves (`runner.knock()`, `runner.sort("glass")`) return the
+details dict and raise `SkillFailure`. Skills use privileged object pose, never the material.
+
+```bash
+# Run skills from simulation/; GIFs are optional
+.venv/bin/python -m knock2see_sim.primitives \
+  --object cups/generated/cups/cup_0003/cup.xml \
+  --sequence knock,sort_glass --gif-dir ../vis/primitives
+```
+
+```python
+from knock2see_sim import make_env
+from knock2see_sim.primitives import SkillRunner
+
+env = make_env(camera_obs=False, object_xml="cups/generated/cups/cup_0003/cup.xml")
+env.ignore_done = True
+env.reset()
+runner = SkillRunner(env)
+print(runner.run("knock"), runner.run("sort_glass"))
+```
+
+**Grasp limit.** The gripper is top-down and its fingers are short: the hand meets the
+object's top 3.45 cm above the fingertip grip point, so on cups the grasp lands near the rim,
+where they are widest. The fingers open to about 7.75 cm; skills refuse objects wider than
+7.2 cm at the grasp height. The cup generator's base shape is sized so every generated cup
+fits (at most ~7.0 cm at scale 1.2); wider objects fail with a clear message before moving.
+
 ## Next steps
 
-1. Implement reach/grasp/place skills and valid knock detection.
-2. Connect knocks to the [frozen audio teacher](../audio/README.md), saving clip IDs and probabilities.
-3. Add sorting bins and VLM skill dispatch with explicit manual/policy control ownership.
-4. Add varied visual assets and held-out objects for training and evaluation.
+1. Connect knocks to the [frozen audio teacher](../audio/README.md), saving clip IDs and probabilities.
+2. Add VLM skill dispatch with explicit manual/policy control ownership.
+3. Add varied visual assets and held-out objects for training and evaluation.
    Procedural cups in four materials: [cups/README.md](cups/README.md).
 
 The planned sampler draws from the struck material's [RealImpact recordings](../audio/data/realimpact/README.md).
