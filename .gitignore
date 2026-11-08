@@ -20,3 +20,8 @@ htmlcov/
 .idea/
 .DS_Store
 
+# Local visualizations
+/vis/
+
+# Local project documents
+/cis7000_final_project_proposal.pdf
