@@ -85,6 +85,7 @@ class AudioFeedback:
         entropy = -sum(p * math.log(p) for p in probs.values() if p > 0)
         ordered = sorted(probs.values())
         return {"status": "ok", "clip_id": clip["path"], "audio_id": clip["audio_id"],
+                "waveform_sha256": clip["waveform_sha256"],
                 "split": clip["split"], "source_object": clip["object_id"],
                 "label": label, "probabilities": dict(probs), "confidence": probs[label],
                 "entropy": entropy, "normalized_entropy": entropy / math.log(4),

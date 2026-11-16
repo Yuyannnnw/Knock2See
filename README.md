@@ -3,14 +3,15 @@
 Knock2See studies material recognition from camera images and robot-generated
 impact sounds. The current implementation includes a frozen audio teacher,
 a Franka tabletop simulator, scripted skills, and a unified episode interface.
-Vision-language model integration is the next step.
+Stage 1 adds frozen VLM material-token scoring and iterative acoustic reasoning;
+real pretrained inference remains unverified in this CPU-only development setup.
 
 ## Project structure
 
 ```text
 Knock2See/
 ├── audio/          # working impact-sound material classifier
-├── vlm/            # future vision-language model component
+├── vlm/            # frozen VLM scorer, iterative policy, and explicit mock demo
 └── simulation/     # Franka simulation, cups, skills and knock audio
 ```
 
@@ -26,7 +27,8 @@ evaluation, model details, and the full-database audit. See
 [`simulation/README.md`](simulation/README.md) for the browser cup selector,
 Pick/Knock/Sort skills, and audio feedback. The
 [unified Python episode interface](simulation/EPISODES.md) provides policy-safe
-observations, episode evaluation, and private logs. VLM integration remains planned.
+observations, episode evaluation, and private logs. See [`vlm/README.md`](vlm/README.md)
+for Stage 1 setup, the VLM-controlled demo, and verification limitations.
 
 ## Start here
 
@@ -35,6 +37,8 @@ observations, episode evaluation, and private logs. VLM integration remains plan
 - [Complete Python/CLI episodes](simulation/EPISODES.md): policy-safe RGB/audio observations,
   action limits, evaluation, and private JSONL/image logs.
 - [Audio model and dataset](audio/README.md): inference, training, provenance, and reports.
+- [Stage 1 VLM](vlm/README.md): frozen scoring, uncertainty-based repeated knocking,
+  full acoustic history, and a mock-tested simulator integration.
 
 The browser runs individual skills in its own simulation. Managed episodes and episode
 logging currently run through Python/CLI, not through the browser console.

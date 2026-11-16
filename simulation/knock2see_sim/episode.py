@@ -121,6 +121,7 @@ class Knock2SeeEnv:
         self._num_actions = self._knock_count = 0
         self._last_action = self._last_success = self._last_error = None
         self._audio = None
+        self._seen_audio = set()
         self._audio_status = "not_observed"
         self._predicted_material = self._physical_success = None
         self._terminated = self._truncated = False
@@ -187,6 +188,19 @@ class Knock2SeeEnv:
                         record["audio_error"] = str(exc)
                         self._audio = None
                     self._audio_status = "ok" if self._audio else "unavailable"
+                    if self._audio:
+                        # Identity stays private. Distinct files with identical waveforms
+                        # are also duplicates when the sampler supplies their hash.
+                        identity = (raw_audio.get("waveform_sha256") or
+                                    raw_audio.get("clip_id") or raw_audio.get("audio_id"))
+                        if not isinstance(identity, str) or not identity:
+                            self._audio_status = "identity_unavailable"
+                            self._audio = None
+                        elif identity in self._seen_audio:
+                            self._audio_status = "duplicate"
+                            self._audio = None
+                        else:
+                            self._seen_audio.add(identity)
                     if self._audio and raw_audio.get("clip_id"):
                         record["audio_path"] = str(AUDIO_ROOT / "data" / "realimpact" / raw_audio["clip_id"])
                 if action.startswith("sort_"):
@@ -290,6 +304,19 @@ class Knock2SeeEnv:
         path.parent.mkdir(parents=True, exist_ok=True)
         Image.fromarray(rgb).save(path)
         return str(path)
+
+    def record_policy_event(self, event, data):
+        """Append policy diagnostics to the existing private episode JSONL stream.
+
+        This write-only hook exposes no evaluator state to the predictor. Policy
+        summaries may be appended after the environment's terminal end record.
+        """
+        self._check_thread()
+        if not self._has_episode:
+            raise RuntimeError("Call reset before recording policy diagnostics")
+        if event not in {"vlm_prediction", "vlm_knock", "vlm_summary", "vlm_error"}:
+            raise ValueError("Unknown policy event")
+        self._write({"event": event, "policy_data": deepcopy(data)})
 
     def _write(self, record):
         if self.log_dir is None:

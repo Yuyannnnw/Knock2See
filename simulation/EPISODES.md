@@ -88,6 +88,12 @@ only valid feedback from a successful knock replaces it. Initial RGB and the lat
 pre-knock RGB remain separate from the audio prediction for later pseudo-label pairing.
 `allow_knock=False` removes/rejects Knock for vision-only evaluation: no audio is sampled.
 
+Within an episode, repeated waveform hashes (or clip identities when hashes are
+absent) are suppressed: `audio_status="duplicate"` and public audio probabilities
+are `None`. Missing recording identity yields `identity_unavailable`. Successful
+physical knocks still count; raw audio remains in private action logs. Identity
+tracking resets with each episode and never exposes recording identifiers publicly.
+
 ## Actions and episode endings
 
 Actions: `pick`, `knock`, `sort_ceramic`, `sort_glass`, `sort_metal`, `sort_plastic`.
@@ -139,6 +145,12 @@ single-threaded, and its JSONL logger is not a multi-process logging service.
 These logs contain ground truth and must **not** be fed wholesale to the VLM. A future
 training exporter should explicitly select RGB and acceptable acoustic pseudo-labels.
 No exporter, pseudo-label filtering, VLM training, or cross-episode learning is added here.
+
+The [Stage 1 VLM demo](../vlm/README.md) uses `record_policy_event()` to append
+`vlm_prediction`, `vlm_knock`, `vlm_summary`, and `vlm_error` diagnostics to this same
+JSONL stream. These use a `policy_data` payload. Its summary follows the terminal
+`end` record and includes private evaluation results; only RGB and validated audio
+probabilities enter the VLM. The original scripted demo is unchanged.
 
 ## Checks and limitations
 
