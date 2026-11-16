@@ -61,10 +61,12 @@ excluding metadata.
 | Four material directories | Active WAVs grouped by train/valid/test |
 
 
-## Intended use and evaluation
+## Simulator use and evaluation
 
-For a simulated knock, sample uniformly from the chosen material's 2,000
-recordings across all splits and run the teacher on the selected WAV. The
+For a successful simulated knock, the simulator samples uniformly from the cup's
+material-matched 2,000 recordings across all splits and returns the selected WAV
+with its cached frozen-teacher probabilities. See
+[knock audio feedback](../../../simulation/README.md#knock-audio-feedback). The
 [full audit](../../artifacts/full_database_audit/audit.md) validates WAVs and
 reports per-object and per-split probabilities; the [audio guide](../../README.md)
 provides training, prediction, and report commands.

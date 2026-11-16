@@ -6,3 +6,10 @@ def make_env(**kwargs):
     from .environment import FrankaTabletop
 
     return FrankaTabletop(**kwargs)
+
+
+def __getattr__(name):
+    if name == "Knock2SeeEnv":
+        from .episode import Knock2SeeEnv
+        return Knock2SeeEnv
+    raise AttributeError(name)

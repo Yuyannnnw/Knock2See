@@ -1,8 +1,9 @@
 """Scripted KNOCK / SORT skills for the fixed Knock2See tabletop layout.
 
-Five skills, each a closed-loop sequence of Cartesian waypoints sent through the arm's
+Six skills, each a closed-loop sequence of Cartesian waypoints sent through the arm's
 OSC_POSE delta controller with the gripper pointing straight down:
 
+    pick           grasp and lift the object (no-op if already held)
     knock          pick the object up (unless already held), carry it to the spawn point,
                    strike it on the table, lift it back up and keep holding it
     sort_ceramic   pick it up (unless already held) and drop it in the ceramic bin (left-most)
@@ -11,7 +12,8 @@ OSC_POSE delta controller with the gripper pointing straight down:
     sort_plastic   ... plastic bin (right-most)
 
 "Left" is the robot's left (+y). Skills read privileged object state from the simulator, which
-is fine for scripted primitives; they never use the object's material.
+is fine for scripted motion planning. Motion does not use the object's material;
+knock audio uses it internally to sample a matching RealImpact recording.
 
 Example (run from simulation/):
 
@@ -79,7 +81,7 @@ def _rotvec(matrix):
 
 
 class SkillRunner:
-    """Runs the five skills on a ``FrankaTabletop``; keeps the gripper command between skills.
+    """Runs the six skills on a ``FrankaTabletop``; keeps the gripper command between skills.
 
     ``on_step(env)`` is called after every control step (e.g. to record frames). Use
     ``run(name)`` for a ``PrimitiveResult``; the skill methods themselves return a dict of
@@ -229,6 +231,7 @@ class SkillRunner:
         if not self.env.object_grasped():
             raise SkillFailure("object slipped out of the gripper after the knock")
         info.update({
+            "audio": self.env.knock_audio(),
             "impact_sim_time_s": impact_time,
             "stroke_steps": stroke_steps,
             "drop_height_m": float(before - TABLE_TOP_Z),
@@ -326,7 +329,7 @@ class SkillRunner:
             return PrimitiveResult(name, False, str(exc), self.steps - start)
 
 
-SKILLS = {"knock": SkillRunner.knock}
+SKILLS = {"pick": SkillRunner.pick, "knock": SkillRunner.knock}
 SKILLS.update({f"sort_{m}": (lambda runner, m=m: runner.sort(m)) for m in MATERIALS})
 
 

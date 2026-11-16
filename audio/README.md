@@ -6,9 +6,13 @@ The audio teacher maps a one-second impact recording to probabilities for
 loss-selected model previously named `audio_teacher_v5_soft.pt`; renaming changes
 only stored paths, not learned weights, preprocessing, or temperature.
 
-The intended simulator first chooses a material, samples a recording uniformly
-from that material's 2,000 RealImpact clips, and uses that clip's probability
-vector. Ceramic/glass ambiguity is acceptable. The full-pool audit measures this
+The simulator samples a recording uniformly from the knocked cup's material
+(2,000 RealImpact clips across train/valid/test) and uses that clip's saved teacher
+probability vector. See [simulation audio feedback](../simulation/README.md#knock-audio-feedback).
+Simulation needs no PyTorch installation because it uses the verified prediction cache.
+The commands below are for direct teacher inference, training, and report generation.
+
+Ceramic/glass ambiguity is acceptable. The full-pool audit measures this
 fixed-database use case and includes training recordings; it is not an unseen-object
 benchmark.
 

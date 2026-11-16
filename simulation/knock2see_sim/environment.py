@@ -34,6 +34,8 @@ class FrankaTabletop(ManipulationEnv):
                  horizon=500, control_freq=20, offscreen_render=False, object_xml=None):
         if image_size <= 0 or horizon <= 0 or control_freq <= 0:
             raise ValueError("image_size, horizon, and control_freq must be positive")
+        self.audio_seed = seed
+        self._audio_feedback = None
         self.table_offset = np.array([0.0, 0.0, TABLE_TOP_Z])
         self.table_full_size = (0.8, 0.8, 0.05)
         self.object_xml = None if object_xml is None else Path(object_xml).resolve()
@@ -125,9 +127,23 @@ class FrankaTabletop(ManipulationEnv):
 
     def reset(self, seed=None):
         """Reset; the seed is kept for API compatibility (the layout is fixed)."""
+        self._audio_feedback = None
         if seed is not None:
+            self.audio_seed = seed
             self.rng = np.random.default_rng(seed)
         return super().reset()
+
+    def knock_audio(self):
+        """Attach audio to a completed knock without changing its physical outcome."""
+        if self.object_material is None:
+            return {"status": "unavailable", "message": "Choose a material-labelled cup for audio feedback"}
+        try:
+            from .audio_feedback import AudioFeedback
+            if self._audio_feedback is None:
+                self._audio_feedback = AudioFeedback(seed=self.audio_seed)
+            return self._audio_feedback.sample(self.object_material)
+        except (OSError, ValueError, KeyError) as exc:
+            return {"status": "unavailable", "message": str(exc)}
 
     def reward(self, action=None):
         return 0.0

@@ -7,13 +7,14 @@ name = "knock2see-simulation"
 version = "0.1.0"
 description = "Franka Panda tabletop environment for Knock2See"
 requires-python = ">=3.9"
-dependencies = ["robosuite==1.5.1", "mujoco==3.3.0", "numpy==1.26.4", "pillow==11.3.0"]
+dependencies = ["robosuite==1.5.1", "mujoco==3.3.0", "numpy==1.26.4", "pillow==11.3.0", "scipy>=1.2.3"]
 
 [project.scripts]
 knock2see-sim = "knock2see_sim.server:main"
 
 [tool.setuptools.packages.find]
-include = ["knock2see_sim*"]
+include = ["knock2see_sim*", "cups*"]
+exclude = ["cups.generated*"]
 
 [tool.setuptools.package-data]
 knock2see_sim = ["web/*.html", "web/*.css", "web/*.js"]

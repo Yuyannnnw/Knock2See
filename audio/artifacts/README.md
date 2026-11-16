@@ -23,6 +23,15 @@ relative to `audio/data/realimpact`. `flagged_predictions.csv` lists review
 candidates without deleting or excluding anything. `train/`, `valid/`, and
 `test/` hold their own summaries, CSVs and HTML reports.
 
+The simulator uses `full_database_audit/predictions.csv` as its runtime frozen-teacher
+cache. After a successful knock it selects a same-material WAV from any dataset split
+and retrieves that clip's four probabilities. It checks the checkpoint and manifest
+hashes in `summary.json`, matches the prediction's waveform hash to the manifest,
+and validates the selected WAV. No live teacher inference is required by simulation.
+Keep this cache, the checkpoint, and the recording pool together; do not ignore or
+remove them as disposable simulation output. See
+[knock audio feedback](../../simulation/README.md#knock-audio-feedback).
+
 `mean_probabilities` averages each predicted class probability over recordings
 with the stated true material. It is not a confusion-matrix row or a calibration
 guarantee. Top-2 includes a clip when the true material is among its two highest

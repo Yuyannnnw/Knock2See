@@ -1,8 +1,8 @@
 # Cups
 
 Procedural cup objects for the tabletop scene: one cup shape in four materials (ceramic,
-glass, metal, plastic). They can replace the placeholder cubes in
-[`knock2see_sim`](../knock2see_sim/environment.py).
+glass, metal, plastic). The browser and episode wrapper use these cups by default;
+they also replace the optional cube in [`make_env`](../knock2see_sim/environment.py).
 
 ## Files
 
@@ -11,6 +11,7 @@ glass, metal, plastic). They can replace the placeholder cubes in
 | `make_cups.py` | numpy, Pillow | Generates cups: mesh, texture, MJCF, metadata |
 | `preview_cups.py` | + `mujoco` | Renders every cup with the same camera and tiles them into one image |
 | `cup_object.py` | + `robosuite` | Loads a generated cup as a robosuite object |
+| `catalog.py` | numpy, Pillow | Shared browser/episode catalog: generates twelve default cups and discovers CLI-generated cups |
 
 ## Run
 
@@ -37,6 +38,23 @@ scene needs one too.
 Output goes to `cups/generated/cups/` (git-ignored): one folder per cup with `cup.obj`,
 `cup.png`, `cup.xml`, `meta.json`, `preview.png`, plus `index.json` and
 `preview_grid.png`. `--hide-labels` hides the material names in the grid for a blind check.
+
+## Select a cup
+
+With `--per-material 3`, IDs `cup_0000`–`cup_0002` are ceramic, `cup_0003`–`cup_0005`
+are glass, `cup_0006`–`cup_0008` are metal, and `cup_0009`–`cup_0011` are plastic.
+
+- **Skills CLI:** pass `--object cups/generated/cups/cup_0004/cup.xml` to
+  `python -m knock2see_sim.primitives`.
+- **Browser:** choose **Cup to pick up**. The shared catalog rebuilds twelve default cups
+  in `cups/generated/browser/` using seed 0 and cue strength 1.0, and discovers existing
+  `cups/generated/cups/` entries at startup (labelled **dataset** in the dropdown).
+- **Episode API:** `reset(cup_id="browser:cup_0004")` selects a default cup;
+  `reset(cup_id="dataset:cup_0004")` selects the CLI-generated one. Omit the ID for
+  seeded sampling. A private `cup_catalog` mapping can restrict the available objects.
+
+Both generated directories are git-ignored. The catalog does not overwrite the CLI dataset.
+See the [simulation guide](../README.md) and [episode interface](../EPISODES.md) for full commands.
 
 ## What differs between cups
 

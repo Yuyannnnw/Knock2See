@@ -12,25 +12,27 @@
 <p id="error" role="alert"></p>
 </section>
 <aside>
-<span class="eyebrow">MANUAL CONTROL</span><h2>Move the arm</h2><p class="muted">Hold a button or key to move. Release to hold position.</p>
-<fieldset id="controls" disabled>
-<div class="control-title">Position <span>ROBOT-BASE FRAME</span></div>
-<div class="axis-grid">
-<button data-axis="0" data-sign="1">+X <kbd>W</kbd></button><button data-axis="0" data-sign="-1">−X <kbd>S</kbd></button>
-<button data-axis="1" data-sign="1">+Y <kbd>A</kbd></button><button data-axis="1" data-sign="-1">−Y <kbd>D</kbd></button>
-<button data-axis="2" data-sign="1">↑ Z <kbd>E</kbd></button><button data-axis="2" data-sign="-1">↓ Z <kbd>Q</kbd></button>
-</div>
-<div class="control-title">Orientation</div><div class="axis-grid rotation">
-<button data-axis="3" data-sign="1">+Rx <kbd>I</kbd></button><button data-axis="3" data-sign="-1">−Rx <kbd>K</kbd></button>
-<button data-axis="4" data-sign="1">+Ry <kbd>J</kbd></button><button data-axis="4" data-sign="-1">−Ry <kbd>L</kbd></button>
-<button data-axis="5" data-sign="1">+Rz <kbd>U</kbd></button><button data-axis="5" data-sign="-1">−Rz <kbd>O</kbd></button>
-</div>
-<label class="speed-label" for="speed">Movement speed <output id="speed-value">0.15</output></label><input id="speed" type="range" min="0.03" max="0.3" step="0.01" value="0.15">
-<div class="control-title">Gripper <span>G TO TOGGLE</span></div><div class="axis-grid"><button id="open">Open</button><button id="close">Close</button></div>
+<span class="eyebrow">ROBOT SKILLS</span><h2>Pick, knock, sort</h2><p class="muted">Choose one skill at a time. Knock and Sort pick up the object automatically if needed.</p>
+<label class="cup-label" for="cup">Cup to pick up</label>
+<select id="cup" disabled><option>Loading cups…</option></select>
+<p class="muted">Changing the cup resets the scene. Stop a running skill before switching.</p>
+<fieldset id="skills" disabled>
+<div class="axis-grid"><button data-skill="pick">Pick up</button><button data-skill="knock">Knock</button></div>
+<div class="control-title">Sort into material bin</div>
+<div class="axis-grid"><button data-skill="sort_ceramic">Ceramic</button><button data-skill="sort_glass">Glass</button><button data-skill="sort_metal">Metal</button><button data-skill="sort_plastic">Plastic</button></div>
 </fieldset>
-<button id="stop" class="stop">Stop motion <kbd>SPACE</kbd></button>
-<div class="note"><strong>Connected to a shared simulation</strong><p>All tabs control the same arm. This is simulated hardware; contact and joint limits still affect movement.</p></div>
+<section class="audio-feedback" aria-label="Knock audio feedback">
+<div class="control-title">Knock audio</div>
+<p id="audio-status" class="muted" role="status">Knock a cup to hear a recording and see material probabilities.</p>
+<audio id="knock-audio" controls preload="none" hidden></audio>
+<div id="audio-probabilities"></div>
+<p id="audio-clip" class="muted"></p>
+</section>
+<p id="skill-status" role="status">Ready when the simulator connects.</p>
+<pre id="skill-result" hidden></pre>
+<button id="stop" class="stop">Stop skill <kbd>SPACE</kbd></button>
+<div class="note"><strong>Connected to a shared simulation</strong><p>All tabs share one arm. Stop or Pause cancels the current skill; Resume does not restart it. Reset restores the scene.</p></div>
 </aside>
-</main><footer><span>ROBOSUITE + MUJOCO</span><span>Manual skills today. Multimodal policies next.</span></footer>
+</main><footer><span>ROBOSUITE + MUJOCO</span><span>Scripted robot skills · Live simulation</span></footer>
 <script src="/app.js"></script>
 </body></html>
