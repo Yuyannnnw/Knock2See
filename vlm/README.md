@@ -1,9 +1,13 @@
-# Stage 1: frozen iterative VLM inference
+# Knock2See VLM
 
 `knock2see_vlm` scores ceramic, glass, metal, and plastic with
-`Qwen/Qwen3-VL-2B-Instruct`. The frozen model is loaded once per demo process and
-reused across episodes. No training, LoRA, distillation, or cross-episode learning
-is implemented. Acoustic feedback changes the prompt, not model weights.
+`Qwen/Qwen3-VL-2B-Instruct`.
+
+- **Stage 1** performs frozen, audio-conditioned VLM inference: acoustic feedback
+  changes the prompt, not model weights (sections below).
+- **Stage 2** learns vision from knocks across episodes, from held-out audio-teacher
+  predictions ([Stage 2](#stage-2-learning-vision-from-knocks)): a softmax head on frozen
+  Qwen features, or Qwen with LoRA adapters plus a head ([LoRA](#lora-student)).
 
 ## Setup and run
 
@@ -39,10 +43,9 @@ Transformers/Accelerate placement. `--model` accepts a local checkpoint director
 are explicit: there is no automatic mock fallback. The CLI's `--mock` output and
 logged predictor metadata explicitly identify synthetic predictions.
 
-Dependencies tested here: Python 3.9, torch 2.8.0+cpu, Transformers 4.57.6,
-Accelerate 1.10.1. CPU dependencies were installed for scoring tests. No CUDA GPU
-was available, and **pretrained Qwen inference remains unverified**. No model
-weights were downloaded. The real simulator/skills/audio pipeline was exercised
+The original Stage 1 validation used Python 3.9, torch 2.8.0+cpu, Transformers 4.57.6,
+Accelerate 1.10.1 and synthetic predictions; no CUDA GPU or model weights were used then.
+Validation of real Qwen inference and feature extraction is recorded separately. The real simulator/skills/audio pipeline was exercised
 with the explicitly synthetic predictor; this is not a recognition benchmark.
 
 ## Prediction contract and scoring
@@ -152,3 +155,93 @@ the optional dependency is absent. To exercise real physics with synthetic
 predictions, run the `--mock` demo above; it intentionally predicts metal after
 audio even when the teacher favors another material. Do not interpret its
 accuracy or entropy as VLM performance.
+
+## Stage 2: learning vision from knocks
+
+The visual student is a softmax-regression head on frozen Qwen features. Each episode
+shows one new cup: the head predicts from the wrist image, the robot knocks if the
+prediction's entropy is at least `tau` (nats), a confident audio prediction becomes a
+training target, and the head is refit every few episodes. Held-out test cups are scored
+vision-only. Modules: `dataset.py` (cups + wrist images), `features.py` (Qwen features),
+`teacher.py` (held-out audio), `learning.py` (online loop, oracle, zero-shot baseline).
+
+**Fast loop.** A cup's wrist image is pixel-identical across reset seeds, and the
+simulator's knock audio depends only on the material, so episodes reuse one rendered
+image per cup and draw audio from the teacher cache without running physics. Physics
+spot-checks with the learned head and the same audio restriction are separate.
+
+**Held-out audio only.** Knocks draw from the RealImpact `valid` and `test` clips (two
+objects per material) that the teacher was not trained on; `train` is rejected. The
+teacher is noisy there, and on ceramic it mostly predicts glass: at `accept_conf=0.5`
+roughly 47 of 400 ceramic clips are accepted and about 6% of those are labelled ceramic.
+Report per-class accuracy and confident errors: fewer knocks can also mean a confidently
+wrong head. Valid/test recordings are excluded from teacher gradient training, but the
+validation recordings selected its checkpoint and calibrated its temperature.
+`--allow-teacher-training-clips --teacher-splits train valid test` enables the
+training-inclusive ablation on all 8,000 clips. This pool is lower-noise (93.66% audited
+accuracy), not noiseless or held-out; ground-truth targets provide the clean-label control.
+
+```bash
+# Keep generated data off the 50 GB home directory.
+D=/path/on/lab/storage/cups_v1
+python -m knock2see_vlm.dataset --out $D --shard 0 --num-shards 17   # one per Slurm task
+python -m knock2see_vlm.dataset --out $D --merge                     # checks inventory
+HF_HOME=/path/on/lab/storage/hf_cache python -m knock2see_vlm.features \
+  --dataset $D --out $D/features.npz --device cuda:0
+python -m knock2see_vlm.learning --features $D/features.npz --cue-strength 0.5 \
+  --mode oracle --out oracle.json            # stream-CV accuracy: choose difficulty here
+python -m knock2see_vlm.learning --features $D/features.npz --cue-strength 0.5 \
+  --probe always --labels gt --out h1_gt.json           # H1: same schedule for all targets
+python -m knock2see_vlm.learning --features $D/features.npz --cue-strength 0.5 \
+  --out h2.json                                         # H2: audio_hard, tau 0.8, 10 seeds
+python -m knock2see_vlm.learning --features $D/features.npz --cue-strength 0.5 \
+  --probe matched_random --out h2_random.json           # same probe count per block
+```
+
+- Defaults: `audio_hard` targets, `tau=0.8`, one knock per probe, `accept_conf=0.5`,
+  `l2=0.1`, refit every 10 episodes, evaluate every 20, seeds 0–9. Soft targets drive the
+  head toward the teacher's own confidence, so at low `tau` probing need not stop;
+  `--target-temperature` < 1 sharpens them as a separate ablation.
+- H1 matrix: `--probe always` with `--labels gt`, `audio_hard`, `audio_soft` and
+  `random`. Only a shared schedule gives every condition the same audio draws and accepted
+  examples; under adaptive probing the target choice changes later probes.
+- H2: `uncertainty` versus `matched_random` for the same target mode. Predeclared
+  sensitivity settings: `tau` in {0.5, 0.8, 1.0} and soft-target temperature in {1.0, 0.5},
+  each with its own matched random control. Matched random matches probe and knock
+  expenditure per block, not the number of accepted labels; it is a retrospective control,
+  not a deployable policy. The knock rule is inclusive (`entropy >= tau`), as in `policy.py`.
+- Choose cue strengths (about 80/60/40% oracle accuracy) and the feature view from the
+  oracle's stream cross-validation (`best_cv_accuracy`), never from test accuracy.
+- Features: `<view>_last` is the normalized final state of the last prompt token,
+  `<view>_image` its mean over image tokens; views `full` and `crop` (fixed box around the
+  spawn point). `features.npz` records model, versions, prompt and manifest hash.
+- Seeds vary stream order and audio draws, not the generated cups; cue strengths of the
+  same cup are paired. Classification correctness is not physical sorting success.
+
+### LoRA student
+
+`lora.py` is the proposal's optional LoRA variant. It plugs into the same loop
+(`learning.run_student`), so the probe, target, teacher and matched-random options are the
+same. The student is Qwen3-VL-2B with LoRA adapters (rank 8 by default) on the language
+model's attention projections plus a linear head on the normalized last-prompt-token state
+(after a parameter-free LayerNorm). Qwen's weights, including the vision encoder, stay
+frozen. The head starts at zero, so predictions are uniform until the first update. Each
+update warm-starts and takes `--steps-per-update` AdamW steps on mini-batches from the
+whole accepted buffer (the frozen-feature head instead refits from scratch).
+
+```bash
+# Run in a GPU allocation; smoke-test peak memory and runtime on the actual MIG profile
+# (--limit-stream/--limit-test, one seed) before launching all seeds.
+HF_HOME=/path/on/lab/storage/hf_cache python -m knock2see_vlm.lora --dataset $D \
+  --cue-strength 0.5 --view crop --local-files-only --save-dir runs/lora --out lora.json
+```
+
+Defaults: attempt an update every 20 episodes and at stream end, only when the accepted
+buffer has grown; each update warm-starts AdamW for 30 mini-batches of up to 8 examples
+(LoRA lr 1e-4, head lr 1e-3, weight decay 0.01 on adapters and head). Each student reloads
+the base model. `--save-dir` writes `seed<N>/adapter/` and `seed<N>/head.pt` (for matched
+random, only the random-schedule student); use a separate directory per condition. These
+are inference artifacts, not resumable checkpoints, and no physics adapter loads them yet.
+The installed `qwen` extra includes `peft`. `tests/test_lora.py` exercises the wiring on a tiny random Qwen3-VL on
+CPU (it needs the cached processor files); it says nothing about model quality.
+
