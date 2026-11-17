@@ -10,7 +10,9 @@ requires-python = ">=3.9"
 dependencies = ["numpy>=1.24", "Pillow>=10"]
 
 [project.optional-dependencies]
-qwen = ["torch>=2.2", "transformers>=4.57.1,<5", "accelerate>=1.0"]
+# torchvision: the Qwen3-VL processor needs it; peft: the LoRA student (lora.py).
+qwen = ["torch>=2.2", "torchvision", "transformers>=4.57.1,<5", "accelerate>=1.0",
+        "peft==0.17.1"]
 
 [project.scripts]
 knock2see-vlm = "knock2see_vlm.demo:main"
