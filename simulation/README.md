@@ -9,7 +9,10 @@ pause/reset, and telemetry.
 **Also working:** managed Python/CLI episodes with filtered observations, evaluation,
 and private logs.
 
-**Planned:** VLM integration.
+**Stage 1 VLM:** [frozen scoring and iterative knocking](../vlm/README.md), with
+the wrist camera as the VLM demo's default input. The wrist camera has a fixed
+offset/tilt that shows the cup at reset without the palm obscuring it. The browser
+overview remains available. Real pretrained VLM inference remains unverified.
 
 ## 1. Setup
 

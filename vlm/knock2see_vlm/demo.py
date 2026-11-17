@@ -25,7 +25,8 @@ def main():
     parser.add_argument("--max-actions", type=int, default=6)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--size", type=int, default=256)
-    parser.add_argument("--camera", choices=("overview", "agentview", "robot0_eye_in_hand"), default="overview")
+    parser.add_argument("--camera", choices=("overview", "agentview", "robot0_eye_in_hand"),
+                        default="robot0_eye_in_hand", help="VLM RGB camera (default: wrist camera)")
     parser.add_argument("--log-dir", type=Path, default=Path("simulation/artifacts/vlm_episodes"))
     parser.add_argument("--gl", choices=("egl", "osmesa"), default="egl")
     args = parser.parse_args()

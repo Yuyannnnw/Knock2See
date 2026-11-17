@@ -64,6 +64,17 @@ class FrankaTabletop(ManipulationEnv):
         super()._load_model()
         robot = self.robots[0].robot_model
         robot.set_base_xpos(robot.base_xpos_offset["table"](self.table_full_size[0]))
+        # Fixed wrist-mounted camera extrinsics, calibrated for the home pose and
+        # the task's fixed spawn area. Offset the lens clear of the palm and tilt
+        # it toward the cup. No object pose/material is used to aim it at runtime;
+        # it remains attached to the wrist and moves with the robot.
+        wrist_camera = robot.worldbody.find(
+            f".//camera[@name='{robot.naming_prefix}eye_in_hand']")
+        if wrist_camera is None:
+            raise RuntimeError("Panda wrist camera is missing")
+        wrist_camera.set("pos", "0.10 0 0")
+        wrist_camera.set("quat", "0.20017163 0.67803252 0.67833484 0.20016261")
+        wrist_camera.set("fovy", "60")
         arena = TableArena(table_full_size=self.table_full_size, table_offset=self.table_offset)
         arena.set_origin([0, 0, 0])
         # A wide view for the browser, separate from the task observation cameras.

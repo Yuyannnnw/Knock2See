@@ -26,6 +26,12 @@ simulation/.venv/bin/python -m knock2see_vlm.demo --policy never_knock --all-mat
 ```
 
 The simulator must be importable, normally through its editable installation.
+The VLM demo defaults to `--camera robot0_eye_in_hand` (wrist camera), at
+256 × 256 pixels. Its fixed simulated mount is offset clear of the palm and aimed
+at the cup's spawn area at the robot's home pose. The initial wrist image is
+captured before picking/knocking and reused for all predictions. The camera does
+not track the cup or use its hidden pose/material. Use `--size 512` for a larger
+render, or `--camera overview` to reproduce the earlier wide-view input.
 For source-only runs use `PYTHONPATH=vlm:simulation` from the repository root.
 `--device cpu` selects CPU, `--device cuda:0` a GPU, and `--device auto` uses
 Transformers/Accelerate placement. `--model` accepts a local checkpoint directory.
