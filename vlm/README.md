@@ -156,6 +156,34 @@ predictions, run the `--mock` demo above; it intentionally predicts metal after
 audio even when the teacher favors another material. Do not interpret its
 accuracy or entropy as VLM performance.
 
+## Stage 1 evaluation on a dataset
+
+`stage1_eval.py` measures Stage 1 on many cups: the frozen predictor scores each cup's
+wrist image (`rgb.png` from `dataset.py`, identical to the episode's `initial_rgb`), then
+re-scores the same image after 1..K knocks with the full audio history in the prompt, as
+the episode policy does. Knocks draw distinct recordings of the cup's material from
+`teacher.py` (held-out `valid`/`test` clips by default), so no physics runs, as in Stage 2's
+fast loop. It reports classification, not physical sorting.
+
+One trajectory p_0..p_K per cup and seed serves every stopping rule: `never` (zero-shot),
+`always_k` (fixed k knocks) and `uncertainty_<tau>` (knock while entropy >= tau, at most K,
+as in `policy.py`). Arms with identical evidence and knock decisions: `vlm` (Stage 1
+re-scoring), `product` (normalized p_0 * mean audio, `learning.fuse`) and `audio` (mean audio
+alone). Per arm and rule: accuracy, per-class accuracy, confident errors, knocks, and the
+share of cups the audio fixed (wrong -> right) or broke (right -> wrong), with mean and
+standard deviation over seeds. Seeds vary the audio draws only; p_0 is seed-independent.
+
+```bash
+python -m knock2see_vlm.stage1_eval --dataset $D --cue-strength 1.0 --split test \
+  --max-knocks 3 --taus 0.3 0.5 0.8 1.0 --seeds 0 1 2 --local-files-only --out s1_cs1.00.json
+```
+
+The result JSON records the configuration, teacher accuracy on the chosen pool, prompts and
+versions; `<out>.trajectories.jsonl` keeps every cup's scores, audio and clip ids. Cost is
+4 forwards per prediction: (1 + K x seeds) predictions per cup. `--limit N` (a multiple of
+4 keeps materials balanced) runs a smoke test. `--allow-teacher-training-clips
+--teacher-splits train valid test` is the training-inclusive ablation, as in Stage 2.
+
 ## Stage 2: learning vision from knocks
 
 The visual student is a softmax-regression head on frozen Qwen features. Each episode
