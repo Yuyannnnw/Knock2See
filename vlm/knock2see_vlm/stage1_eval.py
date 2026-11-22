@@ -6,7 +6,8 @@ re-scores the same image after 1..K knocks with the full chronological audio his
 prompt, as ``policy.py`` does. Knock audio comes from ``teacher.py``: distinct recordings of
 the cup's material, held-out ``valid``/``test`` clips by default. Audio depends only on the
 material, so no physics runs (the same fast loop as Stage 2). Results are classification
-only; physical sorting is not simulated.
+only; physical sorting is not simulated. ``--view crop`` scores the fixed crop around the spawn
+point that ``features.py`` and ``lora.py`` use (default: the full image, as the episode policy).
 
 Each cup and seed has one trajectory p_0..p_K. Every stopping rule reads it:
 
@@ -36,6 +37,7 @@ from pathlib import Path
 import numpy as np
 
 from .dataset import cup_dir
+from .features import CROP_BOX, views
 from .learning import CONFIDENT, entropy, fuse
 from .predictor import MATERIALS, build_prompt
 
@@ -201,6 +203,14 @@ def image_path(dataset, record):
     return local if local.is_file() else Path(record["image"])
 
 
+def load_images(dataset, records, view="full"):
+    """RGB images of the records in the chosen view: ``full`` or ``crop`` (``features.views``)."""
+    from PIL import Image
+    if view not in ("full", "crop"):
+        raise ValueError("view must be full or crop")
+    return [views(Image.open(image_path(dataset, r)).convert("RGB"))[view] for r in records]
+
+
 def repo_commit():
     try:
         return subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True,
@@ -232,6 +242,8 @@ def main():
     parser.add_argument("--dataset", type=Path, required=True, help="dataset.py output (manifest.jsonl)")
     parser.add_argument("--cue-strength", type=float, required=True)
     parser.add_argument("--split", default="test", choices=("test", "stream"))
+    parser.add_argument("--view", default="full", choices=("full", "crop"),
+                        help="full wrist image (episode policy) or the fixed crop used by lora.py")
     parser.add_argument("--limit", type=int, help="first N cups only (N divisible by 4 keeps materials balanced)")
     parser.add_argument("--max-knocks", type=int, default=3)
     parser.add_argument("--taus", type=float, nargs="*", default=[0.3, 0.5, 0.8, 1.0])
@@ -246,12 +258,11 @@ def main():
     parser.add_argument("--out", type=Path, required=True, help="result JSON; trajectories go next to it")
     args = parser.parse_args()
 
-    from PIL import Image
     from .predictor import QwenMaterialPredictor
     from .teacher import HeldOutTeacher
 
     records = load_records(args.dataset, args.cue_strength, args.split, args.limit)
-    images = [Image.open(image_path(args.dataset, r)).convert("RGB") for r in records]
+    images = load_images(args.dataset, records, args.view)
     labels = [MATERIALS.index(r["material"]) for r in records]
     keys = [r["key"] for r in records]
     teacher = HeldOutTeacher(args.teacher_splits, seed=0,
@@ -269,6 +280,7 @@ def main():
     config = predictor.model.config
     result.update({
         "dataset": str(args.dataset), "cue_strength": args.cue_strength, "split": args.split,
+        "view": args.view, "crop_box": list(CROP_BOX) if args.view == "crop" else None,
         "cups": len(records), "cups_per_material": {m: labels.count(k) for k, m in enumerate(MATERIALS)},
         "max_knocks": args.max_knocks, "taus": args.taus, "seeds": args.seeds,
         "teacher_splits": args.teacher_splits,

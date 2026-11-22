@@ -1,0 +1,242 @@
+[21:19:18] START stage1 crop (commit 52c9e15; stage1_eval.py sha cdb70de6a239; dirty: 3 files)
+[21:19:18] EVAL crop cue 1.00
+vision-only 25/200  9 s
+vision-only 50/200  14 s
+vision-only 75/200  19 s
+vision-only 100/200  23 s
+vision-only 125/200  28 s
+vision-only 150/200  32 s
+vision-only 175/200  36 s
+vision-only 200/200  40 s
+seed 0: 25/200 cups  59 s
+seed 0: 50/200 cups  75 s
+seed 0: 75/200 cups  94 s
+seed 0: 100/200 cups  111 s
+seed 0: 125/200 cups  129 s
+seed 0: 150/200 cups  145 s
+seed 0: 175/200 cups  162 s
+seed 0: 200/200 cups  180 s
+seed 1: 25/200 cups  196 s
+seed 1: 50/200 cups  212 s
+seed 1: 75/200 cups  229 s
+seed 1: 100/200 cups  247 s
+seed 1: 125/200 cups  264 s
+seed 1: 150/200 cups  281 s
+seed 1: 175/200 cups  297 s
+seed 1: 200/200 cups  314 s
+seed 2: 25/200 cups  329 s
+seed 2: 50/200 cups  347 s
+seed 2: 75/200 cups  365 s
+seed 2: 100/200 cups  382 s
+seed 2: 125/200 cups  399 s
+seed 2: 150/200 cups  414 s
+seed 2: 175/200 cups  430 s
+seed 2: 200/200 cups  449 s
+
+rule                                      vlm          product            audio  knocks
+never                          0.240 +- 0.000                x                x    0.00
+always_1                       0.693 +- 0.010   0.478 +- 0.012   0.723 +- 0.019    1.00
+always_2                       0.725 +- 0.009   0.487 +- 0.006   0.735 +- 0.013    2.00
+always_3                       0.730 +- 0.005   0.492 +- 0.003   0.733 +- 0.023    3.00
+uncertainty_0.3                0.697 +- 0.008   0.483 +- 0.008   0.740 +- 0.005    1.32
+uncertainty_0.5                0.608 +- 0.008   0.415 +- 0.009   0.660 +- 0.005    0.94
+uncertainty_0.8                0.352 +- 0.010   0.287 +- 0.010   0.372 +- 0.008    0.28
+uncertainty_1.0                0.252 +- 0.003   0.245 +- 0.000   0.255 +- 0.000    0.04
+x: no knock, no audio. Rows with some knocks: unknocked cups use the vision-only prediction in every arm.
+Full metrics (per-class accuracy, confident errors, fixed/broken, confusion matrices) are in the JSON.
+
+200 cups x 3 seeds in 448.6 s -> /mnt/f/LocalFile/ShenghaoFu/Knock2See_runs/stage1_crop_20261121/s1_crop_cs1.00.json
+[21:26:54] EVAL crop cue 1.00 rc=0
+[21:26:54] EVAL crop cue 0.50
+vision-only 25/200  7 s
+vision-only 50/200  12 s
+vision-only 75/200  16 s
+vision-only 100/200  21 s
+vision-only 125/200  25 s
+vision-only 150/200  29 s
+vision-only 175/200  33 s
+vision-only 200/200  37 s
+seed 0: 25/200 cups  53 s
+seed 0: 50/200 cups  69 s
+seed 0: 75/200 cups  84 s
+seed 0: 100/200 cups  100 s
+seed 0: 125/200 cups  117 s
+seed 0: 150/200 cups  134 s
+seed 0: 175/200 cups  150 s
+seed 0: 200/200 cups  166 s
+seed 1: 25/200 cups  182 s
+seed 1: 50/200 cups  197 s
+seed 1: 75/200 cups  212 s
+seed 1: 100/200 cups  229 s
+seed 1: 125/200 cups  245 s
+seed 1: 150/200 cups  262 s
+seed 1: 175/200 cups  277 s
+seed 1: 200/200 cups  293 s
+seed 2: 25/200 cups  308 s
+seed 2: 50/200 cups  324 s
+seed 2: 75/200 cups  339 s
+seed 2: 100/200 cups  355 s
+seed 2: 125/200 cups  371 s
+seed 2: 150/200 cups  386 s
+seed 2: 175/200 cups  403 s
+seed 2: 200/200 cups  419 s
+
+rule                                      vlm          product            audio  knocks
+never                          0.225 +- 0.000                x                x    0.00
+always_1                       0.685 +- 0.005   0.453 +- 0.006   0.723 +- 0.019    1.00
+always_2                       0.718 +- 0.010   0.468 +- 0.003   0.735 +- 0.013    2.00
+always_3                       0.717 +- 0.003   0.475 +- 0.005   0.733 +- 0.023    3.00
+uncertainty_0.3                0.692 +- 0.008   0.477 +- 0.008   0.737 +- 0.006    1.36
+uncertainty_0.5                0.582 +- 0.006   0.405 +- 0.009   0.623 +- 0.010    1.01
+uncertainty_0.8                0.338 +- 0.003   0.273 +- 0.003   0.350 +- 0.000    0.27
+uncertainty_1.0                0.237 +- 0.003   0.230 +- 0.000   0.237 +- 0.003    0.02
+x: no knock, no audio. Rows with some knocks: unknocked cups use the vision-only prediction in every arm.
+Full metrics (per-class accuracy, confident errors, fixed/broken, confusion matrices) are in the JSON.
+
+200 cups x 3 seeds in 418.9 s -> /mnt/f/LocalFile/ShenghaoFu/Knock2See_runs/stage1_crop_20261121/s1_crop_cs0.50.json
+[21:33:58] EVAL crop cue 0.50 rc=0
+[21:33:58] EVAL crop cue 0.00
+vision-only 25/200  5 s
+vision-only 50/200  9 s
+vision-only 75/200  14 s
+vision-only 100/200  17 s
+vision-only 125/200  22 s
+vision-only 150/200  26 s
+vision-only 175/200  30 s
+vision-only 200/200  34 s
+seed 0: 25/200 cups  50 s
+seed 0: 50/200 cups  66 s
+seed 0: 75/200 cups  82 s
+seed 0: 100/200 cups  101 s
+seed 0: 125/200 cups  117 s
+seed 0: 150/200 cups  133 s
+seed 0: 175/200 cups  149 s
+seed 0: 200/200 cups  164 s
+seed 1: 25/200 cups  180 s
+seed 1: 50/200 cups  195 s
+seed 1: 75/200 cups  211 s
+seed 1: 100/200 cups  226 s
+seed 1: 125/200 cups  241 s
+seed 1: 150/200 cups  258 s
+seed 1: 175/200 cups  274 s
+seed 1: 200/200 cups  289 s
+seed 2: 25/200 cups  306 s
+seed 2: 50/200 cups  323 s
+seed 2: 75/200 cups  338 s
+seed 2: 100/200 cups  354 s
+seed 2: 125/200 cups  370 s
+seed 2: 150/200 cups  387 s
+seed 2: 175/200 cups  404 s
+seed 2: 200/200 cups  420 s
+
+rule                                      vlm          product            audio  knocks
+never                          0.245 +- 0.000                x                x    0.00
+always_1                       0.695 +- 0.013   0.475 +- 0.010   0.723 +- 0.019    1.00
+always_2                       0.712 +- 0.008   0.493 +- 0.010   0.735 +- 0.013    2.00
+always_3                       0.727 +- 0.010   0.497 +- 0.003   0.733 +- 0.023    3.00
+uncertainty_0.3                0.703 +- 0.008   0.493 +- 0.006   0.733 +- 0.016    1.42
+uncertainty_0.5                0.590 +- 0.005   0.418 +- 0.006   0.612 +- 0.003    1.02
+uncertainty_0.8                0.337 +- 0.006   0.282 +- 0.003   0.338 +- 0.003    0.26
+uncertainty_1.0                0.247 +- 0.003   0.245 +- 0.000   0.247 +- 0.003    0.01
+x: no knock, no audio. Rows with some knocks: unknocked cups use the vision-only prediction in every arm.
+Full metrics (per-class accuracy, confident errors, fixed/broken, confusion matrices) are in the JSON.
+
+200 cups x 3 seeds in 420.3 s -> /mnt/f/LocalFile/ShenghaoFu/Knock2See_runs/stage1_crop_20261121/s1_crop_cs0.00.json
+[21:41:03] EVAL crop cue 0.00 rc=0
+[21:41:03] EVAL crop cue 0.75
+vision-only 25/200  5 s
+vision-only 50/200  9 s
+vision-only 75/200  13 s
+vision-only 100/200  17 s
+vision-only 125/200  21 s
+vision-only 150/200  26 s
+vision-only 175/200  30 s
+vision-only 200/200  34 s
+seed 0: 25/200 cups  49 s
+seed 0: 50/200 cups  65 s
+seed 0: 75/200 cups  81 s
+seed 0: 100/200 cups  98 s
+seed 0: 125/200 cups  114 s
+seed 0: 150/200 cups  131 s
+seed 0: 175/200 cups  147 s
+seed 0: 200/200 cups  163 s
+seed 1: 25/200 cups  179 s
+seed 1: 50/200 cups  196 s
+seed 1: 75/200 cups  213 s
+seed 1: 100/200 cups  228 s
+seed 1: 125/200 cups  245 s
+seed 1: 150/200 cups  260 s
+seed 1: 175/200 cups  277 s
+seed 1: 200/200 cups  293 s
+seed 2: 25/200 cups  310 s
+seed 2: 50/200 cups  326 s
+seed 2: 75/200 cups  343 s
+seed 2: 100/200 cups  359 s
+seed 2: 125/200 cups  374 s
+seed 2: 150/200 cups  390 s
+seed 2: 175/200 cups  405 s
+seed 2: 200/200 cups  421 s
+
+rule                                      vlm          product            audio  knocks
+never                          0.225 +- 0.000                x                x    0.00
+always_1                       0.692 +- 0.012   0.463 +- 0.003   0.723 +- 0.019    1.00
+always_2                       0.720 +- 0.013   0.472 +- 0.008   0.735 +- 0.013    2.00
+always_3                       0.722 +- 0.006   0.477 +- 0.008   0.733 +- 0.023    3.00
+uncertainty_0.3                0.697 +- 0.003   0.478 +- 0.003   0.740 +- 0.010    1.37
+uncertainty_0.5                0.573 +- 0.003   0.400 +- 0.000   0.622 +- 0.003    0.98
+uncertainty_0.8                0.340 +- 0.005   0.278 +- 0.003   0.363 +- 0.008    0.26
+uncertainty_1.0                0.240 +- 0.000   0.230 +- 0.000   0.242 +- 0.003    0.03
+x: no knock, no audio. Rows with some knocks: unknocked cups use the vision-only prediction in every arm.
+Full metrics (per-class accuracy, confident errors, fixed/broken, confusion matrices) are in the JSON.
+
+200 cups x 3 seeds in 420.7 s -> /mnt/f/LocalFile/ShenghaoFu/Knock2See_runs/stage1_crop_20261121/s1_crop_cs0.75.json
+[21:48:08] EVAL crop cue 0.75 rc=0
+[21:48:08] EVAL crop cue 0.25
+vision-only 25/200  6 s
+vision-only 50/200  10 s
+vision-only 75/200  13 s
+vision-only 100/200  18 s
+vision-only 125/200  23 s
+vision-only 150/200  26 s
+vision-only 175/200  30 s
+vision-only 200/200  34 s
+seed 0: 25/200 cups  50 s
+seed 0: 50/200 cups  67 s
+seed 0: 75/200 cups  84 s
+seed 0: 100/200 cups  102 s
+seed 0: 125/200 cups  119 s
+seed 0: 150/200 cups  134 s
+seed 0: 175/200 cups  151 s
+seed 0: 200/200 cups  167 s
+seed 1: 25/200 cups  184 s
+seed 1: 50/200 cups  203 s
+seed 1: 75/200 cups  222 s
+seed 1: 100/200 cups  239 s
+seed 1: 125/200 cups  256 s
+seed 1: 150/200 cups  273 s
+seed 1: 175/200 cups  289 s
+seed 1: 200/200 cups  305 s
+seed 2: 25/200 cups  321 s
+seed 2: 50/200 cups  339 s
+seed 2: 75/200 cups  356 s
+seed 2: 100/200 cups  372 s
+seed 2: 125/200 cups  389 s
+seed 2: 150/200 cups  406 s
+seed 2: 175/200 cups  423 s
+seed 2: 200/200 cups  439 s
+
+rule                                      vlm          product            audio  knocks
+never                          0.215 +- 0.000                x                x    0.00
+always_1                       0.682 +- 0.012   0.450 +- 0.000   0.723 +- 0.019    1.00
+always_2                       0.710 +- 0.013   0.463 +- 0.008   0.735 +- 0.013    2.00
+always_3                       0.720 +- 0.009   0.468 +- 0.010   0.733 +- 0.023    3.00
+uncertainty_0.3                0.692 +- 0.013   0.472 +- 0.006   0.730 +- 0.010    1.41
+uncertainty_0.5                0.560 +- 0.005   0.392 +- 0.006   0.598 +- 0.008    1.03
+uncertainty_0.8                0.340 +- 0.005   0.273 +- 0.003   0.347 +- 0.006    0.25
+uncertainty_1.0                0.222 +- 0.003   0.220 +- 0.000   0.222 +- 0.003    0.01
+x: no knock, no audio. Rows with some knocks: unknocked cups use the vision-only prediction in every arm.
+Full metrics (per-class accuracy, confident errors, fixed/broken, confusion matrices) are in the JSON.
+
+200 cups x 3 seeds in 438.7 s -> /mnt/f/LocalFile/ShenghaoFu/Knock2See_runs/stage1_crop_20261121/s1_crop_cs0.25.json
+[21:55:32] EVAL crop cue 0.25 rc=0
+GPU memory peak 7395 MiB (whole GPU)

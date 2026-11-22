@@ -181,7 +181,8 @@ python -m knock2see_vlm.stage1_eval --dataset $D --cue-strength 1.0 --split test
 The result JSON records the configuration, teacher accuracy on the chosen pool, prompts and
 versions; `<out>.trajectories.jsonl` keeps every cup's scores, audio and clip ids. Cost is
 4 forwards per prediction: (1 + K x seeds) predictions per cup. `--limit N` (a multiple of
-4 keeps materials balanced) runs a smoke test. `--allow-teacher-training-clips
+4 keeps materials balanced) runs a smoke test. `--view crop` scores the fixed crop that
+`features.py` and `lora.py` use instead of the full image (default `full`). `--allow-teacher-training-clips
 --teacher-splits train valid test` is the training-inclusive ablation, as in Stage 2.
 
 ## Stage 2: learning vision from knocks

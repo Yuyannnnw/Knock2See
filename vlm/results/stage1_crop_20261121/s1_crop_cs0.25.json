@@ -1,0 +1,3730 @@
+{
+ "rules": [
+  "never",
+  "always_1",
+  "always_2",
+  "always_3",
+  "uncertainty_0.3",
+  "uncertainty_0.5",
+  "uncertainty_0.8",
+  "uncertainty_1.0"
+ ],
+ "per_seed": [
+  {
+   "vlm": {
+    "never": {
+     "n": 200,
+     "accuracy": 0.215,
+     "per_class_accuracy": {
+      "ceramic": 0.0,
+      "glass": 0.86,
+      "metal": 0.0,
+      "plastic": 0.0
+     },
+     "confident_error": 0.4,
+     "mean_entropy": 0.6384098743858511,
+     "mean_knocks": 0.0,
+     "knock_rate": 0.0,
+     "changed": 0.0,
+     "fixed": 0.0,
+     "broken": 0.0,
+     "confusion_true_by_predicted": [
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       7,
+       43,
+       0,
+       0
+      ],
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       0,
+       50,
+       0,
+       0
+      ]
+     ]
+    },
+    "always_1": {
+     "n": 200,
+     "accuracy": 0.675,
+     "per_class_accuracy": {
+      "ceramic": 0.02,
+      "glass": 0.68,
+      "metal": 1.0,
+      "plastic": 1.0
+     },
+     "confident_error": 0.18,
+     "mean_entropy": 0.21834854813550664,
+     "mean_knocks": 1.0,
+     "knock_rate": 1.0,
+     "changed": 0.615,
+     "fixed": 0.525,
+     "broken": 0.065,
+     "confusion_true_by_predicted": [
+      [
+       1,
+       45,
+       0,
+       4
+      ],
+      [
+       8,
+       34,
+       0,
+       8
+      ],
+      [
+       0,
+       0,
+       50,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       50
+      ]
+     ]
+    },
+    "always_2": {
+     "n": 200,
+     "accuracy": 0.695,
+     "per_class_accuracy": {
+      "ceramic": 0.02,
+      "glass": 0.76,
+      "metal": 1.0,
+      "plastic": 1.0
+     },
+     "confident_error": 0.215,
+     "mean_entropy": 0.16783415243973138,
+     "mean_knocks": 2.0,
+     "knock_rate": 1.0,
+     "changed": 0.59,
+     "fixed": 0.535,
+     "broken": 0.055,
+     "confusion_true_by_predicted": [
+      [
+       1,
+       49,
+       0,
+       0
+      ],
+      [
+       7,
+       38,
+       0,
+       5
+      ],
+      [
+       0,
+       0,
+       50,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       50
+      ]
+     ]
+    },
+    "always_3": {
+     "n": 200,
+     "accuracy": 0.71,
+     "per_class_accuracy": {
+      "ceramic": 0.02,
+      "glass": 0.82,
+      "metal": 1.0,
+      "plastic": 1.0
+     },
+     "confident_error": 0.22,
+     "mean_entropy": 0.16718639263425486,
+     "mean_knocks": 3.0,
+     "knock_rate": 1.0,
+     "changed": 0.585,
+     "fixed": 0.54,
+     "broken": 0.045,
+     "confusion_true_by_predicted": [
+      [
+       1,
+       49,
+       0,
+       0
+      ],
+      [
+       4,
+       41,
+       0,
+       5
+      ],
+      [
+       0,
+       0,
+       50,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       50
+      ]
+     ]
+    },
+    "uncertainty_0.3": {
+     "n": 200,
+     "accuracy": 0.68,
+     "per_class_accuracy": {
+      "ceramic": 0.02,
+      "glass": 0.72,
+      "metal": 0.98,
+      "plastic": 1.0
+     },
+     "confident_error": 0.27,
+     "mean_entropy": 0.11763684937828085,
+     "mean_knocks": 1.385,
+     "knock_rate": 0.985,
+     "changed": 0.585,
+     "fixed": 0.525,
+     "broken": 0.06,
+     "confusion_true_by_predicted": [
+      [
+       1,
+       49,
+       0,
+       0
+      ],
+      [
+       6,
+       36,
+       0,
+       8
+      ],
+      [
+       0,
+       1,
+       49,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       50
+      ]
+     ]
+    },
+    "uncertainty_0.5": {
+     "n": 200,
+     "accuracy": 0.555,
+     "per_class_accuracy": {
+      "ceramic": 0.02,
+      "glass": 0.76,
+      "metal": 0.74,
+      "plastic": 0.7
+     },
+     "confident_error": 0.4,
+     "mean_entropy": 0.20312696575022113,
+     "mean_knocks": 1.035,
+     "knock_rate": 0.755,
+     "changed": 0.44,
+     "fixed": 0.39,
+     "broken": 0.05,
+     "confusion_true_by_predicted": [
+      [
+       1,
+       49,
+       0,
+       0
+      ],
+      [
+       7,
+       38,
+       0,
+       5
+      ],
+      [
+       0,
+       13,
+       37,
+       0
+      ],
+      [
+       0,
+       15,
+       0,
+       35
+      ]
+     ]
+    },
+    "uncertainty_0.8": {
+     "n": 200,
+     "accuracy": 0.335,
+     "per_class_accuracy": {
+      "ceramic": 0.02,
+      "glass": 0.8,
+      "metal": 0.26,
+      "plastic": 0.26
+     },
+     "confident_error": 0.45,
+     "mean_entropy": 0.4847477216998061,
+     "mean_knocks": 0.26,
+     "knock_rate": 0.205,
+     "changed": 0.15,
+     "fixed": 0.135,
+     "broken": 0.015,
+     "confusion_true_by_predicted": [
+      [
+       1,
+       49,
+       0,
+       0
+      ],
+      [
+       9,
+       40,
+       0,
+       1
+      ],
+      [
+       0,
+       37,
+       13,
+       0
+      ],
+      [
+       0,
+       37,
+       0,
+       13
+      ]
+     ]
+    },
+    "uncertainty_1.0": {
+     "n": 200,
+     "accuracy": 0.225,
+     "per_class_accuracy": {
+      "ceramic": 0.02,
+      "glass": 0.86,
+      "metal": 0.0,
+      "plastic": 0.02
+     },
+     "confident_error": 0.4,
+     "mean_entropy": 0.633320739475861,
+     "mean_knocks": 0.02,
+     "knock_rate": 0.01,
+     "changed": 0.01,
+     "fixed": 0.01,
+     "broken": 0.0,
+     "confusion_true_by_predicted": [
+      [
+       1,
+       49,
+       0,
+       0
+      ],
+      [
+       7,
+       43,
+       0,
+       0
+      ],
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       0,
+       49,
+       0,
+       1
+      ]
+     ]
+    }
+   },
+   "product": {
+    "never": {
+     "n": 200,
+     "accuracy": 0.215,
+     "per_class_accuracy": {
+      "ceramic": 0.0,
+      "glass": 0.86,
+      "metal": 0.0,
+      "plastic": 0.0
+     },
+     "confident_error": 0.4,
+     "mean_entropy": 0.6384098743858511,
+     "mean_knocks": 0.0,
+     "knock_rate": 0.0,
+     "changed": 0.0,
+     "fixed": 0.0,
+     "broken": 0.0,
+     "confusion_true_by_predicted": [
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       7,
+       43,
+       0,
+       0
+      ],
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       0,
+       50,
+       0,
+       0
+      ]
+     ]
+    },
+    "always_1": {
+     "n": 200,
+     "accuracy": 0.45,
+     "per_class_accuracy": {
+      "ceramic": 0.0,
+      "glass": 0.8,
+      "metal": 0.0,
+      "plastic": 1.0
+     },
+     "confident_error": 0.37,
+     "mean_entropy": 0.4692294276287744,
+     "mean_knocks": 1.0,
+     "knock_rate": 1.0,
+     "changed": 0.31,
+     "fixed": 0.27,
+     "broken": 0.035,
+     "confusion_true_by_predicted": [
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       10,
+       40,
+       0,
+       0
+      ],
+      [
+       1,
+       49,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       50
+      ]
+     ]
+    },
+    "always_2": {
+     "n": 200,
+     "accuracy": 0.455,
+     "per_class_accuracy": {
+      "ceramic": 0.0,
+      "glass": 0.82,
+      "metal": 0.0,
+      "plastic": 1.0
+     },
+     "confident_error": 0.365,
+     "mean_entropy": 0.4727568056533407,
+     "mean_knocks": 2.0,
+     "knock_rate": 1.0,
+     "changed": 0.27,
+     "fixed": 0.255,
+     "broken": 0.015,
+     "confusion_true_by_predicted": [
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       9,
+       41,
+       0,
+       0
+      ],
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       50
+      ]
+     ]
+    },
+    "always_3": {
+     "n": 200,
+     "accuracy": 0.465,
+     "per_class_accuracy": {
+      "ceramic": 0.0,
+      "glass": 0.86,
+      "metal": 0.0,
+      "plastic": 1.0
+     },
+     "confident_error": 0.365,
+     "mean_entropy": 0.48237371291536246,
+     "mean_knocks": 3.0,
+     "knock_rate": 1.0,
+     "changed": 0.27,
+     "fixed": 0.26,
+     "broken": 0.01,
+     "confusion_true_by_predicted": [
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       7,
+       43,
+       0,
+       0
+      ],
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       50
+      ]
+     ]
+    },
+    "uncertainty_0.3": {
+     "n": 200,
+     "accuracy": 0.475,
+     "per_class_accuracy": {
+      "ceramic": 0.0,
+      "glass": 0.9,
+      "metal": 0.0,
+      "plastic": 1.0
+     },
+     "confident_error": 0.38,
+     "mean_entropy": 0.45538050397662017,
+     "mean_knocks": 1.385,
+     "knock_rate": 0.985,
+     "changed": 0.285,
+     "fixed": 0.27,
+     "broken": 0.01,
+     "confusion_true_by_predicted": [
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       5,
+       45,
+       0,
+       0
+      ],
+      [
+       1,
+       49,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       50
+      ]
+     ]
+    },
+    "uncertainty_0.5": {
+     "n": 200,
+     "accuracy": 0.395,
+     "per_class_accuracy": {
+      "ceramic": 0.0,
+      "glass": 0.88,
+      "metal": 0.0,
+      "plastic": 0.7
+     },
+     "confident_error": 0.465,
+     "mean_entropy": 0.4679160784806273,
+     "mean_knocks": 1.035,
+     "knock_rate": 0.755,
+     "changed": 0.215,
+     "fixed": 0.195,
+     "broken": 0.015,
+     "confusion_true_by_predicted": [
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       6,
+       44,
+       0,
+       0
+      ],
+      [
+       1,
+       49,
+       0,
+       0
+      ],
+      [
+       0,
+       15,
+       0,
+       35
+      ]
+     ]
+    },
+    "uncertainty_0.8": {
+     "n": 200,
+     "accuracy": 0.27,
+     "per_class_accuracy": {
+      "ceramic": 0.0,
+      "glass": 0.82,
+      "metal": 0.0,
+      "plastic": 0.26
+     },
+     "confident_error": 0.45,
+     "mean_entropy": 0.5761039629117695,
+     "mean_knocks": 0.26,
+     "knock_rate": 0.205,
+     "changed": 0.08,
+     "fixed": 0.065,
+     "broken": 0.01,
+     "confusion_true_by_predicted": [
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       9,
+       41,
+       0,
+       0
+      ],
+      [
+       1,
+       49,
+       0,
+       0
+      ],
+      [
+       0,
+       37,
+       0,
+       13
+      ]
+     ]
+    },
+    "uncertainty_1.0": {
+     "n": 200,
+     "accuracy": 0.22,
+     "per_class_accuracy": {
+      "ceramic": 0.0,
+      "glass": 0.86,
+      "metal": 0.0,
+      "plastic": 0.02
+     },
+     "confident_error": 0.4,
+     "mean_entropy": 0.6339533984389669,
+     "mean_knocks": 0.02,
+     "knock_rate": 0.01,
+     "changed": 0.005,
+     "fixed": 0.005,
+     "broken": 0.0,
+     "confusion_true_by_predicted": [
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       7,
+       43,
+       0,
+       0
+      ],
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       0,
+       49,
+       0,
+       1
+      ]
+     ]
+    }
+   },
+   "audio": {
+    "never": {
+     "n": 200,
+     "accuracy": 0.215,
+     "per_class_accuracy": {
+      "ceramic": 0.0,
+      "glass": 0.86,
+      "metal": 0.0,
+      "plastic": 0.0
+     },
+     "confident_error": 0.4,
+     "mean_entropy": 0.6384098743858511,
+     "mean_knocks": 0.0,
+     "knock_rate": 0.0,
+     "changed": 0.0,
+     "fixed": 0.0,
+     "broken": 0.0,
+     "confusion_true_by_predicted": [
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       7,
+       43,
+       0,
+       0
+      ],
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       0,
+       50,
+       0,
+       0
+      ]
+     ]
+    },
+    "always_1": {
+     "n": 200,
+     "accuracy": 0.715,
+     "per_class_accuracy": {
+      "ceramic": 0.34,
+      "glass": 0.52,
+      "metal": 1.0,
+      "plastic": 1.0
+     },
+     "confident_error": 0.03,
+     "mean_entropy": 0.7079317740698794,
+     "mean_knocks": 1.0,
+     "knock_rate": 1.0,
+     "changed": 0.72,
+     "fixed": 0.605,
+     "broken": 0.105,
+     "confusion_true_by_predicted": [
+      [
+       17,
+       32,
+       1,
+       0
+      ],
+      [
+       16,
+       26,
+       0,
+       8
+      ],
+      [
+       0,
+       0,
+       50,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       50
+      ]
+     ]
+    },
+    "always_2": {
+     "n": 200,
+     "accuracy": 0.725,
+     "per_class_accuracy": {
+      "ceramic": 0.34,
+      "glass": 0.56,
+      "metal": 1.0,
+      "plastic": 1.0
+     },
+     "confident_error": 0.005,
+     "mean_entropy": 0.7554023226717398,
+     "mean_knocks": 2.0,
+     "knock_rate": 1.0,
+     "changed": 0.7,
+     "fixed": 0.605,
+     "broken": 0.095,
+     "confusion_true_by_predicted": [
+      [
+       17,
+       33,
+       0,
+       0
+      ],
+      [
+       20,
+       28,
+       0,
+       2
+      ],
+      [
+       0,
+       0,
+       50,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       50
+      ]
+     ]
+    },
+    "always_3": {
+     "n": 200,
+     "accuracy": 0.735,
+     "per_class_accuracy": {
+      "ceramic": 0.34,
+      "glass": 0.6,
+      "metal": 1.0,
+      "plastic": 1.0
+     },
+     "confident_error": 0.005,
+     "mean_entropy": 0.7695336604797385,
+     "mean_knocks": 3.0,
+     "knock_rate": 1.0,
+     "changed": 0.7,
+     "fixed": 0.61,
+     "broken": 0.09,
+     "confusion_true_by_predicted": [
+      [
+       17,
+       33,
+       0,
+       0
+      ],
+      [
+       20,
+       30,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       50,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       50
+      ]
+     ]
+    },
+    "uncertainty_0.3": {
+     "n": 200,
+     "accuracy": 0.72,
+     "per_class_accuracy": {
+      "ceramic": 0.28,
+      "glass": 0.62,
+      "metal": 0.98,
+      "plastic": 1.0
+     },
+     "confident_error": 0.02,
+     "mean_entropy": 0.7079584817539406,
+     "mean_knocks": 1.385,
+     "knock_rate": 0.985,
+     "changed": 0.675,
+     "fixed": 0.59,
+     "broken": 0.085,
+     "confusion_true_by_predicted": [
+      [
+       14,
+       36,
+       0,
+       0
+      ],
+      [
+       12,
+       31,
+       0,
+       7
+      ],
+      [
+       0,
+       1,
+       49,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       50
+      ]
+     ]
+    },
+    "uncertainty_0.5": {
+     "n": 200,
+     "accuracy": 0.59,
+     "per_class_accuracy": {
+      "ceramic": 0.24,
+      "glass": 0.68,
+      "metal": 0.74,
+      "plastic": 0.7
+     },
+     "confident_error": 0.19,
+     "mean_entropy": 0.6546662442580228,
+     "mean_knocks": 1.035,
+     "knock_rate": 0.755,
+     "changed": 0.515,
+     "fixed": 0.445,
+     "broken": 0.07,
+     "confusion_true_by_predicted": [
+      [
+       12,
+       38,
+       0,
+       0
+      ],
+      [
+       12,
+       34,
+       0,
+       4
+      ],
+      [
+       0,
+       13,
+       37,
+       0
+      ],
+      [
+       0,
+       15,
+       0,
+       35
+      ]
+     ]
+    },
+    "uncertainty_0.8": {
+     "n": 200,
+     "accuracy": 0.34,
+     "per_class_accuracy": {
+      "ceramic": 0.06,
+      "glass": 0.78,
+      "metal": 0.26,
+      "plastic": 0.26
+     },
+     "confident_error": 0.4,
+     "mean_entropy": 0.5820464795346065,
+     "mean_knocks": 0.26,
+     "knock_rate": 0.205,
+     "changed": 0.165,
+     "fixed": 0.145,
+     "broken": 0.02,
+     "confusion_true_by_predicted": [
+      [
+       3,
+       47,
+       0,
+       0
+      ],
+      [
+       10,
+       39,
+       0,
+       1
+      ],
+      [
+       0,
+       37,
+       13,
+       0
+      ],
+      [
+       0,
+       37,
+       0,
+       13
+      ]
+     ]
+    },
+    "uncertainty_1.0": {
+     "n": 200,
+     "accuracy": 0.225,
+     "per_class_accuracy": {
+      "ceramic": 0.02,
+      "glass": 0.86,
+      "metal": 0.0,
+      "plastic": 0.02
+     },
+     "confident_error": 0.4,
+     "mean_entropy": 0.6353950107501233,
+     "mean_knocks": 0.02,
+     "knock_rate": 0.01,
+     "changed": 0.01,
+     "fixed": 0.01,
+     "broken": 0.0,
+     "confusion_true_by_predicted": [
+      [
+       1,
+       49,
+       0,
+       0
+      ],
+      [
+       7,
+       43,
+       0,
+       0
+      ],
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       0,
+       49,
+       0,
+       1
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "vlm": {
+    "never": {
+     "n": 200,
+     "accuracy": 0.215,
+     "per_class_accuracy": {
+      "ceramic": 0.0,
+      "glass": 0.86,
+      "metal": 0.0,
+      "plastic": 0.0
+     },
+     "confident_error": 0.4,
+     "mean_entropy": 0.6384098743858511,
+     "mean_knocks": 0.0,
+     "knock_rate": 0.0,
+     "changed": 0.0,
+     "fixed": 0.0,
+     "broken": 0.0,
+     "confusion_true_by_predicted": [
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       7,
+       43,
+       0,
+       0
+      ],
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       0,
+       50,
+       0,
+       0
+      ]
+     ]
+    },
+    "always_1": {
+     "n": 200,
+     "accuracy": 0.695,
+     "per_class_accuracy": {
+      "ceramic": 0.04,
+      "glass": 0.74,
+      "metal": 1.0,
+      "plastic": 1.0
+     },
+     "confident_error": 0.155,
+     "mean_entropy": 0.2476866663269697,
+     "mean_knocks": 1.0,
+     "knock_rate": 1.0,
+     "changed": 0.605,
+     "fixed": 0.53,
+     "broken": 0.05,
+     "confusion_true_by_predicted": [
+      [
+       2,
+       44,
+       0,
+       4
+      ],
+      [
+       8,
+       37,
+       0,
+       5
+      ],
+      [
+       0,
+       0,
+       50,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       50
+      ]
+     ]
+    },
+    "always_2": {
+     "n": 200,
+     "accuracy": 0.715,
+     "per_class_accuracy": {
+      "ceramic": 0.0,
+      "glass": 0.86,
+      "metal": 1.0,
+      "plastic": 1.0
+     },
+     "confident_error": 0.195,
+     "mean_entropy": 0.16843157721588692,
+     "mean_knocks": 2.0,
+     "knock_rate": 1.0,
+     "changed": 0.555,
+     "fixed": 0.52,
+     "broken": 0.02,
+     "confusion_true_by_predicted": [
+      [
+       0,
+       49,
+       0,
+       1
+      ],
+      [
+       2,
+       43,
+       0,
+       5
+      ],
+      [
+       0,
+       0,
+       50,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       50
+      ]
+     ]
+    },
+    "always_3": {
+     "n": 200,
+     "accuracy": 0.725,
+     "per_class_accuracy": {
+      "ceramic": 0.02,
+      "glass": 0.88,
+      "metal": 1.0,
+      "plastic": 1.0
+     },
+     "confident_error": 0.19,
+     "mean_entropy": 0.17774143834118225,
+     "mean_knocks": 3.0,
+     "knock_rate": 1.0,
+     "changed": 0.545,
+     "fixed": 0.525,
+     "broken": 0.015,
+     "confusion_true_by_predicted": [
+      [
+       1,
+       49,
+       0,
+       0
+      ],
+      [
+       4,
+       44,
+       0,
+       2
+      ],
+      [
+       0,
+       0,
+       50,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       50
+      ]
+     ]
+    },
+    "uncertainty_0.3": {
+     "n": 200,
+     "accuracy": 0.705,
+     "per_class_accuracy": {
+      "ceramic": 0.02,
+      "glass": 0.82,
+      "metal": 0.98,
+      "plastic": 1.0
+     },
+     "confident_error": 0.225,
+     "mean_entropy": 0.12930329465196194,
+     "mean_knocks": 1.46,
+     "knock_rate": 0.985,
+     "changed": 0.55,
+     "fixed": 0.515,
+     "broken": 0.025,
+     "confusion_true_by_predicted": [
+      [
+       1,
+       49,
+       0,
+       0
+      ],
+      [
+       4,
+       41,
+       0,
+       5
+      ],
+      [
+       0,
+       1,
+       49,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       50
+      ]
+     ]
+    },
+    "uncertainty_0.5": {
+     "n": 200,
+     "accuracy": 0.565,
+     "per_class_accuracy": {
+      "ceramic": 0.02,
+      "glass": 0.8,
+      "metal": 0.74,
+      "plastic": 0.7
+     },
+     "confident_error": 0.375,
+     "mean_entropy": 0.21268582100095706,
+     "mean_knocks": 1.05,
+     "knock_rate": 0.755,
+     "changed": 0.42,
+     "fixed": 0.38,
+     "broken": 0.03,
+     "confusion_true_by_predicted": [
+      [
+       1,
+       49,
+       0,
+       0
+      ],
+      [
+       5,
+       40,
+       0,
+       5
+      ],
+      [
+       0,
+       13,
+       37,
+       0
+      ],
+      [
+       0,
+       15,
+       0,
+       35
+      ]
+     ]
+    },
+    "uncertainty_0.8": {
+     "n": 200,
+     "accuracy": 0.34,
+     "per_class_accuracy": {
+      "ceramic": 0.02,
+      "glass": 0.82,
+      "metal": 0.26,
+      "plastic": 0.26
+     },
+     "confident_error": 0.435,
+     "mean_entropy": 0.4854594511529065,
+     "mean_knocks": 0.26,
+     "knock_rate": 0.205,
+     "changed": 0.145,
+     "fixed": 0.135,
+     "broken": 0.01,
+     "confusion_true_by_predicted": [
+      [
+       1,
+       49,
+       0,
+       0
+      ],
+      [
+       8,
+       41,
+       0,
+       1
+      ],
+      [
+       0,
+       37,
+       13,
+       0
+      ],
+      [
+       0,
+       37,
+       0,
+       13
+      ]
+     ]
+    },
+    "uncertainty_1.0": {
+     "n": 200,
+     "accuracy": 0.22,
+     "per_class_accuracy": {
+      "ceramic": 0.0,
+      "glass": 0.86,
+      "metal": 0.0,
+      "plastic": 0.02
+     },
+     "confident_error": 0.405,
+     "mean_entropy": 0.630594962610823,
+     "mean_knocks": 0.01,
+     "knock_rate": 0.01,
+     "changed": 0.005,
+     "fixed": 0.005,
+     "broken": 0.0,
+     "confusion_true_by_predicted": [
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       7,
+       43,
+       0,
+       0
+      ],
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       0,
+       49,
+       0,
+       1
+      ]
+     ]
+    }
+   },
+   "product": {
+    "never": {
+     "n": 200,
+     "accuracy": 0.215,
+     "per_class_accuracy": {
+      "ceramic": 0.0,
+      "glass": 0.86,
+      "metal": 0.0,
+      "plastic": 0.0
+     },
+     "confident_error": 0.4,
+     "mean_entropy": 0.6384098743858511,
+     "mean_knocks": 0.0,
+     "knock_rate": 0.0,
+     "changed": 0.0,
+     "fixed": 0.0,
+     "broken": 0.0,
+     "confusion_true_by_predicted": [
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       7,
+       43,
+       0,
+       0
+      ],
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       0,
+       50,
+       0,
+       0
+      ]
+     ]
+    },
+    "always_1": {
+     "n": 200,
+     "accuracy": 0.45,
+     "per_class_accuracy": {
+      "ceramic": 0.0,
+      "glass": 0.8,
+      "metal": 0.02,
+      "plastic": 0.98
+     },
+     "confident_error": 0.325,
+     "mean_entropy": 0.4921356208213706,
+     "mean_knocks": 1.0,
+     "knock_rate": 1.0,
+     "changed": 0.285,
+     "fixed": 0.26,
+     "broken": 0.025,
+     "confusion_true_by_predicted": [
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       10,
+       40,
+       0,
+       0
+      ],
+      [
+       0,
+       49,
+       1,
+       0
+      ],
+      [
+       0,
+       1,
+       0,
+       49
+      ]
+     ]
+    },
+    "always_2": {
+     "n": 200,
+     "accuracy": 0.47,
+     "per_class_accuracy": {
+      "ceramic": 0.0,
+      "glass": 0.88,
+      "metal": 0.0,
+      "plastic": 1.0
+     },
+     "confident_error": 0.38,
+     "mean_entropy": 0.47193500098767627,
+     "mean_knocks": 2.0,
+     "knock_rate": 1.0,
+     "changed": 0.265,
+     "fixed": 0.26,
+     "broken": 0.005,
+     "confusion_true_by_predicted": [
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       6,
+       44,
+       0,
+       0
+      ],
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       50
+      ]
+     ]
+    },
+    "always_3": {
+     "n": 200,
+     "accuracy": 0.46,
+     "per_class_accuracy": {
+      "ceramic": 0.0,
+      "glass": 0.84,
+      "metal": 0.0,
+      "plastic": 1.0
+     },
+     "confident_error": 0.365,
+     "mean_entropy": 0.4738826551764265,
+     "mean_knocks": 3.0,
+     "knock_rate": 1.0,
+     "changed": 0.265,
+     "fixed": 0.255,
+     "broken": 0.01,
+     "confusion_true_by_predicted": [
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       8,
+       42,
+       0,
+       0
+      ],
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       50
+      ]
+     ]
+    },
+    "uncertainty_0.3": {
+     "n": 200,
+     "accuracy": 0.465,
+     "per_class_accuracy": {
+      "ceramic": 0.0,
+      "glass": 0.86,
+      "metal": 0.02,
+      "plastic": 0.98
+     },
+     "confident_error": 0.345,
+     "mean_entropy": 0.46825577987210726,
+     "mean_knocks": 1.46,
+     "knock_rate": 0.985,
+     "changed": 0.27,
+     "fixed": 0.26,
+     "broken": 0.01,
+     "confusion_true_by_predicted": [
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       7,
+       43,
+       0,
+       0
+      ],
+      [
+       0,
+       49,
+       1,
+       0
+      ],
+      [
+       0,
+       1,
+       0,
+       49
+      ]
+     ]
+    },
+    "uncertainty_0.5": {
+     "n": 200,
+     "accuracy": 0.385,
+     "per_class_accuracy": {
+      "ceramic": 0.0,
+      "glass": 0.84,
+      "metal": 0.02,
+      "plastic": 0.68
+     },
+     "confident_error": 0.445,
+     "mean_entropy": 0.4722590422705732,
+     "mean_knocks": 1.05,
+     "knock_rate": 0.755,
+     "changed": 0.2,
+     "fixed": 0.185,
+     "broken": 0.015,
+     "confusion_true_by_predicted": [
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       8,
+       42,
+       0,
+       0
+      ],
+      [
+       0,
+       49,
+       1,
+       0
+      ],
+      [
+       0,
+       16,
+       0,
+       34
+      ]
+     ]
+    },
+    "uncertainty_0.8": {
+     "n": 200,
+     "accuracy": 0.275,
+     "per_class_accuracy": {
+      "ceramic": 0.0,
+      "glass": 0.84,
+      "metal": 0.0,
+      "plastic": 0.26
+     },
+     "confident_error": 0.435,
+     "mean_entropy": 0.5803538494458667,
+     "mean_knocks": 0.26,
+     "knock_rate": 0.205,
+     "changed": 0.07,
+     "fixed": 0.065,
+     "broken": 0.005,
+     "confusion_true_by_predicted": [
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       8,
+       42,
+       0,
+       0
+      ],
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       0,
+       37,
+       0,
+       13
+      ]
+     ]
+    },
+    "uncertainty_1.0": {
+     "n": 200,
+     "accuracy": 0.22,
+     "per_class_accuracy": {
+      "ceramic": 0.0,
+      "glass": 0.86,
+      "metal": 0.0,
+      "plastic": 0.02
+     },
+     "confident_error": 0.4,
+     "mean_entropy": 0.6336569802800167,
+     "mean_knocks": 0.01,
+     "knock_rate": 0.01,
+     "changed": 0.005,
+     "fixed": 0.005,
+     "broken": 0.0,
+     "confusion_true_by_predicted": [
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       7,
+       43,
+       0,
+       0
+      ],
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       0,
+       49,
+       0,
+       1
+      ]
+     ]
+    }
+   },
+   "audio": {
+    "never": {
+     "n": 200,
+     "accuracy": 0.215,
+     "per_class_accuracy": {
+      "ceramic": 0.0,
+      "glass": 0.86,
+      "metal": 0.0,
+      "plastic": 0.0
+     },
+     "confident_error": 0.4,
+     "mean_entropy": 0.6384098743858511,
+     "mean_knocks": 0.0,
+     "knock_rate": 0.0,
+     "changed": 0.0,
+     "fixed": 0.0,
+     "broken": 0.0,
+     "confusion_true_by_predicted": [
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       7,
+       43,
+       0,
+       0
+      ],
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       0,
+       50,
+       0,
+       0
+      ]
+     ]
+    },
+    "always_1": {
+     "n": 200,
+     "accuracy": 0.71,
+     "per_class_accuracy": {
+      "ceramic": 0.38,
+      "glass": 0.46,
+      "metal": 1.0,
+      "plastic": 1.0
+     },
+     "confident_error": 0.025,
+     "mean_entropy": 0.7184246147019903,
+     "mean_knocks": 1.0,
+     "knock_rate": 1.0,
+     "changed": 0.74,
+     "fixed": 0.615,
+     "broken": 0.12,
+     "confusion_true_by_predicted": [
+      [
+       19,
+       31,
+       0,
+       0
+      ],
+      [
+       23,
+       23,
+       0,
+       4
+      ],
+      [
+       0,
+       0,
+       50,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       50
+      ]
+     ]
+    },
+    "always_2": {
+     "n": 200,
+     "accuracy": 0.73,
+     "per_class_accuracy": {
+      "ceramic": 0.32,
+      "glass": 0.6,
+      "metal": 1.0,
+      "plastic": 1.0
+     },
+     "confident_error": 0.005,
+     "mean_entropy": 0.7541068158101837,
+     "mean_knocks": 2.0,
+     "knock_rate": 1.0,
+     "changed": 0.68,
+     "fixed": 0.595,
+     "broken": 0.08,
+     "confusion_true_by_predicted": [
+      [
+       16,
+       34,
+       0,
+       0
+      ],
+      [
+       19,
+       30,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       50,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       50
+      ]
+     ]
+    },
+    "always_3": {
+     "n": 200,
+     "accuracy": 0.71,
+     "per_class_accuracy": {
+      "ceramic": 0.24,
+      "glass": 0.6,
+      "metal": 1.0,
+      "plastic": 1.0
+     },
+     "confident_error": 0.0,
+     "mean_entropy": 0.7646693057882678,
+     "mean_knocks": 3.0,
+     "knock_rate": 1.0,
+     "changed": 0.66,
+     "fixed": 0.575,
+     "broken": 0.08,
+     "confusion_true_by_predicted": [
+      [
+       12,
+       38,
+       0,
+       0
+      ],
+      [
+       19,
+       30,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       50,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       50
+      ]
+     ]
+    },
+    "uncertainty_0.3": {
+     "n": 200,
+     "accuracy": 0.74,
+     "per_class_accuracy": {
+      "ceramic": 0.26,
+      "glass": 0.72,
+      "metal": 0.98,
+      "plastic": 1.0
+     },
+     "confident_error": 0.01,
+     "mean_entropy": 0.7304912257394648,
+     "mean_knocks": 1.46,
+     "knock_rate": 0.985,
+     "changed": 0.635,
+     "fixed": 0.575,
+     "broken": 0.05,
+     "confusion_true_by_predicted": [
+      [
+       13,
+       37,
+       0,
+       0
+      ],
+      [
+       9,
+       36,
+       0,
+       5
+      ],
+      [
+       0,
+       1,
+       49,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       50
+      ]
+     ]
+    },
+    "uncertainty_0.5": {
+     "n": 200,
+     "accuracy": 0.6,
+     "per_class_accuracy": {
+      "ceramic": 0.22,
+      "glass": 0.74,
+      "metal": 0.74,
+      "plastic": 0.7
+     },
+     "confident_error": 0.185,
+     "mean_entropy": 0.6745215389307668,
+     "mean_knocks": 1.05,
+     "knock_rate": 0.755,
+     "changed": 0.485,
+     "fixed": 0.43,
+     "broken": 0.045,
+     "confusion_true_by_predicted": [
+      [
+       11,
+       39,
+       0,
+       0
+      ],
+      [
+       8,
+       37,
+       0,
+       5
+      ],
+      [
+       0,
+       13,
+       37,
+       0
+      ],
+      [
+       0,
+       15,
+       0,
+       35
+      ]
+     ]
+    },
+    "uncertainty_0.8": {
+     "n": 200,
+     "accuracy": 0.35,
+     "per_class_accuracy": {
+      "ceramic": 0.06,
+      "glass": 0.82,
+      "metal": 0.26,
+      "plastic": 0.26
+     },
+     "confident_error": 0.4,
+     "mean_entropy": 0.59164403210137,
+     "mean_knocks": 0.26,
+     "knock_rate": 0.205,
+     "changed": 0.155,
+     "fixed": 0.145,
+     "broken": 0.01,
+     "confusion_true_by_predicted": [
+      [
+       3,
+       47,
+       0,
+       0
+      ],
+      [
+       8,
+       41,
+       0,
+       1
+      ],
+      [
+       0,
+       37,
+       13,
+       0
+      ],
+      [
+       0,
+       37,
+       0,
+       13
+      ]
+     ]
+    },
+    "uncertainty_1.0": {
+     "n": 200,
+     "accuracy": 0.22,
+     "per_class_accuracy": {
+      "ceramic": 0.0,
+      "glass": 0.86,
+      "metal": 0.0,
+      "plastic": 0.02
+     },
+     "confident_error": 0.4,
+     "mean_entropy": 0.6354592531689355,
+     "mean_knocks": 0.01,
+     "knock_rate": 0.01,
+     "changed": 0.005,
+     "fixed": 0.005,
+     "broken": 0.0,
+     "confusion_true_by_predicted": [
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       7,
+       43,
+       0,
+       0
+      ],
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       0,
+       49,
+       0,
+       1
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "vlm": {
+    "never": {
+     "n": 200,
+     "accuracy": 0.215,
+     "per_class_accuracy": {
+      "ceramic": 0.0,
+      "glass": 0.86,
+      "metal": 0.0,
+      "plastic": 0.0
+     },
+     "confident_error": 0.4,
+     "mean_entropy": 0.6384098743858511,
+     "mean_knocks": 0.0,
+     "knock_rate": 0.0,
+     "changed": 0.0,
+     "fixed": 0.0,
+     "broken": 0.0,
+     "confusion_true_by_predicted": [
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       7,
+       43,
+       0,
+       0
+      ],
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       0,
+       50,
+       0,
+       0
+      ]
+     ]
+    },
+    "always_1": {
+     "n": 200,
+     "accuracy": 0.675,
+     "per_class_accuracy": {
+      "ceramic": 0.02,
+      "glass": 0.68,
+      "metal": 1.0,
+      "plastic": 1.0
+     },
+     "confident_error": 0.17,
+     "mean_entropy": 0.21980849356204332,
+     "mean_knocks": 1.0,
+     "knock_rate": 1.0,
+     "changed": 0.605,
+     "fixed": 0.515,
+     "broken": 0.055,
+     "confusion_true_by_predicted": [
+      [
+       1,
+       44,
+       0,
+       5
+      ],
+      [
+       7,
+       34,
+       0,
+       9
+      ],
+      [
+       0,
+       0,
+       50,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       50
+      ]
+     ]
+    },
+    "always_2": {
+     "n": 200,
+     "accuracy": 0.72,
+     "per_class_accuracy": {
+      "ceramic": 0.02,
+      "glass": 0.86,
+      "metal": 1.0,
+      "plastic": 1.0
+     },
+     "confident_error": 0.21,
+     "mean_entropy": 0.15879375860053183,
+     "mean_knocks": 2.0,
+     "knock_rate": 1.0,
+     "changed": 0.56,
+     "fixed": 0.53,
+     "broken": 0.025,
+     "confusion_true_by_predicted": [
+      [
+       1,
+       48,
+       0,
+       1
+      ],
+      [
+       5,
+       43,
+       0,
+       2
+      ],
+      [
+       0,
+       0,
+       50,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       50
+      ]
+     ]
+    },
+    "always_3": {
+     "n": 200,
+     "accuracy": 0.725,
+     "per_class_accuracy": {
+      "ceramic": 0.02,
+      "glass": 0.88,
+      "metal": 1.0,
+      "plastic": 1.0
+     },
+     "confident_error": 0.21,
+     "mean_entropy": 0.15655646976332505,
+     "mean_knocks": 3.0,
+     "knock_rate": 1.0,
+     "changed": 0.55,
+     "fixed": 0.53,
+     "broken": 0.02,
+     "confusion_true_by_predicted": [
+      [
+       1,
+       49,
+       0,
+       0
+      ],
+      [
+       5,
+       44,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       50,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       50
+      ]
+     ]
+    },
+    "uncertainty_0.3": {
+     "n": 200,
+     "accuracy": 0.69,
+     "per_class_accuracy": {
+      "ceramic": 0.02,
+      "glass": 0.76,
+      "metal": 0.98,
+      "plastic": 1.0
+     },
+     "confident_error": 0.26,
+     "mean_entropy": 0.106561785039342,
+     "mean_knocks": 1.38,
+     "knock_rate": 0.985,
+     "changed": 0.55,
+     "fixed": 0.51,
+     "broken": 0.035,
+     "confusion_true_by_predicted": [
+      [
+       1,
+       49,
+       0,
+       0
+      ],
+      [
+       7,
+       38,
+       0,
+       5
+      ],
+      [
+       0,
+       1,
+       49,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       50
+      ]
+     ]
+    },
+    "uncertainty_0.5": {
+     "n": 200,
+     "accuracy": 0.56,
+     "per_class_accuracy": {
+      "ceramic": 0.02,
+      "glass": 0.78,
+      "metal": 0.74,
+      "plastic": 0.7
+     },
+     "confident_error": 0.405,
+     "mean_entropy": 0.18673668220770406,
+     "mean_knocks": 1.005,
+     "knock_rate": 0.755,
+     "changed": 0.41,
+     "fixed": 0.375,
+     "broken": 0.03,
+     "confusion_true_by_predicted": [
+      [
+       1,
+       49,
+       0,
+       0
+      ],
+      [
+       7,
+       39,
+       0,
+       4
+      ],
+      [
+       0,
+       13,
+       37,
+       0
+      ],
+      [
+       0,
+       15,
+       0,
+       35
+      ]
+     ]
+    },
+    "uncertainty_0.8": {
+     "n": 200,
+     "accuracy": 0.345,
+     "per_class_accuracy": {
+      "ceramic": 0.02,
+      "glass": 0.84,
+      "metal": 0.26,
+      "plastic": 0.26
+     },
+     "confident_error": 0.425,
+     "mean_entropy": 0.48818713489118937,
+     "mean_knocks": 0.23,
+     "knock_rate": 0.205,
+     "changed": 0.15,
+     "fixed": 0.135,
+     "broken": 0.005,
+     "confusion_true_by_predicted": [
+      [
+       1,
+       48,
+       0,
+       1
+      ],
+      [
+       7,
+       42,
+       0,
+       1
+      ],
+      [
+       0,
+       37,
+       13,
+       0
+      ],
+      [
+       0,
+       37,
+       0,
+       13
+      ]
+     ]
+    },
+    "uncertainty_1.0": {
+     "n": 200,
+     "accuracy": 0.22,
+     "per_class_accuracy": {
+      "ceramic": 0.0,
+      "glass": 0.86,
+      "metal": 0.0,
+      "plastic": 0.02
+     },
+     "confident_error": 0.405,
+     "mean_entropy": 0.6287573735254981,
+     "mean_knocks": 0.01,
+     "knock_rate": 0.01,
+     "changed": 0.005,
+     "fixed": 0.005,
+     "broken": 0.0,
+     "confusion_true_by_predicted": [
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       7,
+       43,
+       0,
+       0
+      ],
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       0,
+       49,
+       0,
+       1
+      ]
+     ]
+    }
+   },
+   "product": {
+    "never": {
+     "n": 200,
+     "accuracy": 0.215,
+     "per_class_accuracy": {
+      "ceramic": 0.0,
+      "glass": 0.86,
+      "metal": 0.0,
+      "plastic": 0.0
+     },
+     "confident_error": 0.4,
+     "mean_entropy": 0.6384098743858511,
+     "mean_knocks": 0.0,
+     "knock_rate": 0.0,
+     "changed": 0.0,
+     "fixed": 0.0,
+     "broken": 0.0,
+     "confusion_true_by_predicted": [
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       7,
+       43,
+       0,
+       0
+      ],
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       0,
+       50,
+       0,
+       0
+      ]
+     ]
+    },
+    "always_1": {
+     "n": 200,
+     "accuracy": 0.45,
+     "per_class_accuracy": {
+      "ceramic": 0.0,
+      "glass": 0.78,
+      "metal": 0.02,
+      "plastic": 1.0
+     },
+     "confident_error": 0.355,
+     "mean_entropy": 0.47387176174466644,
+     "mean_knocks": 1.0,
+     "knock_rate": 1.0,
+     "changed": 0.285,
+     "fixed": 0.26,
+     "broken": 0.025,
+     "confusion_true_by_predicted": [
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       11,
+       39,
+       0,
+       0
+      ],
+      [
+       0,
+       49,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       50
+      ]
+     ]
+    },
+    "always_2": {
+     "n": 200,
+     "accuracy": 0.465,
+     "per_class_accuracy": {
+      "ceramic": 0.0,
+      "glass": 0.84,
+      "metal": 0.02,
+      "plastic": 1.0
+     },
+     "confident_error": 0.345,
+     "mean_entropy": 0.4765479382942756,
+     "mean_knocks": 2.0,
+     "knock_rate": 1.0,
+     "changed": 0.27,
+     "fixed": 0.26,
+     "broken": 0.01,
+     "confusion_true_by_predicted": [
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       8,
+       42,
+       0,
+       0
+      ],
+      [
+       0,
+       49,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       50
+      ]
+     ]
+    },
+    "always_3": {
+     "n": 200,
+     "accuracy": 0.48,
+     "per_class_accuracy": {
+      "ceramic": 0.0,
+      "glass": 0.9,
+      "metal": 0.02,
+      "plastic": 1.0
+     },
+     "confident_error": 0.35,
+     "mean_entropy": 0.47796199763434144,
+     "mean_knocks": 3.0,
+     "knock_rate": 1.0,
+     "changed": 0.265,
+     "fixed": 0.265,
+     "broken": 0.0,
+     "confusion_true_by_predicted": [
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       5,
+       45,
+       0,
+       0
+      ],
+      [
+       0,
+       49,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       50
+      ]
+     ]
+    },
+    "uncertainty_0.3": {
+     "n": 200,
+     "accuracy": 0.475,
+     "per_class_accuracy": {
+      "ceramic": 0.0,
+      "glass": 0.88,
+      "metal": 0.02,
+      "plastic": 1.0
+     },
+     "confident_error": 0.355,
+     "mean_entropy": 0.4576267691342589,
+     "mean_knocks": 1.38,
+     "knock_rate": 0.985,
+     "changed": 0.26,
+     "fixed": 0.26,
+     "broken": 0.0,
+     "confusion_true_by_predicted": [
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       6,
+       44,
+       0,
+       0
+      ],
+      [
+       0,
+       49,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       50
+      ]
+     ]
+    },
+    "uncertainty_0.5": {
+     "n": 200,
+     "accuracy": 0.395,
+     "per_class_accuracy": {
+      "ceramic": 0.0,
+      "glass": 0.86,
+      "metal": 0.02,
+      "plastic": 0.7
+     },
+     "confident_error": 0.45,
+     "mean_entropy": 0.4577871155204906,
+     "mean_knocks": 1.005,
+     "knock_rate": 0.755,
+     "changed": 0.19,
+     "fixed": 0.185,
+     "broken": 0.005,
+     "confusion_true_by_predicted": [
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       7,
+       43,
+       0,
+       0
+      ],
+      [
+       0,
+       49,
+       1,
+       0
+      ],
+      [
+       0,
+       15,
+       0,
+       35
+      ]
+     ]
+    },
+    "uncertainty_0.8": {
+     "n": 200,
+     "accuracy": 0.275,
+     "per_class_accuracy": {
+      "ceramic": 0.0,
+      "glass": 0.84,
+      "metal": 0.0,
+      "plastic": 0.26
+     },
+     "confident_error": 0.42,
+     "mean_entropy": 0.5735401035496489,
+     "mean_knocks": 0.23,
+     "knock_rate": 0.205,
+     "changed": 0.07,
+     "fixed": 0.065,
+     "broken": 0.005,
+     "confusion_true_by_predicted": [
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       8,
+       42,
+       0,
+       0
+      ],
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       0,
+       37,
+       0,
+       13
+      ]
+     ]
+    },
+    "uncertainty_1.0": {
+     "n": 200,
+     "accuracy": 0.22,
+     "per_class_accuracy": {
+      "ceramic": 0.0,
+      "glass": 0.86,
+      "metal": 0.0,
+      "plastic": 0.02
+     },
+     "confident_error": 0.4,
+     "mean_entropy": 0.6331504698554814,
+     "mean_knocks": 0.01,
+     "knock_rate": 0.01,
+     "changed": 0.005,
+     "fixed": 0.005,
+     "broken": 0.0,
+     "confusion_true_by_predicted": [
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       7,
+       43,
+       0,
+       0
+      ],
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       0,
+       49,
+       0,
+       1
+      ]
+     ]
+    }
+   },
+   "audio": {
+    "never": {
+     "n": 200,
+     "accuracy": 0.215,
+     "per_class_accuracy": {
+      "ceramic": 0.0,
+      "glass": 0.86,
+      "metal": 0.0,
+      "plastic": 0.0
+     },
+     "confident_error": 0.4,
+     "mean_entropy": 0.6384098743858511,
+     "mean_knocks": 0.0,
+     "knock_rate": 0.0,
+     "changed": 0.0,
+     "fixed": 0.0,
+     "broken": 0.0,
+     "confusion_true_by_predicted": [
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       7,
+       43,
+       0,
+       0
+      ],
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       0,
+       50,
+       0,
+       0
+      ]
+     ]
+    },
+    "always_1": {
+     "n": 200,
+     "accuracy": 0.745,
+     "per_class_accuracy": {
+      "ceramic": 0.44,
+      "glass": 0.54,
+      "metal": 1.0,
+      "plastic": 1.0
+     },
+     "confident_error": 0.04,
+     "mean_entropy": 0.7103053626776307,
+     "mean_knocks": 1.0,
+     "knock_rate": 1.0,
+     "changed": 0.72,
+     "fixed": 0.62,
+     "broken": 0.09,
+     "confusion_true_by_predicted": [
+      [
+       22,
+       28,
+       0,
+       0
+      ],
+      [
+       14,
+       27,
+       0,
+       9
+      ],
+      [
+       0,
+       0,
+       50,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       50
+      ]
+     ]
+    },
+    "always_2": {
+     "n": 200,
+     "accuracy": 0.75,
+     "per_class_accuracy": {
+      "ceramic": 0.36,
+      "glass": 0.64,
+      "metal": 1.0,
+      "plastic": 1.0
+     },
+     "confident_error": 0.01,
+     "mean_entropy": 0.7482377808402149,
+     "mean_knocks": 2.0,
+     "knock_rate": 1.0,
+     "changed": 0.685,
+     "fixed": 0.61,
+     "broken": 0.075,
+     "confusion_true_by_predicted": [
+      [
+       18,
+       32,
+       0,
+       0
+      ],
+      [
+       16,
+       32,
+       0,
+       2
+      ],
+      [
+       0,
+       0,
+       50,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       50
+      ]
+     ]
+    },
+    "always_3": {
+     "n": 200,
+     "accuracy": 0.755,
+     "per_class_accuracy": {
+      "ceramic": 0.36,
+      "glass": 0.66,
+      "metal": 1.0,
+      "plastic": 1.0
+     },
+     "confident_error": 0.01,
+     "mean_entropy": 0.7654395268468288,
+     "mean_knocks": 3.0,
+     "knock_rate": 1.0,
+     "changed": 0.67,
+     "fixed": 0.605,
+     "broken": 0.065,
+     "confusion_true_by_predicted": [
+      [
+       18,
+       32,
+       0,
+       0
+      ],
+      [
+       17,
+       33,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       50,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       50
+      ]
+     ]
+    },
+    "uncertainty_0.3": {
+     "n": 200,
+     "accuracy": 0.73,
+     "per_class_accuracy": {
+      "ceramic": 0.32,
+      "glass": 0.62,
+      "metal": 0.98,
+      "plastic": 1.0
+     },
+     "confident_error": 0.025,
+     "mean_entropy": 0.7172326744928245,
+     "mean_knocks": 1.38,
+     "knock_rate": 0.985,
+     "changed": 0.65,
+     "fixed": 0.58,
+     "broken": 0.065,
+     "confusion_true_by_predicted": [
+      [
+       16,
+       34,
+       0,
+       0
+      ],
+      [
+       14,
+       31,
+       0,
+       5
+      ],
+      [
+       0,
+       1,
+       49,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       50
+      ]
+     ]
+    },
+    "uncertainty_0.5": {
+     "n": 200,
+     "accuracy": 0.605,
+     "per_class_accuracy": {
+      "ceramic": 0.26,
+      "glass": 0.72,
+      "metal": 0.74,
+      "plastic": 0.7
+     },
+     "confident_error": 0.2,
+     "mean_entropy": 0.6553163280619342,
+     "mean_knocks": 1.005,
+     "knock_rate": 0.755,
+     "changed": 0.475,
+     "fixed": 0.43,
+     "broken": 0.04,
+     "confusion_true_by_predicted": [
+      [
+       13,
+       37,
+       0,
+       0
+      ],
+      [
+       10,
+       36,
+       0,
+       4
+      ],
+      [
+       0,
+       13,
+       37,
+       0
+      ],
+      [
+       0,
+       15,
+       0,
+       35
+      ]
+     ]
+    },
+    "uncertainty_0.8": {
+     "n": 200,
+     "accuracy": 0.35,
+     "per_class_accuracy": {
+      "ceramic": 0.06,
+      "glass": 0.82,
+      "metal": 0.26,
+      "plastic": 0.26
+     },
+     "confident_error": 0.405,
+     "mean_entropy": 0.5855400579588315,
+     "mean_knocks": 0.23,
+     "knock_rate": 0.205,
+     "changed": 0.16,
+     "fixed": 0.145,
+     "broken": 0.01,
+     "confusion_true_by_predicted": [
+      [
+       3,
+       47,
+       0,
+       0
+      ],
+      [
+       8,
+       41,
+       0,
+       1
+      ],
+      [
+       0,
+       37,
+       13,
+       0
+      ],
+      [
+       0,
+       37,
+       0,
+       13
+      ]
+     ]
+    },
+    "uncertainty_1.0": {
+     "n": 200,
+     "accuracy": 0.22,
+     "per_class_accuracy": {
+      "ceramic": 0.0,
+      "glass": 0.86,
+      "metal": 0.0,
+      "plastic": 0.02
+     },
+     "confident_error": 0.4,
+     "mean_entropy": 0.6349610426925275,
+     "mean_knocks": 0.01,
+     "knock_rate": 0.01,
+     "changed": 0.005,
+     "fixed": 0.005,
+     "broken": 0.0,
+     "confusion_true_by_predicted": [
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       7,
+       43,
+       0,
+       0
+      ],
+      [
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       0,
+       49,
+       0,
+       1
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "summary": {
+  "vlm": {
+   "never": {
+    "accuracy": {
+     "mean": 0.215,
+     "std": 0.0
+    },
+    "mean_knocks": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "confident_error": {
+     "mean": 0.4000000000000001,
+     "std": 6.798699777552591e-17
+    },
+    "fixed": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "broken": {
+     "mean": 0.0,
+     "std": 0.0
+    }
+   },
+   "always_1": {
+    "accuracy": {
+     "mean": 0.6816666666666666,
+     "std": 0.011547005383792462
+    },
+    "mean_knocks": {
+     "mean": 1.0,
+     "std": 0.0
+    },
+    "confident_error": {
+     "mean": 0.16833333333333333,
+     "std": 0.012583057392117914
+    },
+    "fixed": {
+     "mean": 0.5233333333333334,
+     "std": 0.00763762615825974
+    },
+    "broken": {
+     "mean": 0.05666666666666667,
+     "std": 0.007637626158259733
+    }
+   },
+   "always_2": {
+    "accuracy": {
+     "mean": 0.71,
+     "std": 0.013228756555322964
+    },
+    "mean_knocks": {
+     "mean": 2.0,
+     "std": 0.0
+    },
+    "confident_error": {
+     "mean": 0.20666666666666667,
+     "std": 0.010408329997330658
+    },
+    "fixed": {
+     "mean": 0.5283333333333334,
+     "std": 0.00763762615825974
+    },
+    "broken": {
+     "mean": 0.03333333333333333,
+     "std": 0.018929694486000914
+    }
+   },
+   "always_3": {
+    "accuracy": {
+     "mean": 0.7200000000000001,
+     "std": 0.008660254037844393
+    },
+    "mean_knocks": {
+     "mean": 3.0,
+     "std": 0.0
+    },
+    "confident_error": {
+     "mean": 0.20666666666666667,
+     "std": 0.015275252316519465
+    },
+    "fixed": {
+     "mean": 0.5316666666666666,
+     "std": 0.00763762615825974
+    },
+    "broken": {
+     "mean": 0.02666666666666667,
+     "std": 0.01607275126832159
+    }
+   },
+   "uncertainty_0.3": {
+    "accuracy": {
+     "mean": 0.6916666666666668,
+     "std": 0.012583057392117876
+    },
+    "mean_knocks": {
+     "mean": 1.4083333333333332,
+     "std": 0.044814432199162514
+    },
+    "confident_error": {
+     "mean": 0.25166666666666665,
+     "std": 0.023629078131263047
+    },
+    "fixed": {
+     "mean": 0.5166666666666667,
+     "std": 0.00763762615825974
+    },
+    "broken": {
+     "mean": 0.04,
+     "std": 0.018027756377319945
+    }
+   },
+   "uncertainty_0.5": {
+    "accuracy": {
+     "mean": 0.56,
+     "std": 0.004999999999999949
+    },
+    "mean_knocks": {
+     "mean": 1.03,
+     "std": 0.02291287847477927
+    },
+    "confident_error": {
+     "mean": 0.39333333333333337,
+     "std": 0.016072751268321604
+    },
+    "fixed": {
+     "mean": 0.38166666666666665,
+     "std": 0.00763762615825974
+    },
+    "broken": {
+     "mean": 0.03666666666666667,
+     "std": 0.011547005383792516
+    }
+   },
+   "uncertainty_0.8": {
+    "accuracy": {
+     "mean": 0.34,
+     "std": 0.004999999999999977
+    },
+    "mean_knocks": {
+     "mean": 0.25,
+     "std": 0.017320508075688773
+    },
+    "confident_error": {
+     "mean": 0.4366666666666667,
+     "std": 0.012583057392117928
+    },
+    "fixed": {
+     "mean": 0.135,
+     "std": 0.0
+    },
+    "broken": {
+     "mean": 0.01,
+     "std": 0.005
+    }
+   },
+   "uncertainty_1.0": {
+    "accuracy": {
+     "mean": 0.22166666666666668,
+     "std": 0.002886751345948131
+    },
+    "mean_knocks": {
+     "mean": 0.013333333333333334,
+     "std": 0.005773502691896258
+    },
+    "confident_error": {
+     "mean": 0.4033333333333333,
+     "std": 0.0028867513459481316
+    },
+    "fixed": {
+     "mean": 0.006666666666666667,
+     "std": 0.002886751345948129
+    },
+    "broken": {
+     "mean": 0.0,
+     "std": 0.0
+    }
+   }
+  },
+  "product": {
+   "never": {
+    "accuracy": {
+     "mean": 0.215,
+     "std": 0.0
+    },
+    "mean_knocks": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "confident_error": {
+     "mean": 0.4000000000000001,
+     "std": 6.798699777552591e-17
+    },
+    "fixed": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "broken": {
+     "mean": 0.0,
+     "std": 0.0
+    }
+   },
+   "always_1": {
+    "accuracy": {
+     "mean": 0.45,
+     "std": 0.0
+    },
+    "mean_knocks": {
+     "mean": 1.0,
+     "std": 0.0
+    },
+    "confident_error": {
+     "mean": 0.35000000000000003,
+     "std": 0.02291287847477919
+    },
+    "fixed": {
+     "mean": 0.26333333333333336,
+     "std": 0.005773502691896262
+    },
+    "broken": {
+     "mean": 0.028333333333333335,
+     "std": 0.005773502691896258
+    }
+   },
+   "always_2": {
+    "accuracy": {
+     "mean": 0.4633333333333334,
+     "std": 0.007637626158259716
+    },
+    "mean_knocks": {
+     "mean": 2.0,
+     "std": 0.0
+    },
+    "confident_error": {
+     "mean": 0.3633333333333333,
+     "std": 0.017559422921421246
+    },
+    "fixed": {
+     "mean": 0.25833333333333336,
+     "std": 0.002886751345948131
+    },
+    "broken": {
+     "mean": 0.01,
+     "std": 0.005
+    }
+   },
+   "always_3": {
+    "accuracy": {
+     "mean": 0.4683333333333333,
+     "std": 0.01040832999733064
+    },
+    "mean_knocks": {
+     "mean": 3.0,
+     "std": 0.0
+    },
+    "confident_error": {
+     "mean": 0.36000000000000004,
+     "std": 0.008660254037844395
+    },
+    "fixed": {
+     "mean": 0.26,
+     "std": 0.0050000000000000044
+    },
+    "broken": {
+     "mean": 0.006666666666666667,
+     "std": 0.005773502691896258
+    }
+   },
+   "uncertainty_0.3": {
+    "accuracy": {
+     "mean": 0.4716666666666667,
+     "std": 0.005773502691896231
+    },
+    "mean_knocks": {
+     "mean": 1.4083333333333332,
+     "std": 0.044814432199162514
+    },
+    "confident_error": {
+     "mean": 0.36000000000000004,
+     "std": 0.018027756377319962
+    },
+    "fixed": {
+     "mean": 0.26333333333333336,
+     "std": 0.005773502691896262
+    },
+    "broken": {
+     "mean": 0.006666666666666667,
+     "std": 0.005773502691896258
+    }
+   },
+   "uncertainty_0.5": {
+    "accuracy": {
+     "mean": 0.39166666666666666,
+     "std": 0.005773502691896262
+    },
+    "mean_knocks": {
+     "mean": 1.03,
+     "std": 0.02291287847477927
+    },
+    "confident_error": {
+     "mean": 0.45333333333333337,
+     "std": 0.010408329997330672
+    },
+    "fixed": {
+     "mean": 0.18833333333333332,
+     "std": 0.005773502691896263
+    },
+    "broken": {
+     "mean": 0.011666666666666665,
+     "std": 0.005773502691896257
+    }
+   },
+   "uncertainty_0.8": {
+    "accuracy": {
+     "mean": 0.2733333333333334,
+     "std": 0.002886751345948131
+    },
+    "mean_knocks": {
+     "mean": 0.25,
+     "std": 0.017320508075688773
+    },
+    "confident_error": {
+     "mean": 0.435,
+     "std": 0.015000000000000013
+    },
+    "fixed": {
+     "mean": 0.065,
+     "std": 0.0
+    },
+    "broken": {
+     "mean": 0.006666666666666667,
+     "std": 0.002886751345948129
+    }
+   },
+   "uncertainty_1.0": {
+    "accuracy": {
+     "mean": 0.22,
+     "std": 0.0
+    },
+    "mean_knocks": {
+     "mean": 0.013333333333333334,
+     "std": 0.005773502691896258
+    },
+    "confident_error": {
+     "mean": 0.4000000000000001,
+     "std": 6.798699777552591e-17
+    },
+    "fixed": {
+     "mean": 0.005,
+     "std": 0.0
+    },
+    "broken": {
+     "mean": 0.0,
+     "std": 0.0
+    }
+   }
+  },
+  "audio": {
+   "never": {
+    "accuracy": {
+     "mean": 0.215,
+     "std": 0.0
+    },
+    "mean_knocks": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "confident_error": {
+     "mean": 0.4000000000000001,
+     "std": 6.798699777552591e-17
+    },
+    "fixed": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "broken": {
+     "mean": 0.0,
+     "std": 0.0
+    }
+   },
+   "always_1": {
+    "accuracy": {
+     "mean": 0.7233333333333333,
+     "std": 0.01892969448600093
+    },
+    "mean_knocks": {
+     "mean": 1.0,
+     "std": 0.0
+    },
+    "confident_error": {
+     "mean": 0.03166666666666667,
+     "std": 0.007637626158259733
+    },
+    "fixed": {
+     "mean": 0.6133333333333333,
+     "std": 0.00763762615825974
+    },
+    "broken": {
+     "mean": 0.10499999999999998,
+     "std": 0.015
+    }
+   },
+   "always_2": {
+    "accuracy": {
+     "mean": 0.735,
+     "std": 0.013228756555322964
+    },
+    "mean_knocks": {
+     "mean": 2.0,
+     "std": 0.0
+    },
+    "confident_error": {
+     "mean": 0.006666666666666667,
+     "std": 0.002886751345948129
+    },
+    "fixed": {
+     "mean": 0.6033333333333334,
+     "std": 0.00763762615825974
+    },
+    "broken": {
+     "mean": 0.08333333333333333,
+     "std": 0.010408329997330665
+    }
+   },
+   "always_3": {
+    "accuracy": {
+     "mean": 0.7333333333333333,
+     "std": 0.02254624876411449
+    },
+    "mean_knocks": {
+     "mean": 3.0,
+     "std": 0.0
+    },
+    "confident_error": {
+     "mean": 0.005,
+     "std": 0.005
+    },
+    "fixed": {
+     "mean": 0.5966666666666667,
+     "std": 0.018929694486000927
+    },
+    "broken": {
+     "mean": 0.07833333333333332,
+     "std": 0.012583057392117914
+    }
+   },
+   "uncertainty_0.3": {
+    "accuracy": {
+     "mean": 0.73,
+     "std": 0.010000000000000009
+    },
+    "mean_knocks": {
+     "mean": 1.4083333333333332,
+     "std": 0.044814432199162514
+    },
+    "confident_error": {
+     "mean": 0.018333333333333333,
+     "std": 0.007637626158259734
+    },
+    "fixed": {
+     "mean": 0.5816666666666667,
+     "std": 0.00763762615825974
+    },
+    "broken": {
+     "mean": 0.06666666666666667,
+     "std": 0.017559422921421233
+    }
+   },
+   "uncertainty_0.5": {
+    "accuracy": {
+     "mean": 0.5983333333333333,
+     "std": 0.00763762615825974
+    },
+    "mean_knocks": {
+     "mean": 1.03,
+     "std": 0.02291287847477927
+    },
+    "confident_error": {
+     "mean": 0.19166666666666665,
+     "std": 0.00763762615825974
+    },
+    "fixed": {
+     "mean": 0.435,
+     "std": 0.008660254037844393
+    },
+    "broken": {
+     "mean": 0.051666666666666666,
+     "std": 0.016072751268321594
+    }
+   },
+   "uncertainty_0.8": {
+    "accuracy": {
+     "mean": 0.3466666666666667,
+     "std": 0.005773502691896231
+    },
+    "mean_knocks": {
+     "mean": 0.25,
+     "std": 0.017320508075688773
+    },
+    "confident_error": {
+     "mean": 0.40166666666666667,
+     "std": 0.002886751345948131
+    },
+    "fixed": {
+     "mean": 0.145,
+     "std": 0.0
+    },
+    "broken": {
+     "mean": 0.013333333333333334,
+     "std": 0.005773502691896258
+    }
+   },
+   "uncertainty_1.0": {
+    "accuracy": {
+     "mean": 0.22166666666666668,
+     "std": 0.002886751345948131
+    },
+    "mean_knocks": {
+     "mean": 0.013333333333333334,
+     "std": 0.005773502691896258
+    },
+    "confident_error": {
+     "mean": 0.4000000000000001,
+     "std": 6.798699777552591e-17
+    },
+    "fixed": {
+     "mean": 0.006666666666666667,
+     "std": 0.002886751345948129
+    },
+    "broken": {
+     "mean": 0.0,
+     "std": 0.0
+    }
+   }
+  }
+ },
+ "seconds": 438.7,
+ "dataset": "/home/shenghaf/k2s_data/cups_s1",
+ "cue_strength": 0.25,
+ "split": "test",
+ "view": "crop",
+ "crop_box": [
+  48,
+  32,
+  208,
+  192
+ ],
+ "cups": 200,
+ "cups_per_material": {
+  "ceramic": 50,
+  "glass": 50,
+  "metal": 50,
+  "plastic": 50
+ },
+ "max_knocks": 3,
+ "taus": [
+  0.3,
+  0.5,
+  0.8,
+  1.0
+ ],
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "teacher_splits": [
+  "valid",
+  "test"
+ ],
+ "teacher_training_clips_allowed": false,
+ "teacher_accuracy": {
+  "ceramic": 0.365,
+  "glass": 0.54,
+  "metal": 1.0,
+  "plastic": 1.0
+ },
+ "trajectories": "/mnt/f/LocalFile/ShenghaoFu/Knock2See_runs/stage1_crop_20261121/s1_crop_cs0.25.trajectories.jsonl",
+ "provenance": {
+  "predictor": {
+   "predictor": "qwen",
+   "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+   "temperature": 1.0,
+   "scoring": "sum_log_likelihood_label_plus_im_end",
+   "calibrated": false
+  },
+  "model_commit": "89644892e4d85e24eaac8bacfd4f463576704203",
+  "torch": "2.8.0+cu128",
+  "transformers": "4.57.6",
+  "repo_commit": "52c9e15",
+  "manifest_sha256": "bfcfa76d1f95749d9e47392bfad576ffc34d6a341f5ef13a793f81d193869708",
+  "camera": "robot0_eye_in_hand",
+  "size": 256,
+  "prompt_vision_only": "Identify the material of the cup in the RGB image. Answer with exactly one label: ceramic, glass, metal, or plastic. Do not include an explanation.",
+  "prompt_with_audio_example": "Identify the material of the cup in the RGB image. Answer with exactly one label: ceramic, glass, metal, or plastic. Do not include an explanation.\nAcoustic classifier probabilities from successive distinct recordings are listed below in chronological order. These are uncertain evidence, not ground truth. The classifier can be wrong, and its errors can be correlated across knocks. Reconsider the material using BOTH the image and all acoustic observations; do not blindly copy the audio argmax.\n[{\"ceramic\": 0.25, \"glass\": 0.25, \"metal\": 0.25, \"plastic\": 0.25}]"
+ }
+}

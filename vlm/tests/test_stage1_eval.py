@@ -7,8 +7,8 @@ import numpy as np
 
 from knock2see_vlm.learning import entropy, fuse
 from knock2see_vlm.predictor import MATERIALS, build_prompt
-from knock2see_vlm.stage1_eval import (arm_probabilities, evaluate, knocks_used, metrics,
-                                       rule_names)
+from knock2see_vlm.stage1_eval import (arm_probabilities, evaluate, knocks_used, load_images,
+                                       metrics, rule_names)
 
 
 class FakePredictor:
@@ -120,6 +120,30 @@ class EvaluateTests(unittest.TestCase):
     def test_rejects_bad_tau(self):
         with self.assertRaises(ValueError):
             evaluate(FakePredictor(), FakeTeacher(), ["a"], [0], ["k"], 1, [2.0], [0])
+
+
+
+class ViewTests(unittest.TestCase):
+    def test_full_and_crop(self):
+        import tempfile
+        from pathlib import Path
+        from PIL import Image
+        from knock2see_vlm.dataset import cup_dir
+        from knock2see_vlm.features import views
+        with tempfile.TemporaryDirectory() as tmp:
+            record = {"cue_strength": 1.0, "split": "test", "index": 0, "image": "/missing.png"}
+            folder = cup_dir(tmp, 1.0, "test", 0)
+            folder.mkdir(parents=True)
+            pixels = np.random.default_rng(0).integers(0, 256, (256, 256, 3), dtype=np.uint8)
+            Image.fromarray(pixels).save(folder / "rgb.png")
+            full, = load_images(tmp, [record], "full")
+            crop, = load_images(tmp, [record], "crop")
+            np.testing.assert_array_equal(np.asarray(full), pixels)
+            expected = views(Image.fromarray(pixels))["crop"]
+            self.assertEqual(crop.size, (256, 256))
+            np.testing.assert_array_equal(np.asarray(crop), np.asarray(expected))
+            with self.assertRaises(ValueError):
+                load_images(tmp, [record], "side")
 
 
 if __name__ == "__main__":
