@@ -274,3 +274,6 @@ are inference artifacts, not resumable checkpoints, and no physics adapter loads
 The installed `qwen` extra includes `peft`. `tests/test_lora.py` exercises the wiring on a tiny random Qwen3-VL on
 CPU (it needs the cached processor files); it says nothing about model quality.
 
+Trained adapters of the 2026-11-21 runs (results in `results/lora_20261121/summary.md`) are on
+[Google Drive](https://drive.google.com/drive/folders/1Kl8dWJpJg0sFLS5QOHI_je2O-3eyVMMP?usp=drive_link), one folder per condition with a `README.txt` listing what each one is.
+
