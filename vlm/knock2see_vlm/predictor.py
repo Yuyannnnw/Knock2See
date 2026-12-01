@@ -22,11 +22,14 @@ def entropy(values):
     return -sum(p * math.log(p) for p in probabilities(values).values() if p > 0)
 
 
-def build_prompt(audio_history=None):
+def build_prompt(audio_history=None, *, camera="robot0_eye_in_hand"):
     history = [probabilities(p) for p in (audio_history or [])]
     prompt = ("Identify the material of the cup in the RGB image. "
               "Answer with exactly one label: ceramic, glass, metal, or plastic. "
               "Do not include an explanation.")
+    if camera == "robot0_eye_in_hand":
+        prompt = ("You are seeing a bird's-eye view of the cup from the camera mounted "
+                  "on the robot arm's wrist. " + prompt)
     if history:
         prompt += ("\nAcoustic classifier probabilities from successive distinct recordings "
                    "are listed below in chronological order. These are uncertain evidence, "
@@ -59,11 +62,12 @@ class QwenMaterialPredictor:
     Four sequential forwards bound peak memory. No free-text probability parsing.
     """
     def __init__(self, model_id="Qwen/Qwen3-VL-2B-Instruct", *, device="auto",
-                 temperature=1.0, local_files_only=False):
+                 temperature=1.0, local_files_only=False, camera="robot0_eye_in_hand"):
         if not math.isfinite(temperature) or temperature <= 0:
             raise ValueError("temperature must be finite and positive")
         import torch
         from transformers import AutoProcessor, Qwen3VLForConditionalGeneration
+        self.camera = camera
         self.temperature = temperature
         self.processor = AutoProcessor.from_pretrained(model_id, local_files_only=local_files_only)
         self.model = Qwen3VLForConditionalGeneration.from_pretrained(
@@ -86,7 +90,7 @@ class QwenMaterialPredictor:
             raise ValueError("Expected RGB array or PIL image")
         image = image.convert("RGB")
         messages = [{"role": "user", "content": [
-            {"type": "image"}, {"type": "text", "text": build_prompt(audio_history)}]}]
+            {"type": "image"}, {"type": "text", "text": build_prompt(audio_history, camera=self.camera)}]}]
         prefix = self.processor.apply_chat_template(
             messages, tokenize=False, add_generation_prompt=True)
         context = self.processor(text=[prefix], images=[image], return_tensors="pt")

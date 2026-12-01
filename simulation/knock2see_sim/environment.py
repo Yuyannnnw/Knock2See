@@ -72,7 +72,7 @@ class FrankaTabletop(ManipulationEnv):
             f".//camera[@name='{robot.naming_prefix}eye_in_hand']")
         if wrist_camera is None:
             raise RuntimeError("Panda wrist camera is missing")
-        wrist_camera.set("pos", "0.10 0 0")
+        wrist_camera.set("pos", "0.069 0 0.032")
         wrist_camera.set("quat", "0.20017163 0.67803252 0.67833484 0.20016261")
         wrist_camera.set("fovy", "60")
         arena = TableArena(table_full_size=self.table_full_size, table_offset=self.table_offset)

@@ -267,8 +267,9 @@ def main():
     keys = [r["key"] for r in records]
     teacher = HeldOutTeacher(args.teacher_splits, seed=0,
                              allow_training_clips=args.allow_teacher_training_clips)
+    camera = records[0].get("camera")
     predictor = QwenMaterialPredictor(args.model, device=args.device, temperature=args.temperature,
-                                      local_files_only=args.local_files_only)
+                                      local_files_only=args.local_files_only, camera=camera)
     manifest = Path(args.dataset) / "manifest.jsonl"
     args.out.parent.mkdir(parents=True, exist_ok=True)
     trajectories = args.out.with_suffix(".trajectories.jsonl")
@@ -292,9 +293,9 @@ def main():
                        "torch": torch.__version__, "transformers": transformers.__version__,
                        "repo_commit": repo_commit(),
                        "manifest_sha256": hashlib.sha256(manifest.read_bytes()).hexdigest(),
-                       "camera": records[0].get("camera"), "size": records[0].get("size"),
-                       "prompt_vision_only": build_prompt(),
-                       "prompt_with_audio_example": build_prompt([dict.fromkeys(MATERIALS, 0.25)])}})
+                       "camera": camera, "size": records[0].get("size"),
+                       "prompt_vision_only": build_prompt(camera=camera),
+                       "prompt_with_audio_example": build_prompt([dict.fromkeys(MATERIALS, 0.25)], camera=camera)}})
     with args.out.open("w") as stream:
         json.dump(result, stream, indent=1, allow_nan=False)
     print_table(result)

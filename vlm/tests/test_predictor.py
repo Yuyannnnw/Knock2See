@@ -15,6 +15,11 @@ class PromptTests(unittest.TestCase):
     def test_history_is_uncertain_complete_and_allowlisted(self):
         history = [dict(zip(MATERIALS, [.1, .2, .3, .4])), dict.fromkeys(MATERIALS, .25)]
         text = build_prompt(history)
+        for prompt in (text, build_prompt()):
+            self.assertIn("bird's-eye view", prompt)
+            self.assertIn("robot arm's wrist", prompt)
+        for camera in ("overview", "agentview"):
+            self.assertNotIn("wrist", build_prompt(camera=camera))
         self.assertIn('not ground truth', text)
         self.assertIn('correlated', text)
         self.assertIn(json.dumps(history), text)
@@ -66,6 +71,7 @@ class ScoringTests(unittest.TestCase):
                 return SimpleNamespace(logits=torch.zeros(1, logits_to_keep, 12))
 
         predictor = object.__new__(QwenMaterialPredictor)
+        predictor.camera = "robot0_eye_in_hand"
         predictor.processor, predictor.model, predictor.temperature = Processor(), Model(), 1.0
         history = [dict.fromkeys(MATERIALS, .25)]
         result = predictor.predict_proba(np.zeros((8, 8, 3), dtype=np.uint8), history)

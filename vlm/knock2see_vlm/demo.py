@@ -37,7 +37,7 @@ def main():
         predictor = MockPredictor()
     else:
         predictor = QwenMaterialPredictor(args.model, device=args.device,
-                                         temperature=args.temperature,
+                                         temperature=args.temperature, camera=args.camera,
                                          local_files_only=args.local_files_only)
     cups = ([f"browser:cup_{i:04d}" for i in (0, 3, 6, 9)] if args.all_materials
             else args.cup_ids or [args.cup_id])
