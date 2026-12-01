@@ -9,6 +9,7 @@ description = "A lightweight impact-sound material classifier"
 requires-python = ">=3.9"
 dependencies = [
   "numpy>=1.23",
+  "scipy>=1.9",
   "soundfile>=0.12",
   "torch>=2.1",
   "torchaudio>=2.1",
@@ -18,7 +19,7 @@ dependencies = [
 dev = ["pytest>=7"]
 
 [project.scripts]
-train-audio-teacher = "audio_teacher.train:main"
+evaluate-audio-teacher = "audio_teacher.evaluate:main"
 predict-audio-teacher = "audio_teacher.predict:main"
 
 [tool.setuptools.packages.find]

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
@@ -12,8 +13,17 @@ from .data import ImpactAudioDataset, find_examples
 from .inference import AudioTeacher
 
 
+def collect_logits(model, loader, device):
+    logits_list, labels_list = [], []
+    model.eval()
+    with torch.inference_mode():
+        for waveforms, labels in loader:
+            logits_list.append(model(waveforms.to(device)).cpu())
+            labels_list.append(labels)
+    return torch.cat(logits_list), torch.cat(labels_list)
+
+
 def evaluate_model(model, loader, device, classes, temperature=1.0):
-    from .train import collect_logits
     logits, labels = collect_logits(model, loader, device)
     logits = logits / temperature
     probs = logits.softmax(1)
@@ -49,14 +59,15 @@ def main():
     parser.add_argument("--device")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    from .train import seed_everything
-    seed_everything(args.seed)
+    torch.manual_seed(args.seed)
     teacher = AudioTeacher.from_checkpoint(args.checkpoint, device=args.device)
     examples = find_examples(args.data_root, args.split, teacher.classes)
     loader = DataLoader(ImpactAudioDataset(examples, teacher.audio_config), batch_size=args.batch_size)
     result = evaluate_model(teacher.model, loader, teacher.device, teacher.classes, teacher.temperature)
     checkpoint = torch.load(args.checkpoint, map_location="cpu", weights_only=True)
     result.update({"split": args.split, "seed": args.seed,
+                   "checkpoint": str(args.checkpoint),
+                   "checkpoint_sha256": hashlib.sha256(args.checkpoint.read_bytes()).hexdigest(),
                    "preprocessing": teacher.audio_config.preprocessing,
                    "test_used_for_selection": checkpoint.get("selection_split") == "test"})
     serialized = json.dumps(result, indent=2)

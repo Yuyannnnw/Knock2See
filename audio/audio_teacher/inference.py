@@ -9,7 +9,7 @@ import torch
 
 from .audio import WaveformInput, prepare_waveform
 from .config import AudioConfig, MATERIAL_CLASSES, ModelConfig
-from .model import ImpactCNN
+from .spectral_match import SpectralTeacher
 
 
 @dataclass(frozen=True)
@@ -27,7 +27,7 @@ class AudioTeacher:
 
     def __init__(
         self,
-        model: ImpactCNN,
+        model: torch.nn.Module,
         classes: Sequence[str] = MATERIAL_CLASSES,
         *,
         temperature: float = 1.0,
@@ -53,11 +53,13 @@ class AudioTeacher:
         map_location = torch.device(device or ("cuda" if torch.cuda.is_available() else "cpu"))
         checkpoint = torch.load(checkpoint_path, map_location=map_location, weights_only=True)
         classes = tuple(checkpoint["classes"])
-        model = ImpactCNN(
-            num_classes=len(classes),
-            audio_config=AudioConfig.from_dict(checkpoint["audio_config"]),
-            model_config=ModelConfig.from_dict(checkpoint["model_config"]),
-        )
+        audio_config = AudioConfig.from_dict(checkpoint["audio_config"])
+        model_config = ModelConfig.from_dict(checkpoint["model_config"])
+        if checkpoint.get("classifier") != "spectral_match" or classes != MATERIAL_CLASSES:
+            raise ValueError("Expected a four-material spectral-match checkpoint")
+        model = SpectralTeacher(len(classes), audio_config, model_config, checkpoint["template_shape"],
+                                checkpoint["settings"], checkpoint["cnn_temperature"],
+                                checkpoint["durations"], checkpoint["alpha"])
         model.load_state_dict(checkpoint["model_state"])
         return cls(
             model,

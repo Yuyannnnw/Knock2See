@@ -51,26 +51,6 @@ def find_examples(
     return examples
 
 
-def stratified_train_val_split(
-    examples: Sequence[AudioExample], val_fraction: float, seed: int
-) -> tuple[list[AudioExample], list[AudioExample]]:
-    if not 0.0 < val_fraction < 1.0:
-        raise ValueError("val_fraction must be between 0 and 1")
-    generator = torch.Generator().manual_seed(seed)
-    train: list[AudioExample] = []
-    valid: list[AudioExample] = []
-    labels = sorted({example.label for example in examples})
-    for label in labels:
-        group = [example for example in examples if example.label == label]
-        if len(group) < 2:
-            raise ValueError(f"Class index {label} needs at least 2 training examples")
-        order = torch.randperm(len(group), generator=generator).tolist()
-        count = max(1, min(len(group) - 1, round(len(group) * val_fraction)))
-        valid.extend(group[index] for index in order[:count])
-        train.extend(group[index] for index in order[count:])
-    return train, valid
-
-
 class ImpactAudioDataset(Dataset[tuple[torch.Tensor, int]]):
     def __init__(
         self,
@@ -111,35 +91,3 @@ class ImpactAudioDataset(Dataset[tuple[torch.Tensor, int]]):
         if self.augmentation is not None:
             waveform = self.augmentation(waveform.unsqueeze(0)).squeeze(0)
         return waveform, example.label
-
-
-def optional_examples(root: str | Path, split: str, classes: Sequence[str]):
-    """Only an entirely absent split is optional; malformed splits fail."""
-    root = Path(root)
-    exists = (root / split).exists() or any((root / c / split).exists() for c in classes)
-    return find_examples(root, split, classes) if exists else []
-
-
-def object_validation_fold(training, validation, fold):
-    """Rotate a training object into validation; never include the test partition."""
-    if fold == 0:
-        return list(training), list(validation)
-    output_train, output_valid = [], []
-    def identity(example):
-        if "_row_" not in example.path.stem:
-            raise ValueError("Object-fold validation requires RealImpact <object_id>_row_<index> filenames")
-        return example.path.stem.split("_row_")[0]
-    for label in sorted({example.label for example in training}):
-        train_group = [e for e in training if e.label == label]
-        valid_group = [e for e in validation if e.label == label]
-        train_ids = sorted({identity(e) for e in train_group})
-        valid_ids = {identity(e) for e in valid_group}
-        if set(train_ids) & valid_ids:
-            raise ValueError("Object identity overlaps training and validation")
-        if fold > len(train_ids):
-            raise ValueError(f"Not enough training objects for validation fold {fold}")
-        heldout = train_ids[fold - 1]
-        for example in train_group + valid_group:
-            (output_valid if identity(example) == heldout else output_train).append(example)
-    return output_train, output_valid
-

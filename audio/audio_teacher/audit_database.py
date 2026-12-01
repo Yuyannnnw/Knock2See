@@ -16,7 +16,7 @@ from torch.utils.data import DataLoader
 from .data import ImpactAudioDataset, find_examples
 from .distributions import prediction_rows, summarize_probabilities, write_html
 from .inference import AudioTeacher
-from .train import collect_logits
+from .evaluate import collect_logits
 
 
 def digest(path):

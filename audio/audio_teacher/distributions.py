@@ -13,7 +13,7 @@ from torch.utils.data import DataLoader
 
 from .data import ImpactAudioDataset, find_examples
 from .inference import AudioTeacher
-from .train import collect_logits
+from .evaluate import collect_logits
 
 
 def summarize_probabilities(probabilities, labels, classes):

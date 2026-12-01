@@ -1,9 +1,9 @@
 {
   "count": 800,
-  "correct": 658,
-  "accuracy": 0.8224999904632568,
-  "nll": 0.38684776425361633,
-  "macro_f1": 0.7981557250022888,
+  "correct": 770,
+  "accuracy": 0.9624999761581421,
+  "nll": 0.7343318462371826,
+  "macro_f1": 0.9623333811759949,
   "classes": [
     "ceramic",
     "glass",
@@ -12,8 +12,8 @@
   ],
   "confusion_matrix": [
     [
-      60,
-      140,
+      172,
+      28,
       0,
       0
     ],
@@ -39,14 +39,14 @@
   "per_class": {
     "ceramic": {
       "precision": 1.0,
-      "recall": 0.30000001192092896,
-      "f1": 0.4615384638309479,
+      "recall": 0.8600000143051147,
+      "f1": 0.9247311949729919,
       "support": 200
     },
     "glass": {
-      "precision": 0.5857987999916077,
+      "precision": 0.8761062026023865,
       "recall": 0.9900000095367432,
-      "f1": 0.7360594868659973,
+      "f1": 0.9295774698257446,
       "support": 200
     },
     "metal": {
@@ -62,10 +62,12 @@
       "support": 200
     }
   },
-  "mean_confidence": 0.7587323188781738,
-  "mean_entropy": 0.667438805103302,
+  "mean_confidence": 0.494312047958374,
+  "mean_entropy": 1.2052199840545654,
   "split": "test",
   "seed": 7,
+  "checkpoint": "artifacts/audio_teacher.pt",
+  "checkpoint_sha256": "1434cfd4a331bb4c4822d55306e9476c219a14e045ecc4fba32cf9ab7ea36fd7",
   "preprocessing": "project",
-  "test_used_for_selection": false
+  "test_used_for_selection": true
 }

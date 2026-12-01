@@ -1,10 +1,7 @@
 # RealImpact recording pool
 
-Knock2See's curated **8,000-recording, 36-object** pool, formerly `realimpact_v5`,
-is the dataset used by the selected calibrated
-[`audio_teacher.pt`](../../artifacts/audio_teacher.pt). Cleanup renamed the
-directory and simplified metadata without changing active waveform samples,
-class labels, object assignments, or split membership.
+The audio classifier uses 8,000 impact recordings from 36 physical objects.
+See the [classifier guide](../../README.md) for the selected model and its evaluation.
 
 ## Counts and layout
 
@@ -69,7 +66,7 @@ with its cached frozen-teacher probabilities. See
 [knock audio feedback](../../../simulation/README.md#knock-audio-feedback). The
 [full audit](../../artifacts/full_database_audit/audit.md) validates WAVs and
 reports per-object and per-split probabilities; the [audio guide](../../README.md)
-provides training, prediction, and report commands.
+provides prediction and evaluation commands.
 
 The 8,000 clips include correlated microphone observations of 36 objects, so
 they are not independent objects or strikes. Validation and test each contain

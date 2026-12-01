@@ -53,7 +53,10 @@ class ImpactCNN(nn.Module):
     def forward(self, waveform: torch.Tensor) -> torch.Tensor:
         if waveform.ndim != 2:
             raise ValueError(f"Expected [batch, samples], got {tuple(waveform.shape)}")
-        out = self.input_bn(self.amplitude_to_db(self.mel(waveform)).unsqueeze(1))
+        return self.from_mel(self.amplitude_to_db(self.mel(waveform)))
+
+    def from_mel(self, mel):
+        out = self.input_bn(mel.unsqueeze(1))
         for layer in (self.layer1, self.layer2, self.layer3, self.layer4):
             out = layer(out)
         out = out.reshape(len(out), -1)

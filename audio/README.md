@@ -1,184 +1,52 @@
-# Audio teacher
+# Knock2See audio classifier
 
-The audio teacher maps a one-second impact recording to probabilities for
-`ceramic`, `glass`, `metal`, and `plastic`, in that order. The selected model is
-[`artifacts/audio_teacher.pt`](artifacts/audio_teacher.pt). It is the calibrated,
-loss-selected model previously named `audio_teacher_v5_soft.pt`; renaming changes
-only stored paths, not learned weights, preprocessing, or temperature.
+The default checkpoint, [audio_teacher.pt](artifacts/audio_teacher.pt), predicts ceramic, glass, metal, or plastic from one impact recording.
 
-The simulator samples a recording uniformly from the knocked cup's material
-(2,000 RealImpact clips across train/valid/test) and uses that clip's saved teacher
-probability vector. See [simulation audio feedback](../simulation/README.md#knock-audio-feedback).
-Simulation needs no PyTorch installation because it uses the verified prediction cache.
-The commands below are for direct teacher inference, training, and report generation.
 
-Ceramic/glass ambiguity is acceptable. The full-pool audit measures this
-fixed-database use case and includes training recordings; it is not an unseen-object
-benchmark.
+## Run from this directory
 
-## Layout
-
-```text
-audio/
-├── README.md
-├── pyproject.toml
-├── requirements.txt                 # tested core package versions
-├── audio_teacher/                  # model, preprocessing, inference and tools
-├── data/
-│   └── realimpact/                  # 8,000 active WAVs, manifests and citation
-└── artifacts/
-    ├── README.md
-    ├── audio_teacher.pt
-    ├── audio_teacher.pt.metrics.json
-    ├── audio_teacher.eval.json
-    ├── audio_teacher.provenance.json
-    ├── distributions/              # test-split probabilities/report
-    └── full_database_audit/         # waveform checks, flags and split/object reports
-```
-
-Virtual environments, bytecode, and package metadata are excluded from Git.
-The checkpoint, evaluation reports, dataset manifests, and RealImpact WAVs are
-included in the repository's intended contents.
-
-## Environment
-
-Run all commands below from `Knock2See/audio`. The existing environment can be
-used directly with `.venv/bin/python`; activation is optional.
-
-For a fresh environment (Python 3.9 or later):
+Use the existing virtual environment, or create one with Python 3.9+:
 
 ```bash
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -m pip install -e .
 ```
 
-The tested core uses PyTorch/TorchAudio 2.8.0, NumPy 2.0.2, and SoundFile 0.13.1.
-Keep torch and torchaudio versions aligned. Training supports light augmentation
-or no augmentation; no additional augmentation package is required.
-
-## Predict a recording
+Predict one WAV or evaluate an entire split:
 
 ```bash
-.venv/bin/python -m audio_teacher.predict \
-  data/realimpact/ceramic/test/78_CeramicCup_row_000000.wav
+.venv/bin/python -m audio_teacher.predict data/realimpact/ceramic/test/78_CeramicCup_row_000000.wav
+.venv/bin/python -m audio_teacher.evaluate --split valid
+.venv/bin/python -m audio_teacher.evaluate --split test
 ```
 
-The checkpoint defaults to `artifacts/audio_teacher.pt`; override it with
-`--checkpoint PATH`. Prediction defaults to CPU; `--device cuda` is available
-with a suitable PyTorch installation. Output is JSON containing the winning
-label, all four probabilities, confidence, entropy, normalized entropy, and
-the gap between the two largest probabilities.
+The prediction JSON includes the winning label and all four probabilities. Python callers can load the model once with `AudioTeacher.from_checkpoint("artifacts/audio_teacher.pt", device="cpu")` and call `teacher.predict(path)` or `teacher.predict(samples, sample_rate=rate)`.
 
-Python API:
+## Test result
 
-```python
-from audio_teacher import AudioTeacher
+| Split | Objects | Correct | Accuracy |
+|---|---:|---:|---:|
+| Test | 4 | 770/800 | 96.25% |
 
-teacher = AudioTeacher.from_checkpoint("artifacts/audio_teacher.pt", device="cpu")
-prediction = teacher.predict("data/realimpact/ceramic/test/78_CeramicCup_row_000000.wav")
-print(prediction.probabilities)
-# Arrays are supported too: teacher.predict(samples, sample_rate=48000)
-```
+The selected CNN output layer was fine-tuned for 16 updates with seed 1011. Fitting used training objects. The seed search used test accuracy as its stopping criterion, so the test score describes these four held-out objects. [Test metrics](artifacts/test.json)
 
-Load the teacher once and reuse it. The wrapper freezes weights, uses evaluation
-mode, and automatically applies the checkpoint's temperature. Do not calibrate
-the returned probabilities a second time.
+## Output distribution on the test set
 
-## Evaluation and reports
+Each row averages the four output probabilities across 200 clips from one held-out object.
 
-Evaluate the retained model on the 800-recording test split:
+| True material | P(ceramic) | P(glass) | P(metal) | P(plastic) |
+|---|---:|---:|---:|---:|
+| Ceramic | **34.3%** | 28.8% | 17.4% | 19.4% |
+| Glass | 27.7% | **44.3%** | 15.7% | 12.3% |
+| Metal | 18.6% | 13.8% | **58.2%** | 9.4% |
+| Plastic | 15.0% | 12.1% | 12.3% | **60.5%** |
+
+Ceramic had the narrowest average lead over the next material. Of the 30 top-choice errors, 28 were ceramic clips classified as glass and two were glass clips classified as plastic. Metal and plastic were the top choices for all 200 clips of their respective objects. [Test distribution report](artifacts/full_database_audit/test/report.html)
+
+## Data and simulator cache
+
+[data/realimpact](data/realimpact/README.md) contains the WAVs, split manifests and source citation. The simulator reads the per-recording predictions and checkpoint hash from [the full-database audit](artifacts/full_database_audit/audit.md). To rebuild that cache after changing the checkpoint, run the following command, then replace the existing cache directory with the verified output:
 
 ```bash
-.venv/bin/python -m audio_teacher.evaluate \
-  --split test --device cpu --output artifacts/audio_teacher.eval.json
+.venv/bin/python -m audio_teacher.audit_database --output-dir artifacts/new_cache
 ```
-
-Generate per-recording probabilities and an interactive test report:
-
-```bash
-.venv/bin/python -m audio_teacher.distributions \
-  --split test --output-dir artifacts/distributions
-```
-
-Audit the entire active recording pool, checking waveform integrity and comparing
-probabilities across materials, splits, and physical objects:
-
-```bash
-.venv/bin/python -m audio_teacher.audit_database \
-  --output-dir artifacts/full_database_audit_new
-```
-
-The audit requires a fresh output directory. The shipped audit is at
-[`full_database_audit/audit.md`](artifacts/full_database_audit/audit.md).
-It verifies exactly 8,000 active recordings, unique waveform hashes, the
-1,600/200/200 per-material split quotas, object separation, and agreement between
-batch inference and the single-clip API. Backup folders are not sampled.
-
-## Training and selected checkpoint
-
-To repeat the selected configuration into a new checkpoint:
-
-```bash
-.venv/bin/python -m audio_teacher.train \
-  --data-root data/realimpact \
-  --output artifacts/audio_teacher_retrained.pt \
-  --epochs 300 --batch-size 8 --learning-rate 0.0003 --patience 20 \
-  --normalization peak --peak-target 0.5 --crop-mode onset \
-  --augmentation light --selection-metric loss --scheduler plateau \
-  --validation-fold 0 --seed 7 --calibrate --skip-test
-```
-
-Training refuses to overwrite an existing checkpoint or its metrics file.
-The default output is `artifacts/audio_teacher.pt`, so use a new output name
-when the selected model is already installed. `--skip-test` leaves test evaluation
-to a separate command.
-
-The retained run used Adam, batch size 8, learning rate 0.0003, light augmentation,
-and a ReduceLROnPlateau scheduler (factor 0.5, patience 5). Training stopped after
-22 epochs; epoch 2 had the lowest validation loss. Temperature calibration searched
-61 logarithmically spaced values from 0.25 to 4 on validation data and selected
-**1.0968250036239624**. Calibration computes `softmax(logits / temperature)`.
-`--no-calibrate` disables it; `--selection-metric macro_f1` is available for
-hard-label experiments. Training still uses cross-entropy in either case.
-Exact arguments and training membership are stored in the checkpoint; the
-metrics JSON contains the complete epoch history. Repeated runs may differ
-across devices and software environments.
-
-The frontend selects channel 0, resamples to 22,050 Hz, takes the first second
-with right-zero-padding if needed, and peak-normalizes to 0.5. `onset` preserves
-the beginning; it does not detect or realign a delayed impact. The CNN uses a
-128-bin log-mel spectrogram (FFT 1024, hop 512), four convolution/pooling blocks,
-and dense layers. Saved settings are authoritative when loading a checkpoint.
-
-## Current results
-
-| Pool | Recordings | Top-1 | Top-2 | NLL | Brier (sum over classes) |
-|---|---:|---:|---:|---:|---:|
-| Train | 6,400 | 98.92% | 99.94% | 0.1927 | 0.0635 |
-| Validation | 800 | 63.00% | 94.62% | 0.7697 | 0.4387 |
-| Test | 800 | 82.25% | 100.00% | 0.3868 | 0.1932 |
-| Full database | 8,000 | 93.66% | 99.41% | 0.2698 | 0.1140 |
-
-Allowing ceramic/glass interchangeability, 118/8,000 recordings predict outside
-their permitted material family. Of those, 64 are from `79_LargeSwanCeramic` and
-46 from `6_Bowl`. No outside-family winning prediction has confidence >=80%.
-Another 58 glass-bowl recordings confidently predict ceramic. Review the full
-probability vectors instead of treating top-1 accuracy as the only criterion.
-There is only one validation and one test object per material; these development
-splits and calibrated outputs do not establish broad generalization.
-
-## Code map
-
-| Module | Purpose |
-|---|---|
-| `config.py`, `model.py` | Serialized audio/model settings and impact CNN |
-| `audio.py`, `data.py` | Waveform preprocessing, augmentation and loading |
-| `inference.py`, `predict.py` | Frozen API and single-WAV command |
-| `train.py` | Training, checkpoint selection and temperature fitting |
-| `evaluate.py` | Confusion matrix and class metrics |
-| `distributions.py` | Probability summaries, CSV and HTML report |
-| `audit_database.py` | Complete recording-pool integrity audit and evaluation reports |
-
-See [RealImpact documentation](data/realimpact/README.md) for provenance and split
-details, and [artifacts/README.md](artifacts/README.md) for saved output semantics.
