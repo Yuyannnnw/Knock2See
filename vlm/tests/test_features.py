@@ -134,6 +134,7 @@ class ShardedExtractionTest(unittest.TestCase):
                 self.model = tiny_model()
                 self.model.requires_grad_(False)
                 self.metadata = {"predictor": "TINY-RANDOM-TEST"}
+                self.camera = "robot0_eye_in_hand"  # QwenMaterialPredictor.__init__ sets it since 40308c3
 
         previous_threads = torch.get_num_threads()
         self.addCleanup(torch.set_num_threads, previous_threads)
