@@ -3,8 +3,9 @@
 Wraps the simulator's ``AudioFeedback`` (same per-clip teacher cache, same
 material-matched pools), keeping only RealImpact ``valid`` and/or ``test`` clips: two
 held-out objects per material, 200 clips each. The teacher never saw these in gradient
-training, but the validation clips did select its checkpoint and temperature. On them it is
-noisy, and on ceramic it mostly predicts glass (see the audio audit).
+training. The default pool is ``test`` only (one object per material); keep ``valid`` for
+tuning. The current teacher's seed search used test accuracy (``audio/README.md``), so its
+accuracy on the test objects is optimistic; its errors there are mostly ceramic heard as glass.
 
 Differences from the simulator, by design:
 - one probe's recordings are drawn without replacement (distinct evidence), whereas the
@@ -24,11 +25,12 @@ import numpy as np
 from .predictor import MATERIALS
 
 HELD_OUT_SPLITS = ("valid", "test")
+DEFAULT_SPLITS = ("test",)
 ALL_SPLITS = ("train",) + HELD_OUT_SPLITS
 
 
 class HeldOutTeacher:
-    def __init__(self, splits=HELD_OUT_SPLITS, seed=0, allow_training_clips=False):
+    def __init__(self, splits=DEFAULT_SPLITS, seed=0, allow_training_clips=False):
         self.splits = tuple(splits)
         allowed = ALL_SPLITS if allow_training_clips else HELD_OUT_SPLITS
         if not self.splits or not set(self.splits) <= set(allowed):

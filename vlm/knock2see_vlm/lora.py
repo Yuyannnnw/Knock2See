@@ -17,6 +17,7 @@ import argparse
 import gc
 import hashlib
 import json
+from dataclasses import asdict
 from importlib.metadata import version
 from pathlib import Path
 
@@ -24,13 +25,14 @@ import numpy as np
 from PIL import Image
 
 from .features import CROP_BOX, FEATURE_DEFINITION, views
+from .metrics_log import JsonlLog
 from .predictor import MATERIALS, build_prompt
 
 LORA_TARGETS = r".*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|o_proj)"
 
 
 class LoraStudent:
-    def __init__(self, stream_images, test_images, *, model=None, processor=None,
+    def __init__(self, stream_images, test_images, *, val_images=None, model=None, processor=None,
                  model_id="Qwen/Qwen3-VL-2B-Instruct", device="cuda:0", local_files_only=False,
                  rank=8, alpha=16, dropout=0.05, lr=1e-4, head_lr=1e-3, weight_decay=0.01,
                  steps_per_update=30, batch_size=8, eval_batch_size=16, seed=0):
@@ -70,6 +72,7 @@ class LoraStudent:
         self.prefix = processor.apply_chat_template(messages, tokenize=False,
                                                     add_generation_prompt=True)
         self.stream_images, self.test_images = list(stream_images), list(test_images)
+        self.val_images = None if val_images is None else list(val_images)
         self.steps_per_update, self.batch_size = steps_per_update, batch_size
         self.eval_batch_size = eval_batch_size
         self.rng = np.random.default_rng([seed, 5])
@@ -111,9 +114,15 @@ class LoraStudent:
     def predict_test(self):
         return self._predict(self.test_images)
 
+    def predict_val(self):
+        if self.val_images is None:
+            raise ValueError("No val images were given")
+        return self._predict(self.val_images)
+
     def fit(self, indices, targets):
         torch = self.torch
         indices, targets = list(indices), np.asarray(targets, dtype=np.float32)
+        losses = []
         self.model.train()
         for _ in range(self.steps_per_update):
             pick = self.rng.choice(len(indices), size=min(self.batch_size, len(indices)),
@@ -125,8 +134,10 @@ class LoraStudent:
             loss.backward()
             self.optimizer.step()
             self.last_loss = float(loss.detach())
+            losses.append(self.last_loss)
         self.model.eval()
         self.updates += 1
+        return losses
 
     def state(self):
         return {**self.settings, "updates": self.updates, "last_loss": self.last_loss}
@@ -138,12 +149,34 @@ class LoraStudent:
                         directory / "head.pt")
 
 
-def load_split(dataset, cue_strength, view, split, limit=None):
-    """Images (chosen view) and labels for one cue strength and split, sorted by index."""
+def parse_mix(text):
+    """"glass=1400,ceramic=200,..." -> {material: count}; every material at most once."""
+    mix = {}
+    for part in text.split(","):
+        material, _, count = part.partition("=")
+        material = material.strip()
+        if material not in MATERIALS or material in mix or not count.strip().isdigit():
+            raise ValueError(f"Bad --stream-mix entry {part!r}: use material=count, e.g. glass=1400")
+        mix[material] = int(count)
+    return mix
+
+
+def load_split(dataset, cue_strength, view, split, limit=None, mix=None):
+    """Images (chosen view) and labels for one cue strength and split, sorted by index.
+    ``mix`` ({material: count}) keeps the first ``count`` cups (by index) of each listed
+    material and drops unlisted materials, e.g. for an imbalanced stream."""
     records = [json.loads(line) for line in (Path(dataset) / "manifest.jsonl").read_text().splitlines()]
     records = sorted((r for r in records
                       if abs(r["cue_strength"] - cue_strength) < 1e-9 and r["split"] == split),
                      key=lambda r: r["index"])
+    if mix is not None:
+        picked = []
+        for material, count in mix.items():
+            pool = [r for r in records if r["material"] == material]
+            if count > len(pool):
+                raise ValueError(f"{split}: asked for {count} {material} cups, the dataset has {len(pool)}")
+            picked += pool[:count]
+        records = sorted(picked, key=lambda r: r["index"])
     if limit is not None:
         # First N cups overall; materials interleave by index, so N divisible by 4 is balanced.
         if limit < 1:
@@ -175,32 +208,61 @@ def main():
     parser.add_argument("--local-files-only", action="store_true")
     parser.add_argument("--limit-stream", type=int, help="smoke test: first N stream cups")
     parser.add_argument("--limit-test", type=int, help="smoke test: first N test cups")
+    parser.add_argument("--limit-val", type=int, help="smoke test: first N val cups")
+    parser.add_argument("--stream-mix", help="stream cups per material, e.g. "
+                        "glass=1400,ceramic=200,metal=200,plastic=200 (first N by index; default: all)")
+    parser.add_argument("--metrics", type=Path, help="append live training events (JSONL) here; "
+                        "scripts/wandb_follow.py streams them to wandb")
+    parser.add_argument("--run-name", help="run name for --metrics (default: --out's file stem)")
     parser.add_argument("--save-dir", type=Path, help="save each seed's adapter and head here")
     parser.add_argument("--out", required=True)
     args = parser.parse_args()
+    mix = parse_mix(args.stream_mix) if args.stream_mix else None
     stream_images, stream_y = load_split(args.dataset, args.cue_strength, args.view, "stream",
-                                         args.limit_stream)
+                                         args.limit_stream, mix)
     test_images, test_y = load_split(args.dataset, args.cue_strength, args.view, "test",
                                      args.limit_test)
+    try:
+        val_images, val_y = load_split(args.dataset, args.cue_strength, args.view, "val",
+                                       args.limit_val)
+    except ValueError:  # dataset rendered without --val-per-material
+        val_images, val_y = None, None
     manifest = Path(args.dataset) / "manifest.jsonl"
     result = {"student": "lora", "dataset": str(args.dataset), "cue_strength": args.cue_strength,
               "view": args.view, "stream": len(stream_y), "test": len(test_y),
+              "val": 0 if val_y is None else len(val_y), "stream_mix": mix,
+              "stream_per_material": {m: int((stream_y == k).sum()) for k, m in enumerate(MATERIALS)},
               "manifest_sha256": hashlib.sha256(manifest.read_bytes()).hexdigest(),
               "teacher_splits": args.teacher_splits,
               "teacher_training_clips_allowed": args.allow_teacher_training_clips, "runs": []}
+    metrics = JsonlLog(args.metrics) if args.metrics else None
+    run_name = args.run_name or Path(args.out).stem
     for seed in args.seeds:
         config = config_from_args(args, seed, update_every=args.update_every,
                                   eval_every=args.eval_every)
+
+        def log_factory(phase, seed=seed, config=config):
+            if metrics is None:
+                return None
+            return metrics.run(f"{run_name}_s{seed}_{phase}", group=run_name, config={
+                **asdict(config), "phase": phase, "probe_arg": args.probe,
+                "dataset": str(args.dataset), "cue_strength": args.cue_strength,
+                "view": args.view, "stream": len(stream_y), "test": len(test_y),
+                "val": result["val"], "stream_mix": args.stream_mix,
+                "teacher_splits": args.teacher_splits, "model": args.model,
+                "rank": args.rank, "lr": args.lr, "head_lr": args.head_lr,
+                "steps_per_update": args.steps_per_update, "batch_size": args.batch_size})
         make_teacher = teacher_factory(args, seed)
         result["teacher_accuracy"] = make_teacher().accuracy()
         students = []
 
         def make_student():
-            # Release the previous student (e.g. the matched-random reference) before loading.
+            # Release the previous student (e.g. the matched reference) before loading.
             students.clear()
             gc.collect()
             students.append(LoraStudent(
-                stream_images, test_images, model_id=args.model, device=args.device,
+                stream_images, test_images, val_images=val_images, model_id=args.model,
+                device=args.device,
                 local_files_only=args.local_files_only, rank=args.rank, lr=args.lr,
                 head_lr=args.head_lr, steps_per_update=args.steps_per_update,
                 batch_size=args.batch_size, seed=seed))
@@ -208,7 +270,9 @@ def main():
             return students[-1]
 
         run = run_seed(make_student, make_teacher, stream_y, test_y, config,
-                       matched_random=args.probe == "matched_random")
+                       matched_random=args.probe == "matched_random",
+                       matched_errors=args.probe == "matched_errors", val_y=val_y,
+                       log_factory=log_factory)
         if args.save_dir:
             students[-1].save(args.save_dir / f"seed{seed}")
         result["runs"].append(run)
@@ -217,6 +281,8 @@ def main():
         gc.collect()
     with open(args.out, "w") as stream:
         json.dump(result, stream, indent=1, allow_nan=False)
+    if metrics is not None:
+        metrics.done()
 
 
 if __name__ == "__main__":

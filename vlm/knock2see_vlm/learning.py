@@ -6,7 +6,9 @@ The visual student is a softmax-regression head on frozen Qwen3-VL features
 1. predict p_v from the cup's image; uncertainty U = entropy(p_v) in nats;
 2. probe (KNOCK) if the policy says so: ``uncertainty`` (U >= tau, as in ``policy.py``),
    ``random`` (probability q), ``always`` or ``never``; or follow an explicit probe mask
-   (used for the matched-budget random control);
+   (used for the matched-budget random control); or, as an oracle upper bound for any probe
+   rule, spend a paired run's per-block budget on cups the student currently gets wrong
+   (``matched_errors``; ground truth picks the cups, the labels stay audio);
 3. a knock draws distinct held-out recordings of the cup's material (``teacher.py``);
    their mean teacher probabilities p_a become a training target when max(p_a) >= accept_conf;
 4. sort by argmax of p_v, or of the normalized product p_v * p_a after a knock (a heuristic,
@@ -113,7 +115,7 @@ class Config:
     seed: int = 0
 
     def __post_init__(self):
-        if self.probe not in PROBES or self.labels not in LABELS:
+        if self.probe not in PROBES + ("matched_errors",) or self.labels not in LABELS:
             raise ValueError("unknown probe or label source")
         if not 0 <= self.tau <= math.log(4) or not 0 <= self.knock_prob <= 1:
             raise ValueError("tau must be in [0, ln 4] and knock_prob in [0, 1]")
@@ -161,6 +163,12 @@ def matched_probe_mask(reference_knocked, block, rng):
     return mask
 
 
+def block_budgets(reference_knocked, block):
+    """Probe count of the reference run in every block of ``block`` episodes."""
+    reference = np.asarray(reference_knocked, dtype=bool)
+    return [int(reference[start:start + block].sum()) for start in range(0, len(reference), block)]
+
+
 class FeatureStudent:
     """The frozen-feature student: a ``Head`` refit from scratch on the whole buffer."""
 
@@ -190,7 +198,8 @@ def check_labels(*label_sets):
             raise ValueError("Expected nonempty 1-D integer class labels")
 
 
-def run_online(stream_X, stream_y, test_X, test_y, teacher, config, probe_mask=None):
+def run_online(stream_X, stream_y, test_X, test_y, teacher, config, probe_mask=None,
+               probe_budget=None):
     """Online loop with the frozen-feature student; see ``run_student``."""
     stream_X, stream_y = np.asarray(stream_X), np.asarray(stream_y)
     test_X, test_y = np.asarray(test_X), np.asarray(test_y)
@@ -202,36 +211,67 @@ def run_online(stream_X, stream_y, test_X, test_y, teacher, config, probe_mask=N
     if np.shape(stream_X)[1] != np.shape(test_X)[1]:
         raise ValueError("Stream and test feature dimensions differ")
     return run_student(FeatureStudent(stream_X, test_X, config.l2), stream_y, test_y,
-                       teacher, config, probe_mask)
+                       teacher, config, probe_mask, probe_budget)
 
 
-def run_student(student, stream_y, test_y, teacher, config, probe_mask=None):
+def run_student(student, stream_y, test_y, teacher, config, probe_mask=None, probe_budget=None,
+                val_y=None, log=None):
     """One pass over the stream in a seeded random order; returns curve, episodes, summary.
 
     ``student`` provides ``predict_stream(i)`` (4 probabilities for stream item i),
     ``predict_test()`` (n_test x 4), ``fit(stream_indices, targets)`` and ``state()``;
-    it must predict uniformly before its first fit.
+    it must predict uniformly before its first fit. ``probe_budget`` (with
+    ``config.probe == "matched_errors"``) gives the probe count of every ``eval_every`` block;
+    a cup is knocked while budget is left if its current vision prediction is wrong, or if the
+    block's remaining cups no longer exceed its remaining budget.
+    With ``val_y`` the student must also provide ``predict_val()``; every checkpoint then adds
+    ``val_*`` metrics (held-out cups for watching convergence; ``test_*`` stays the result).
+    ``log`` (optional callable) receives every fit (``fit`` may return its per-step losses)
+    and every checkpoint as a dict, e.g. a ``metrics_log.JsonlLog`` run for live wandb curves.
     """
     stream_y, test_y = np.asarray(stream_y), np.asarray(test_y)
     check_labels(stream_y, test_y)
+    if val_y is not None:
+        val_y = np.asarray(val_y)
+        check_labels(val_y)
     rng_order, rng_probe, rng_label = (np.random.default_rng([config.seed, k]) for k in range(3))
     order = rng_order.permutation(len(stream_y))
     if probe_mask is not None and len(probe_mask) != len(order):
         raise ValueError("probe_mask must have one entry per stream episode")
+    if (config.probe == "matched_errors") != (probe_budget is not None):
+        raise ValueError("probe_budget goes with probe='matched_errors' and only with it")
+    if probe_budget is not None:
+        if probe_mask is not None or len(probe_budget) != -(-len(order) // config.eval_every):
+            raise ValueError("probe_budget needs one count per eval block and no probe_mask")
+        budget_left = [int(b) for b in probe_budget]
     buffer_idx, buffer_T, buffer_ok = [], [], []
     episodes, curve, knocks, fitted = [], [], 0, 0
 
     def checkpoint(t):
-        curve.append({"episode": t, "knocks": knocks, "buffer": len(buffer_idx),
-                      "pseudo_label_accuracy": float(np.mean(buffer_ok)) if buffer_ok else None,
-                      **evaluate_probs(student.predict_test(), test_y, config.tau)})
+        previous = curve[-1] if curve else {"episode": 0, "knocks": 0}
+        point = {"episode": t, "knocks": knocks, "buffer": len(buffer_idx),
+                 "knocks_per_cup_block": ((knocks - previous["knocks"]) / (t - previous["episode"])
+                                          if t > previous["episode"] else None),
+                 "pseudo_label_accuracy": float(np.mean(buffer_ok)) if buffer_ok else None,
+                 **evaluate_probs(student.predict_test(), test_y, config.tau)}
+        if val_y is not None:
+            point.update({"val_" + k[len("test_"):]: v for k, v in
+                          evaluate_probs(student.predict_val(), val_y, config.tau).items()})
+        curve.append(point)
+        if log is not None:
+            log({"event": "eval", **point})
 
     checkpoint(0)
     for t, i in enumerate(order, 1):
         truth = int(stream_y[i])
         p_v = np.asarray(student.predict_stream(int(i)), dtype=np.float64)
         u = float(entropy(p_v))
-        if probe_mask is not None:
+        if probe_budget is not None:
+            b = (t - 1) // config.eval_every
+            cups_left = min((b + 1) * config.eval_every, len(order)) - t + 1
+            knock = budget_left[b] > 0 and (int(p_v.argmax()) != truth or cups_left <= budget_left[b])
+            budget_left[b] -= int(knock)
+        elif probe_mask is not None:
             knock = bool(probe_mask[t - 1])
         elif config.probe == "uncertainty":
             knock = u >= config.tau
@@ -271,8 +311,11 @@ def run_student(student, stream_y, test_y, teacher, config, probe_mask=None):
                          "audio_correct": None if p_a is None else int(p_a.argmax()) == truth,
                          "sort_correct": int(fused.argmax()) == truth})
         if (t % config.update_every == 0 or t == len(order)) and len(buffer_idx) > fitted:
-            student.fit(buffer_idx, buffer_T)
+            losses = student.fit(buffer_idx, buffer_T)
             fitted = len(buffer_idx)
+            if log is not None:
+                log({"event": "fit", "episode": t, "buffer": fitted,
+                     "losses": None if losses is None else [float(x) for x in losses]})
         if t % config.eval_every == 0 or t == len(order):
             checkpoint(t)
     window = min(100, len(episodes) // 2) or len(episodes)
@@ -287,49 +330,74 @@ def run_student(student, stream_y, test_y, teacher, config, probe_mask=None):
                "sort_accuracy": rate("sort_correct", episodes),
                "sort_accuracy_last": rate("sort_correct", episodes[-window:]),
                **{"final_" + k: v for k, v in curve[-1].items()
-                  if k.startswith("test_") or k == "pseudo_label_accuracy"}}
+                  if k.startswith(("test_", "val_")) or k == "pseudo_label_accuracy"}}
     return {"config": asdict(config), "summary": summary, "curve": curve, "episodes": episodes,
             "head_state": student.state()}
 
 
-def run_seed(make_student, make_teacher, stream_y, test_y, config, matched_random=False):
-    """Run one seed; with ``matched_random``, run uncertainty probing first, then a random
-    schedule with the same probe count per ``eval_every`` block, with a fresh student and
-    teacher. ``make_student()`` and ``make_teacher()`` build fresh instances."""
-    if matched_random:
+def run_seed(make_student, make_teacher, stream_y, test_y, config, matched_random=False,
+             matched_errors=False, val_y=None, log_factory=None):
+    """Run one seed. With ``matched_random`` or ``matched_errors``, run uncertainty probing
+    first, then a fresh student and teacher with the same probe count per ``eval_every``
+    block: at random positions (``matched_random``) or on the cups the new student currently
+    gets wrong (``matched_errors``, an oracle upper bound for any probe rule).
+    ``make_student()`` and ``make_teacher()`` build fresh instances. ``log_factory(phase)``
+    returns a ``log`` callable (or None) for each student run; ``phase`` names its probe rule."""
+    if matched_random and matched_errors:
+        raise ValueError("choose matched_random or matched_errors, not both")
+    if matched_random or matched_errors:
         config = Config(**{**asdict(config), "probe": "uncertainty"})
-    run = run_student(make_student(), stream_y, test_y, make_teacher(), config)
+    def logged(phase, **kwargs):
+        log = log_factory(phase) if log_factory else None
+        result = run_student(make_student(), stream_y, test_y, make_teacher(), val_y=val_y,
+                             log=log, **kwargs)
+        if log is not None:
+            log({"event": "end", "summary": result["summary"]})
+        return result
+
+    run = logged(config.probe, config=config)
+    reference = run
     if matched_random:
         mask = matched_probe_mask([e["knocked"] for e in run["episodes"]], config.eval_every,
                                   np.random.default_rng([config.seed, 4]))
-        reference = run
-        run = run_student(make_student(), stream_y, test_y, make_teacher(),
-                          Config(**{**asdict(config), "probe": "random"}), probe_mask=mask)
+        run = logged("matched_random", config=Config(**{**asdict(config), "probe": "random"}),
+                     probe_mask=mask)
         run["probe_schedule"] = {"kind": "matched_random", "block": config.eval_every,
                                  "mask": mask.tolist()}
+    if matched_errors:
+        budget = block_budgets([e["knocked"] for e in run["episodes"]], config.eval_every)
+        run = logged("matched_errors",
+                     config=Config(**{**asdict(config), "probe": "matched_errors"}),
+                     probe_budget=budget)
+        run["probe_schedule"] = {"kind": "matched_errors", "block": config.eval_every,
+                                 "budget": budget}
+    if run is not reference:
         run["matched_to"] = {k: reference[k] for k in ("config", "curve", "summary")}
     return run
 
 
 def add_online_arguments(parser):
     """Probe/target/schedule/teacher options shared by the feature and LoRA CLIs."""
-    parser.add_argument("--probe", choices=PROBES + ("matched_random",), default="uncertainty",
+    parser.add_argument("--probe", choices=PROBES + ("matched_random", "matched_errors"),
+                        default="uncertainty",
                         help="matched_random: random probes with a paired uncertainty run's "
-                             "probe count in every eval block")
+                             "probe count in every eval block; matched_errors: the same counts "
+                             "spent on cups the student currently gets wrong (oracle bound)")
     parser.add_argument("--tau", type=float, default=0.8)
     parser.add_argument("--knock-prob", type=float, default=0.5)
     parser.add_argument("--knocks-per-probe", type=int, default=1)
     parser.add_argument("--accept-conf", type=float, default=0.5)
     parser.add_argument("--labels", choices=LABELS, default="audio_hard")
     parser.add_argument("--target-temperature", type=float, default=1.0)
-    parser.add_argument("--teacher-splits", nargs="+", default=["valid", "test"])
+    parser.add_argument("--teacher-splits", nargs="+", default=["test"],
+                        help="RealImpact splits to draw knocks from (default: test objects only)")
     parser.add_argument("--allow-teacher-training-clips", action="store_true",
                         help="ablation only: let --teacher-splits include train")
     parser.add_argument("--seeds", type=int, nargs="+", default=list(range(10)))
 
 
 def config_from_args(args, seed, **overrides):
-    probe = "uncertainty" if args.probe == "matched_random" else args.probe
+    probe = "uncertainty" if args.probe in ("matched_random", "matched_errors") else args.probe
     return Config(**{"probe": probe, "tau": args.tau, "knock_prob": args.knock_prob,
                      "knocks_per_probe": args.knocks_per_probe, "accept_conf": args.accept_conf,
                      "labels": args.labels, "target_temperature": args.target_temperature,
@@ -439,7 +507,8 @@ def main():
             result["teacher_accuracy"] = make_teacher().accuracy()
             result["runs"].append(run_seed(
                 lambda: FeatureStudent(stream_X, test_X, config.l2), make_teacher,
-                stream_y, test_y, config, matched_random=args.probe == "matched_random"))
+                stream_y, test_y, config, matched_random=args.probe == "matched_random",
+                matched_errors=args.probe == "matched_errors"))
     with open(args.out, "w") as stream:
         json.dump(result, stream, indent=1, allow_nan=False)
     printable = {k: v for k, v in result.items() if k != "runs"}

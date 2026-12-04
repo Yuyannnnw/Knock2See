@@ -13,7 +13,7 @@ except ImportError:  # the learning head needs torch
     torch = None
 
 from knock2see_vlm.dataset import check_request, jobs, merge
-from knock2see_vlm.learning import (Config, Head, entropy, fuse, matched_probe_mask, oracle,
+from knock2see_vlm.learning import (Config, Head, block_budgets, entropy, fuse, matched_probe_mask, oracle,
                                     run_online)
 from knock2see_vlm.predictor import MATERIALS
 
@@ -161,6 +161,27 @@ class LearningTest(unittest.TestCase):
         with self.assertRaises(ValueError):  # too few examples per class for the folds
             oracle(self.Xs[[0, 60, 120, 180]], self.ys[[0, 60, 120, 180]], self.Xt, self.yt)
 
+    def test_matched_errors_spends_block_budgets_on_wrong_predictions(self):
+        reference = np.random.default_rng(0).random(95) < 0.3
+        budget = block_budgets(reference, 20)
+        teacher = FakeTeacher()
+        result = run_online(self.Xs[:95], self.ys[:95], self.Xt, self.yt, teacher,
+                            Config(probe="matched_errors", update_every=5), probe_budget=budget)
+        self.assertEqual(teacher.calls, int(reference.sum()))
+        for k, start in enumerate(range(0, 95, 20)):
+            block = result["episodes"][start:start + 20]
+            self.assertEqual(sum(e["knocked"] for e in block), budget[k])
+            left = budget[k]
+            for j, e in enumerate(block):
+                if e["knocked"] and e["vision_correct"]:
+                    self.assertLessEqual(len(block) - j, left)  # forced to use the budget
+                if not e["knocked"] and not e["vision_correct"]:
+                    self.assertEqual(left, 0)  # wrong cups are skipped only without budget
+                left -= int(e["knocked"])
+        with self.assertRaises(ValueError):
+            run_online(self.Xs[:95], self.ys[:95], self.Xt, self.yt, FakeTeacher(),
+                       Config(probe="matched_errors"))
+
     def test_matched_random_mask_preserves_block_budgets(self):
         rng = np.random.default_rng(0)
         reference = rng.random(95) < 0.3
@@ -208,6 +229,10 @@ class DatasetTest(unittest.TestCase):
             check_request([1.5], {"stream": 1, "test": 1})
         with self.assertRaises(ValueError):
             check_request([0.5], {"stream": 0, "test": 1})
+        with self.assertRaises(ValueError):
+            check_request([0.5], {"stream": 1, "test": 1, "val": -1})
+        val_jobs = [j for j in jobs([0.5], {"stream": 1, "test": 1, "val": 2}) if j[1] == "val"]
+        self.assertEqual(len(val_jobs), 8)
 
     def test_merge_rejects_incomplete_and_accepts_complete(self):
         per_material = {"stream": 1, "test": 1}
@@ -262,8 +287,8 @@ class HeldOutTeacherTest(unittest.TestCase):
         splits = {c["audio_id"]: c["split"] for pool in AudioFeedback().pools.values() for c in pool}
         for material in MATERIALS:
             ids, probs = teacher.pools[material]
-            self.assertEqual(len(ids), 400)
-            self.assertEqual({splits[i] for i in ids}, {"valid", "test"})
+            self.assertEqual(len(ids), 200)
+            self.assertEqual({splits[i] for i in ids}, {"test"})
             np.testing.assert_allclose(probs.sum(1), 1, atol=1e-5)
         used = set()
         for _ in range(20):

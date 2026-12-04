@@ -62,12 +62,16 @@ class QwenMaterialPredictor:
     Four sequential forwards bound peak memory. No free-text probability parsing.
     """
     def __init__(self, model_id="Qwen/Qwen3-VL-2B-Instruct", *, device="auto",
-                 temperature=1.0, local_files_only=False, camera="robot0_eye_in_hand"):
+                 temperature=1.0, local_files_only=False, camera="robot0_eye_in_hand",
+                 answer_prefix=None):
+        # answer_prefix (e.g. "Material:") starts the assistant turn; labels are then scored with
+        # a leading space, which makes every label a single token. None keeps bare labels.
         if not math.isfinite(temperature) or temperature <= 0:
             raise ValueError("temperature must be finite and positive")
         import torch
         from transformers import AutoProcessor, Qwen3VLForConditionalGeneration
         self.camera = camera
+        self.answer_prefix = answer_prefix
         self.temperature = temperature
         self.processor = AutoProcessor.from_pretrained(model_id, local_files_only=local_files_only)
         self.model = Qwen3VLForConditionalGeneration.from_pretrained(
@@ -93,12 +97,16 @@ class QwenMaterialPredictor:
             {"type": "image"}, {"type": "text", "text": build_prompt(audio_history, camera=self.camera)}]}]
         prefix = self.processor.apply_chat_template(
             messages, tokenize=False, add_generation_prompt=True)
+        answer_prefix = getattr(self, "answer_prefix", None)
+        if answer_prefix:
+            prefix += answer_prefix
         context = self.processor(text=[prefix], images=[image], return_tensors="pt")
         start = context["input_ids"].shape[1]
         scores = []
         with torch.inference_mode():
             for material in MATERIALS:
-                inputs = self.processor(text=[prefix + material + "<|im_end|>"],
+                answer = " " + material if answer_prefix else material
+                inputs = self.processor(text=[prefix + answer + "<|im_end|>"],
                                         images=[image], return_tensors="pt")
                 if not torch.equal(inputs["input_ids"][:, :start], context["input_ids"]):
                     raise ValueError("Tokenizer changed prompt boundary when appending answer")

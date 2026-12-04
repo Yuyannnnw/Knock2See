@@ -184,6 +184,11 @@ versions; `<out>.trajectories.jsonl` keeps every cup's scores, audio and clip id
 4 keeps materials balanced) runs a smoke test. `--view crop` scores the fixed crop that
 `features.py` and `lora.py` use instead of the full image (default `full`). `--allow-teacher-training-clips
 --teacher-splits train valid test` is the training-inclusive ablation, as in Stage 2.
+Knocks draw from the RealImpact test objects only by default (`--teacher-splits test`, one
+object per material: `78_CeramicCup`, `93_GreenGoblet`, `90_MetalLadle`, `100_Frisbee`), so the
+validation objects stay free for tuning; `--teacher-splits valid test` is the two-object pool used
+by the results before 2026-12-03. The current teacher's seed search used test accuracy
+(`../audio/README.md`), so its accuracy on these four objects is optimistic.
 
 ## Stage 2: learning vision from knocks
 
@@ -225,6 +230,8 @@ python -m knock2see_vlm.learning --features $D/features.npz --cue-strength 0.5 \
   --out h2.json                                         # H2: audio_hard, tau 0.8, 10 seeds
 python -m knock2see_vlm.learning --features $D/features.npz --cue-strength 0.5 \
   --probe matched_random --out h2_random.json           # same probe count per block
+python -m knock2see_vlm.learning --features $D/features.npz --cue-strength 0.5 \
+  --probe matched_errors --out h2_errors.json           # same counts on wrong cups (oracle bound)
 ```
 
 - Defaults: `audio_hard` targets, `tau=0.8`, one knock per probe, `accept_conf=0.5`,

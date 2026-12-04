@@ -248,13 +248,17 @@ def main():
     parser.add_argument("--max-knocks", type=int, default=3)
     parser.add_argument("--taus", type=float, nargs="*", default=[0.3, 0.5, 0.8, 1.0])
     parser.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
-    parser.add_argument("--teacher-splits", nargs="+", default=["valid", "test"])
+    parser.add_argument("--teacher-splits", nargs="+", default=["test"],
+                        help="RealImpact splits to draw knocks from (default: test objects only)")
     parser.add_argument("--allow-teacher-training-clips", action="store_true",
                         help="permit the train split (training-inclusive ablation only)")
     parser.add_argument("--model", default="Qwen/Qwen3-VL-2B-Instruct")
     parser.add_argument("--device", default="auto")
     parser.add_argument("--temperature", type=float, default=1.0)
     parser.add_argument("--local-files-only", action="store_true")
+    parser.add_argument("--answer-prefix", default="Material:",
+                        help='start the answer with this text and score " <label>", one token per label '
+                             '(default "Material:"; pass "" for bare labels, as before 2026-12-04)')
     parser.add_argument("--out", type=Path, required=True, help="result JSON; trajectories go next to it")
     args = parser.parse_args()
 
@@ -269,7 +273,8 @@ def main():
                              allow_training_clips=args.allow_teacher_training_clips)
     camera = records[0].get("camera")
     predictor = QwenMaterialPredictor(args.model, device=args.device, temperature=args.temperature,
-                                      local_files_only=args.local_files_only, camera=camera)
+                                      local_files_only=args.local_files_only, camera=camera,
+                                      answer_prefix=args.answer_prefix or None)
     manifest = Path(args.dataset) / "manifest.jsonl"
     args.out.parent.mkdir(parents=True, exist_ok=True)
     trajectories = args.out.with_suffix(".trajectories.jsonl")
@@ -294,6 +299,7 @@ def main():
                        "repo_commit": repo_commit(),
                        "manifest_sha256": hashlib.sha256(manifest.read_bytes()).hexdigest(),
                        "camera": camera, "size": records[0].get("size"),
+                       "answer_prefix": args.answer_prefix or None,
                        "prompt_vision_only": build_prompt(camera=camera),
                        "prompt_with_audio_example": build_prompt([dict.fromkeys(MATERIALS, 0.25)], camera=camera)}})
     with args.out.open("w") as stream:
