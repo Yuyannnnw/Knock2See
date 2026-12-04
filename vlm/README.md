@@ -283,4 +283,6 @@ CPU (it needs the cached processor files); it says nothing about model quality.
 
 Trained adapters of the 2026-11-21 runs (results in `results/lora_20261121/summary.md`) are on
 [Google Drive](https://drive.google.com/drive/folders/1Kl8dWJpJg0sFLS5QOHI_je2O-3eyVMMP?usp=drive_link), one folder per condition with a `README.txt` listing what each one is.
+Trained adapters of the 2026-12-04 runs (results in `results/lora_20261204/summary.md`) are on
+[Google Drive](https://drive.google.com/drive/folders/1NiuhWPYFUAVVpBXU_MozQlG1z2cLG03_?usp=drive_link), laid out the same way.
 

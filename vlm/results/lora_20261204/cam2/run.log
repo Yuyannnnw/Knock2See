@@ -1,0 +1,29 @@
+[00:38:53] START prep  (commit 40308c3; dirty files: 14; lora.py 95bd947663bc; learning.py 5de9bbab36ba; dataset.py 640ccf68cf32)
+package: /home/shenghaf/Knock2See/vlm/knock2see_vlm/__init__.py
+[00:38:53] dataset: 4 shards
+[00:51:11] STOPPED by hand: driver waited on the GPU sampler after the render (bug: bare wait); render complete
+[00:51:22] START prep  (commit 40308c3; dirty files: 14; lora.py 95bd947663bc; learning.py 5de9bbab36ba; dataset.py 640ccf68cf32)
+package: /home/shenghaf/Knock2See/vlm/knock2see_vlm/__init__.py
+code snapshot: code_prep_20261204_005122.diff (sha fe10125a0b3a) + untracked tgz
+dataset: {('stream', 'ceramic'): 500, ('stream', 'glass'): 500, ('stream', 'metal'): 500, ('stream', 'plastic'): 500, ('test', 'ceramic'): 50, ('test', 'glass'): 50, ('test', 'metal'): 50, ('test', 'plastic'): 50, ('val', 'ceramic'): 50, ('val', 'glass'): 50, ('val', 'metal'): 50, ('val', 'plastic'): 50}
+test images vs cups_s1_cam2, mean abs pixel difference: [0. 0. 0. 0. 0. 0. 0. 0.]
+[00:51:22] RUN smoke: --cue-strength 1.0 --view crop --local-files-only --accept-conf 0.25 --update-every 20 --eval-every 50 --limit-stream 40 --limit-test 40 --limit-val 40 --seeds 0 --probe uncertainty --tau 0.5 --labels audio_hard --eval-every 20
+{"seed": 0, "episodes": 40, "probes": 40, "knocks": 40, "pseudo_labels": 40, "window": 20, "knock_rate_first": 1.0, "knock_rate_last": 1.0, "sort_accuracy": 0.85, "sort_accuracy_last": 0.75, "final_pseudo_label_accuracy": 0.95, "final_test_accuracy": 0.7, "final_test_per_class_accuracy": {"ceramic": 1.0, "glass": 1.0, "metal": 0.6, "plastic": 0.2}, "final_test_confident_error": 0.075, "final_test_entropy": 0.4503970517790923, "final_test_would_knock": 0.425, "final_test_nll": 0.7691015463950321, "final_val_accuracy": 0.775, "final_val_per_class_accuracy": {"ceramic": 1.0, "glass": 0.9, "metal": 0.9, "plastic": 0.3}, "final_val_confident_error": 0.15, "final_val_entropy": 0.3918005809813764, "final_val_would_knock": 0.35, "final_val_nll": 0.7607045715444769}
+[00:51:55] smoke rc=0  33 s  GPU peak so far 9622 MiB
+  val 40 cups, test 40 cups; final val 0.775, test 0.7
+[00:51:55] PREP DONE
+[00:56:35] START train gt unc05 (commit 40308c3; dirty files: 14; lora.py 95bd947663bc; learning.py 5de9bbab36ba; dataset.py 640ccf68cf32)
+package: /home/shenghaf/Knock2See/vlm/knock2see_vlm/__init__.py
+code snapshot: code_train_20261204_005636.diff (sha fe10125a0b3a) + untracked tgz
+[00:56:36] RUN gt: --cue-strength 1.0 --view crop --local-files-only --accept-conf 0.25 --update-every 20 --eval-every 50 --seeds 0 --probe always --labels gt --save-dir /mnt/f/LocalFile/ShenghaoFu/Knock2See_runs/lora_cam2_20261204/adapters/gt
+/home/shenghaf/venvs/knock2see/lib/python3.11/site-packages/peft/utils/save_and_load.py:286: UserWarning: Could not find a config file in Qwen/Qwen3-VL-2B-Instruct - will assume that the vocabulary was not modified.
+  warnings.warn(
+{"seed": 0, "episodes": 2000, "probes": 2000, "knocks": 2000, "pseudo_labels": 2000, "window": 100, "knock_rate_first": 1.0, "knock_rate_last": 1.0, "sort_accuracy": 0.958, "sort_accuracy_last": 0.96, "final_pseudo_label_accuracy": 1.0, "final_test_accuracy": 0.93, "final_test_per_class_accuracy": {"ceramic": 1.0, "glass": 1.0, "metal": 0.92, "plastic": 0.8}, "final_test_confident_error": 0.025, "final_test_entropy": 0.06984469756846126, "final_test_would_knock": 0.0, "final_test_nll": 0.13391346654119982, "final_val_accuracy": 0.93, "final_val_per_class_accuracy": {"ceramic": 1.0, "glass": 1.0, "metal": 0.98, "plastic": 0.74}, "final_val_confident_error": 0.035, "final_val_entropy": 0.07127774069366116, "final_val_would_knock": 0.01, "final_val_nll": 0.21262639711741357}
+[01:13:15] gt rc=0  999 s  GPU peak so far 9823 MiB
+  val 200 cups, test 200 cups; final val 0.93, test 0.93
+[01:13:15] RUN unc05: --cue-strength 1.0 --view crop --local-files-only --accept-conf 0.25 --update-every 20 --eval-every 50 --seeds 0 --probe uncertainty --tau 0.5 --labels audio_hard --save-dir /mnt/f/LocalFile/ShenghaoFu/Knock2See_runs/lora_cam2_20261204/adapters/unc05
+/home/shenghaf/venvs/knock2see/lib/python3.11/site-packages/peft/utils/save_and_load.py:286: UserWarning: Could not find a config file in Qwen/Qwen3-VL-2B-Instruct - will assume that the vocabulary was not modified.
+  warnings.warn(
+{"seed": 0, "episodes": 2000, "probes": 188, "knocks": 188, "pseudo_labels": 188, "window": 100, "knock_rate_first": 0.73, "knock_rate_last": 0.05, "sort_accuracy": 0.9155, "sort_accuracy_last": 0.96, "final_pseudo_label_accuracy": 0.973404255319149, "final_test_accuracy": 0.93, "final_test_per_class_accuracy": {"ceramic": 0.98, "glass": 0.96, "metal": 0.94, "plastic": 0.84}, "final_test_confident_error": 0.04, "final_test_entropy": 0.04728005906571651, "final_test_would_knock": 0.045, "final_test_nll": 0.38146353137288996, "final_val_accuracy": 0.925, "final_val_per_class_accuracy": {"ceramic": 0.98, "glass": 1.0, "metal": 0.96, "plastic": 0.76}, "final_val_confident_error": 0.07, "final_val_entropy": 0.05895322998566131, "final_val_would_knock": 0.055, "final_val_nll": 0.4976882915599309}
+[01:26:32] unc05 rc=0  798 s  GPU peak so far 9823 MiB
+  val 200 cups, test 200 cups; final val 0.925, test 0.93
