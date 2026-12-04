@@ -1,0 +1,32 @@
+[23:31:44] START vision chain: waiting for the Stage 1 rerun
+[23:42:14] Stage 1 rerun finished: 
+[23:42:14] 4B download complete on F:; copying to /home/shenghaf/models/Qwen3-VL-4B-Instruct
+[23:43:04] 4B copied, sha256 ok (8.3G)
+[23:43:04] commit 40308c3; vision_eval.py sha 1d499b9bc63d; dirty 8
+[23:43:04] RUN 2B (Qwen/Qwen3-VL-2B-Instruct)
+content-free scores {'ceramic': 0.378, 'glass': 0.327, 'metal': 0.005, 'plastic': 0.29}
+cue 1.00 50/200  11 s
+cue 1.00 100/200  19 s
+cue 1.00 150/200  29 s
+cue 1.00 200/200  38 s
+cue 1.00: raw 0.220  content_free 0.225  batch 0.185  predicted (raw) {'ceramic': 8, 'glass': 192, 'metal': 0, 'plastic': 0}
+cue 0.00 50/200  9 s
+cue 0.00 100/200  20 s
+cue 0.00 150/200  29 s
+cue 0.00 200/200  38 s
+cue 0.00: raw 0.235  content_free 0.240  batch 0.275  predicted (raw) {'ceramic': 5, 'glass': 195, 'metal': 0, 'plastic': 0}
+[23:44:28] 2B rc=0  84 s  GPU peak so far 6147 MiB
+[23:44:28] RUN 4B (/home/shenghaf/models/Qwen3-VL-4B-Instruct)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.45s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.44s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.44s/it]
+content-free scores {'ceramic': 0.001, 'glass': 0.0, 'metal': 0.0, 'plastic': 0.999}
+cue 1.00 50/200  13 s
+cue 1.00 100/200  25 s
+cue 1.00 150/200  39 s
+cue 1.00 200/200  51 s
+cue 1.00: raw 0.275  content_free 0.290  batch 0.305  predicted (raw) {'ceramic': 1, 'glass': 14, 'metal': 18, 'plastic': 167}
+cue 0.00 50/200  12 s
+cue 0.00 100/200  24 s
+cue 0.00 150/200  38 s
+cue 0.00 200/200  52 s
+cue 0.00: raw 0.245  content_free 0.275  batch 0.250  predicted (raw) {'ceramic': 0, 'glass': 9, 'metal': 21, 'plastic': 170}
+[23:46:21] 4B rc=0  113 s  GPU peak so far 10767 MiB

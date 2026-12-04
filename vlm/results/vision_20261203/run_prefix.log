@@ -1,0 +1,26 @@
+[23:58:22] START answer-prefix test
+patched
+Ran 16 tests in 1.758s
+
+OK
+Qwen3-VL-2B-Instruct ceramic ['Ġceramic', '<|im_end|>']
+Qwen3-VL-2B-Instruct glass ['Ġglass', '<|im_end|>']
+Qwen3-VL-2B-Instruct metal ['Ġmetal', '<|im_end|>']
+Qwen3-VL-2B-Instruct plastic ['Ġplastic', '<|im_end|>']
+Qwen3-VL-4B-Instruct ceramic ['Ġceramic', '<|im_end|>']
+Qwen3-VL-4B-Instruct glass ['Ġglass', '<|im_end|>']
+Qwen3-VL-4B-Instruct metal ['Ġmetal', '<|im_end|>']
+Qwen3-VL-4B-Instruct plastic ['Ġplastic', '<|im_end|>']
+your 131072x1 screen size is bogus. expect trouble
+[23:58:29] RUN 2B_prefix
+content-free scores {'ceramic': 0.436, 'glass': 0.204, 'metal': 0.003, 'plastic': 0.357}
+cue 1.00: raw 0.200  content_free 0.240  batch 0.195  predicted (raw) {'ceramic': 10, 'glass': 171, 'metal': 0, 'plastic': 19}
+cue 0.00: raw 0.260  content_free 0.245  batch 0.270  predicted (raw) {'ceramic': 6, 'glass': 174, 'metal': 0, 'plastic': 20}
+[00:00:05] 2B_prefix rc=0
+[00:00:05] RUN 4B_prefix
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:04<00:04,  4.36s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:08<00:00,  4.02s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:08<00:00,  4.07s/it]
+content-free scores {'ceramic': 0.062, 'glass': 0.001, 'metal': 0.0, 'plastic': 0.937}
+cue 1.00: raw 0.270  content_free 0.310  batch 0.300  predicted (raw) {'ceramic': 3, 'glass': 4, 'metal': 8, 'plastic': 185}
+cue 0.00: raw 0.245  content_free 0.280  batch 0.270  predicted (raw) {'ceramic': 0, 'glass': 3, 'metal': 11, 'plastic': 186}
+[00:02:10] 4B_prefix rc=0
+[00:02:10] PREFIX DONE
