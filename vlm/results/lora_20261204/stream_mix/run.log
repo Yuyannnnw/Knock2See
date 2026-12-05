@@ -71,3 +71,22 @@ code snapshot: code_train_20261204_151713.diff (sha 96ba4d2e5b9e) + untracked tg
 [15:29:52] mixunc_s0 rc=0  759 s  GPU peak so far 10480 MiB
   stream {'ceramic': 200, 'glass': 1400, 'metal': 200, 'plastic': 200}, val 200, test 200
   uncertainty: knocks 100, final val 0.87, test 0.855
+[15:29:52] TRAIN DONE
+[15:59:56] START train balalways_s0 mixalways_s0 (commit 6ab6545; dirty files: 0)
+tar: Cowardly refusing to create an empty archive
+Try 'tar --help' or 'tar --usage' for more information.
+code snapshot: code_train_20261204_155956.diff (sha e3b0c44298fc) + untracked tgz + driver copy
+[15:59:56] RUN balalways_s0: --dataset /home/shenghaf/k2s_data/cups_s2_cam2_cs1.00 --cue-strength 1.0 --view crop --local-files-only --accept-conf 0.25 --update-every 20 --eval-every 50 --labels audio_hard --seeds 0 --probe always --save-dir /mnt/f/LocalFile/ShenghaoFu/Knock2See_runs/lora_mix_20261204/adapters/balalways_s0
+/home/shenghaf/venvs/knock2see/lib/python3.11/site-packages/peft/utils/save_and_load.py:286: UserWarning: Could not find a config file in Qwen/Qwen3-VL-2B-Instruct - will assume that the vocabulary was not modified.
+  warnings.warn(
+{"seed": 0, "episodes": 2000, "probes": 2000, "knocks": 2000, "pseudo_labels": 2000, "window": 100, "knock_rate_first": 1.0, "knock_rate_last": 1.0, "sort_accuracy": 0.9495, "sort_accuracy_last": 0.98, "final_pseudo_label_accuracy": 0.963, "final_test_accuracy": 0.9, "final_test_per_class_accuracy": {"ceramic": 0.88, "glass": 0.96, "metal": 0.94, "plastic": 0.82}, "final_test_confident_error": 0.05, "final_test_entropy": 0.15090179511075935, "final_test_would_knock": 0.02, "final_test_nll": 0.23678341054507165, "final_val_accuracy": 0.905, "final_val_per_class_accuracy": {"ceramic": 0.94, "glass": 0.94, "metal": 0.96, "plastic": 0.78}, "final_val_confident_error": 0.03, "final_val_entropy": 0.166815219901158, "final_val_would_knock": 0.02, "final_val_nll": 0.2110751174811646}
+[16:17:44] balalways_s0 rc=0  1068 s  GPU peak so far 10480 MiB
+  stream {'ceramic': 500, 'glass': 500, 'metal': 500, 'plastic': 500}, val 200, test 200
+  always: knocks 2000, final val 0.905, test 0.9
+[16:17:44] RUN mixalways_s0: --dataset /home/shenghaf/k2s_data/cups_s2_cam2_mixg_cs1.00 --cue-strength 1.0 --view crop --local-files-only --accept-conf 0.25 --update-every 20 --eval-every 50 --labels audio_hard --stream-mix glass=1400,ceramic=200,metal=200,plastic=200 --seeds 0 --probe always --save-dir /mnt/f/LocalFile/ShenghaoFu/Knock2See_runs/lora_mix_20261204/adapters/mixalways_s0
+/home/shenghaf/venvs/knock2see/lib/python3.11/site-packages/peft/utils/save_and_load.py:286: UserWarning: Could not find a config file in Qwen/Qwen3-VL-2B-Instruct - will assume that the vocabulary was not modified.
+  warnings.warn(
+{"seed": 0, "episodes": 2000, "probes": 2000, "knocks": 2000, "pseudo_labels": 2000, "window": 100, "knock_rate_first": 1.0, "knock_rate_last": 1.0, "sort_accuracy": 0.968, "sort_accuracy_last": 0.97, "final_pseudo_label_accuracy": 0.983, "final_test_accuracy": 0.945, "final_test_per_class_accuracy": {"ceramic": 0.98, "glass": 1.0, "metal": 0.9, "plastic": 0.9}, "final_test_confident_error": 0.025, "final_test_entropy": 0.15427689469064548, "final_test_would_knock": 0.005, "final_test_nll": 0.15402034225202688, "final_val_accuracy": 0.91, "final_val_per_class_accuracy": {"ceramic": 0.94, "glass": 1.0, "metal": 0.94, "plastic": 0.76}, "final_val_confident_error": 0.025, "final_val_entropy": 0.18211893383026015, "final_val_would_knock": 0.025, "final_val_nll": 0.20077077394612503}
+[16:34:23] mixalways_s0 rc=0  999 s  GPU peak so far 10480 MiB
+  stream {'ceramic': 200, 'glass': 1400, 'metal': 200, 'plastic': 200}, val 200, test 200
+  always: knocks 2000, final val 0.91, test 0.945
