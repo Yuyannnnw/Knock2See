@@ -236,7 +236,9 @@ python -m knock2see_vlm.learning --features $D/features.npz --cue-strength 0.5 \
 
 - Defaults: `audio_hard` targets, `tau=0.8`, one knock per probe, `accept_conf=0.5`,
   `l2=0.1`, refit every 10 episodes, evaluate every 20, seeds 0–9. Soft targets drive the
-  head toward the teacher's own confidence, so at low `tau` probing need not stop;
+  head toward the teacher's own confidence, so at low `tau` probing need not stop
+  (LoRA student, `tau` 0.5: soft targets knocked 100% of the cups at temperature 1.0 and 85%
+  at 0.5, against 9% with hard targets; `results/lora_20261204/summary.md`);
   `--target-temperature` < 1 sharpens them as a separate ablation.
 - H1 matrix: `--probe always` with `--labels gt`, `audio_hard`, `audio_soft` and
   `random`. Only a shared schedule gives every condition the same audio draws and accepted
@@ -284,5 +286,6 @@ CPU (it needs the cached processor files); it says nothing about model quality.
 Trained adapters of the 2026-11-21 runs (results in `results/lora_20261121/summary.md`) are on
 [Google Drive](https://drive.google.com/drive/folders/1Kl8dWJpJg0sFLS5QOHI_je2O-3eyVMMP?usp=drive_link), one folder per condition with a `README.txt` listing what each one is.
 Trained adapters of the 2026-12-04 runs (results in `results/lora_20261204/summary.md`) are on
-[Google Drive](https://drive.google.com/drive/folders/1NiuhWPYFUAVVpBXU_MozQlG1z2cLG03_?usp=drive_link), laid out the same way.
+[Google Drive](https://drive.google.com/drive/folders/1NiuhWPYFUAVVpBXU_MozQlG1z2cLG03_?usp=drive_link), laid out the same way
+(cue-0.5 folders start with `cue0.5_`; soft-label folders contain `audio-soft-T<temperature>`).
 

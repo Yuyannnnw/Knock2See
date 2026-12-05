@@ -90,3 +90,49 @@ code snapshot: code_train_20261204_155956.diff (sha e3b0c44298fc) + untracked tg
 [16:34:23] mixalways_s0 rc=0  999 s  GPU peak so far 10480 MiB
   stream {'ceramic': 200, 'glass': 1400, 'metal': 200, 'plastic': 200}, val 200, test 200
   always: knocks 2000, final val 0.91, test 0.945
+[16:34:23] TRAIN DONE
+[19:23:35] START train balsoft_s0 balsoft05_s0 (commit 6ab6545; dirty files: 0)
+tar: Cowardly refusing to create an empty archive
+Try 'tar --help' or 'tar --usage' for more information.
+code snapshot: code_train_20261204_192335.diff (sha e3b0c44298fc) + untracked tgz + driver copy
+[19:23:35] RUN balsoft_s0: --dataset /home/shenghaf/k2s_data/cups_s2_cam2_cs1.00 --cue-strength 1.0 --view crop --local-files-only --accept-conf 0.25 --update-every 20 --eval-every 50 --labels audio_hard --seeds 0 --probe always --labels audio_soft --target-temperature 1.0 --save-dir /mnt/f/LocalFile/ShenghaoFu/Knock2See_runs/lora_mix_20261204/adapters/balsoft_s0
+/home/shenghaf/venvs/knock2see/lib/python3.11/site-packages/peft/utils/save_and_load.py:286: UserWarning: Could not find a config file in Qwen/Qwen3-VL-2B-Instruct - will assume that the vocabulary was not modified.
+  warnings.warn(
+{"seed": 0, "episodes": 2000, "probes": 2000, "knocks": 2000, "pseudo_labels": 2000, "window": 100, "knock_rate_first": 1.0, "knock_rate_last": 1.0, "sort_accuracy": 0.984, "sort_accuracy_last": 0.99, "final_pseudo_label_accuracy": 0.963, "final_test_accuracy": 0.94, "final_test_per_class_accuracy": {"ceramic": 1.0, "glass": 1.0, "metal": 0.92, "plastic": 0.84}, "final_test_confident_error": 0.0, "final_test_entropy": 1.243284874704229, "final_test_would_knock": 1.0, "final_test_nll": 0.8369974073248571, "final_val_accuracy": 0.94, "final_val_per_class_accuracy": {"ceramic": 0.96, "glass": 1.0, "metal": 0.98, "plastic": 0.82}, "final_val_confident_error": 0.0, "final_val_entropy": 1.2401837107795624, "final_val_would_knock": 1.0, "final_val_nll": 0.8428764644478315}
+[19:40:41] balsoft_s0 rc=0  1026 s  GPU peak so far 10688 MiB
+  stream {'ceramic': 500, 'glass': 500, 'metal': 500, 'plastic': 500}, val 200, test 200
+  always: knocks 2000, final val 0.94, test 0.94
+  labels audio_soft, target temperature 1.0
+  test last 500 0.9455, val last 500 0.9335, per material {'ceramic': 0.96, 'glass': 1.0, 'metal': 0.92, 'plastic': 0.91}
+[19:40:41] RUN balsoft05_s0: --dataset /home/shenghaf/k2s_data/cups_s2_cam2_cs1.00 --cue-strength 1.0 --view crop --local-files-only --accept-conf 0.25 --update-every 20 --eval-every 50 --labels audio_hard --seeds 0 --probe always --labels audio_soft --target-temperature 0.5 --save-dir /mnt/f/LocalFile/ShenghaoFu/Knock2See_runs/lora_mix_20261204/adapters/balsoft05_s0
+/home/shenghaf/venvs/knock2see/lib/python3.11/site-packages/peft/utils/save_and_load.py:286: UserWarning: Could not find a config file in Qwen/Qwen3-VL-2B-Instruct - will assume that the vocabulary was not modified.
+  warnings.warn(
+{"seed": 0, "episodes": 2000, "probes": 2000, "knocks": 2000, "pseudo_labels": 2000, "window": 100, "knock_rate_first": 1.0, "knock_rate_last": 1.0, "sort_accuracy": 0.9715, "sort_accuracy_last": 0.98, "final_pseudo_label_accuracy": 0.963, "final_test_accuracy": 0.95, "final_test_per_class_accuracy": {"ceramic": 0.94, "glass": 1.0, "metal": 1.0, "plastic": 0.86}, "final_test_confident_error": 0.015, "final_test_entropy": 0.842505613151813, "final_test_would_knock": 0.535, "final_test_nll": 0.5025725328238033, "final_val_accuracy": 0.96, "final_val_per_class_accuracy": {"ceramic": 0.98, "glass": 1.0, "metal": 1.0, "plastic": 0.86}, "final_val_confident_error": 0.02, "final_val_entropy": 0.8472866474154074, "final_val_would_knock": 0.545, "final_val_nll": 0.5123338961888732}
+[19:57:34] balsoft05_s0 rc=0  1013 s  GPU peak so far 10688 MiB
+  stream {'ceramic': 500, 'glass': 500, 'metal': 500, 'plastic': 500}, val 200, test 200
+  always: knocks 2000, final val 0.96, test 0.95
+  labels audio_soft, target temperature 0.5
+  test last 500 0.9400, val last 500 0.9450, per material {'ceramic': 0.96, 'glass': 1.0, 'metal': 0.95, 'plastic': 0.85}
+[19:57:35] TRAIN DONE
+[19:57:58] START train balsoftunc_s0 balsoftunc05_s0 (commit 586d674; dirty files: 0)
+tar: Cowardly refusing to create an empty archive
+Try 'tar --help' or 'tar --usage' for more information.
+code snapshot: code_train_20261204_195758.diff (sha e3b0c44298fc) + untracked tgz + driver copy
+[19:57:58] RUN balsoftunc_s0: --dataset /home/shenghaf/k2s_data/cups_s2_cam2_cs1.00 --cue-strength 1.0 --view crop --local-files-only --accept-conf 0.25 --update-every 20 --eval-every 50 --labels audio_hard --seeds 0 --probe uncertainty --tau 0.5 --labels audio_soft --target-temperature 1.0 --save-dir /mnt/f/LocalFile/ShenghaoFu/Knock2See_runs/lora_mix_20261204/adapters/balsoftunc_s0
+/home/shenghaf/venvs/knock2see/lib/python3.11/site-packages/peft/utils/save_and_load.py:286: UserWarning: Could not find a config file in Qwen/Qwen3-VL-2B-Instruct - will assume that the vocabulary was not modified.
+  warnings.warn(
+{"seed": 0, "episodes": 2000, "probes": 2000, "knocks": 2000, "pseudo_labels": 2000, "window": 100, "knock_rate_first": 1.0, "knock_rate_last": 1.0, "sort_accuracy": 0.984, "sort_accuracy_last": 0.99, "final_pseudo_label_accuracy": 0.963, "final_test_accuracy": 0.94, "final_test_per_class_accuracy": {"ceramic": 1.0, "glass": 1.0, "metal": 0.92, "plastic": 0.84}, "final_test_confident_error": 0.0, "final_test_entropy": 1.243284874704229, "final_test_would_knock": 1.0, "final_test_nll": 0.8369974073248571, "final_val_accuracy": 0.94, "final_val_per_class_accuracy": {"ceramic": 0.96, "glass": 1.0, "metal": 0.98, "plastic": 0.82}, "final_val_confident_error": 0.0, "final_val_entropy": 1.2401837107795624, "final_val_would_knock": 1.0, "final_val_nll": 0.8428764644478315}
+[20:14:14] balsoftunc_s0 rc=0  976 s  GPU peak so far 10688 MiB
+  stream {'ceramic': 500, 'glass': 500, 'metal': 500, 'plastic': 500}, val 200, test 200
+  uncertainty: knocks 2000, final val 0.94, test 0.94
+  labels audio_soft, target temperature 1.0
+  test last 500 0.9455, val last 500 0.9335, per material {'ceramic': 0.96, 'glass': 1.0, 'metal': 0.92, 'plastic': 0.91}
+[20:14:14] RUN balsoftunc05_s0: --dataset /home/shenghaf/k2s_data/cups_s2_cam2_cs1.00 --cue-strength 1.0 --view crop --local-files-only --accept-conf 0.25 --update-every 20 --eval-every 50 --labels audio_hard --seeds 0 --probe uncertainty --tau 0.5 --labels audio_soft --target-temperature 0.5 --save-dir /mnt/f/LocalFile/ShenghaoFu/Knock2See_runs/lora_mix_20261204/adapters/balsoftunc05_s0
+/home/shenghaf/venvs/knock2see/lib/python3.11/site-packages/peft/utils/save_and_load.py:286: UserWarning: Could not find a config file in Qwen/Qwen3-VL-2B-Instruct - will assume that the vocabulary was not modified.
+  warnings.warn(
+{"seed": 0, "episodes": 2000, "probes": 1705, "knocks": 1705, "pseudo_labels": 1705, "window": 100, "knock_rate_first": 0.92, "knock_rate_last": 0.89, "sort_accuracy": 0.97, "sort_accuracy_last": 0.99, "final_pseudo_label_accuracy": 0.9560117302052786, "final_test_accuracy": 0.955, "final_test_per_class_accuracy": {"ceramic": 1.0, "glass": 1.0, "metal": 0.88, "plastic": 0.94}, "final_test_confident_error": 0.005, "final_test_entropy": 0.9158988665265074, "final_test_would_knock": 0.87, "final_test_nll": 0.4939172608899706, "final_val_accuracy": 0.945, "final_val_per_class_accuracy": {"ceramic": 0.96, "glass": 1.0, "metal": 0.92, "plastic": 0.9}, "final_val_confident_error": 0.005, "final_val_entropy": 0.9155921386847412, "final_val_would_knock": 0.89, "final_val_nll": 0.5242450433073548}
+[20:31:24] balsoftunc05_s0 rc=0  1030 s  GPU peak so far 11390 MiB
+  stream {'ceramic': 500, 'glass': 500, 'metal': 500, 'plastic': 500}, val 200, test 200
+  uncertainty: knocks 1705, final val 0.945, test 0.955
+  labels audio_soft, target temperature 0.5
+  test last 500 0.9480, val last 500 0.9430, per material {'ceramic': 0.98, 'glass': 1.0, 'metal': 0.92, 'plastic': 0.89}

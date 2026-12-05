@@ -1,0 +1,48 @@
+[18:05:09] START all matched gt always (commit 6ab6545; dirty files: 0)
+[18:05:09] dataset: 4 shards
+shard 0/4: rendered 600 cups
+shard 1/4: rendered 600 cups
+shard 2/4: rendered 600 cups
+shard 3/4: rendered 600 cups
+2400 records -> /home/shenghaf/k2s_data/cups_s2_cam2_cs0.50/manifest.jsonl
+dataset: {('stream', 'ceramic'): 500, ('stream', 'glass'): 500, ('stream', 'metal'): 500, ('stream', 'plastic'): 500, ('test', 'ceramic'): 50, ('test', 'glass'): 50, ('test', 'metal'): 50, ('test', 'plastic'): 50, ('val', 'ceramic'): 50, ('val', 'glass'): 50, ('val', 'metal'): 50, ('val', 'plastic'): 50}
+test images vs cups_s1_cam2 cue 0.5, mean abs pixel difference: [0. 0. 0. 0. 0. 0. 0. 0.]
+stream cups: material and nuisances match the cue-1.0 dataset (6 sampled)
+[18:15:45] RUN smoke: --dataset /home/shenghaf/k2s_data/cups_s2_cam2_cs0.50 --cue-strength 0.5 --view crop --local-files-only --accept-conf 0.25 --update-every 20 --eval-every 50 --limit-stream 40 --limit-test 40 --limit-val 40 --seeds 0 --probe matched_random --tau 0.5 --labels audio_hard --eval-every 20 --save-dir /mnt/f/LocalFile/ShenghaoFu/Knock2See_runs/lora_cue05_20261204/adapters/smoke
+/home/shenghaf/venvs/knock2see/lib/python3.11/site-packages/peft/utils/save_and_load.py:286: UserWarning: Could not find a config file in Qwen/Qwen3-VL-2B-Instruct - will assume that the vocabulary was not modified.
+  warnings.warn(
+{"seed": 0, "episodes": 40, "probes": 40, "knocks": 40, "pseudo_labels": 40, "window": 20, "knock_rate_first": 1.0, "knock_rate_last": 1.0, "sort_accuracy": 0.825, "sort_accuracy_last": 0.7, "final_pseudo_label_accuracy": 0.95, "final_test_accuracy": 0.475, "final_test_per_class_accuracy": {"ceramic": 0.5, "glass": 0.6, "metal": 0.7, "plastic": 0.1}, "final_test_confident_error": 0.1, "final_test_entropy": 0.9002109871301851, "final_test_would_knock": 0.925, "final_test_nll": 1.3051858042390052, "final_val_accuracy": 0.4, "final_val_per_class_accuracy": {"ceramic": 0.3, "glass": 0.3, "metal": 0.8, "plastic": 0.2}, "final_val_confident_error": 0.075, "final_val_entropy": 0.9042284916452624, "final_val_would_knock": 0.975, "final_val_nll": 1.3191769996323646}
+[18:16:37] smoke rc=0  52 s  GPU peak so far 10101 MiB
+  stream {'ceramic': 10, 'glass': 10, 'metal': 10, 'plastic': 10}, val 40, test 40, cue 0.5
+  uncertainty (reference): knocks 40, final test 0.475, final val 0.4, test last 500 nan, val last 500 nan, per material {}
+  random: knocks 40, final test 0.475, final val 0.4, test last 500 nan, val last 500 nan, per material {}
+  adapter saved: /mnt/f/LocalFile/ShenghaoFu/Knock2See_runs/lora_cue05_20261204/adapters/smoke/seed0 
+[18:16:37] PREP DONE
+[18:16:37] RUN matched: --dataset /home/shenghaf/k2s_data/cups_s2_cam2_cs0.50 --cue-strength 0.5 --view crop --local-files-only --accept-conf 0.25 --update-every 20 --eval-every 50 --seeds 0 --probe matched_random --tau 0.5 --labels audio_hard --save-dir /mnt/f/LocalFile/ShenghaoFu/Knock2See_runs/lora_cue05_20261204/adapters/matched
+/home/shenghaf/venvs/knock2see/lib/python3.11/site-packages/peft/utils/save_and_load.py:286: UserWarning: Could not find a config file in Qwen/Qwen3-VL-2B-Instruct - will assume that the vocabulary was not modified.
+  warnings.warn(
+{"seed": 0, "episodes": 2000, "probes": 352, "knocks": 352, "pseudo_labels": 352, "window": 100, "knock_rate_first": 0.88, "knock_rate_last": 0.06, "sort_accuracy": 0.783, "sort_accuracy_last": 0.79, "final_pseudo_label_accuracy": 0.9573863636363636, "final_test_accuracy": 0.815, "final_test_per_class_accuracy": {"ceramic": 0.88, "glass": 1.0, "metal": 0.76, "plastic": 0.62}, "final_test_confident_error": 0.12, "final_test_entropy": 0.14375880208435582, "final_test_would_knock": 0.135, "final_test_nll": 1.0570506232348362, "final_val_accuracy": 0.775, "final_val_per_class_accuracy": {"ceramic": 0.78, "glass": 1.0, "metal": 0.86, "plastic": 0.46}, "final_val_confident_error": 0.175, "final_val_entropy": 0.10579860189096044, "final_val_would_knock": 0.08, "final_val_nll": 1.291889864428895}
+[18:48:41] matched rc=0  1924 s  GPU peak so far 10452 MiB
+  stream {'ceramic': 500, 'glass': 500, 'metal': 500, 'plastic': 500}, val 200, test 200, cue 0.5
+  uncertainty (reference): knocks 352, final test 0.82, final val 0.84, test last 500 0.7905, val last 500 0.8050, per material {'ceramic': 0.84, 'glass': 1.0, 'metal': 0.79, 'plastic': 0.54}
+  random: knocks 352, final test 0.815, final val 0.775, test last 500 0.7710, val last 500 0.7715, per material {'ceramic': 0.86, 'glass': 1.0, 'metal': 0.64, 'plastic': 0.58}
+  adapter saved: /mnt/f/LocalFile/ShenghaoFu/Knock2See_runs/lora_cue05_20261204/adapters/matched/seed0 
+[18:48:42] ARM DONE matched
+[18:48:42] RUN gt: --dataset /home/shenghaf/k2s_data/cups_s2_cam2_cs0.50 --cue-strength 0.5 --view crop --local-files-only --accept-conf 0.25 --update-every 20 --eval-every 50 --seeds 0 --probe always --labels gt --save-dir /mnt/f/LocalFile/ShenghaoFu/Knock2See_runs/lora_cue05_20261204/adapters/gt
+/home/shenghaf/venvs/knock2see/lib/python3.11/site-packages/peft/utils/save_and_load.py:286: UserWarning: Could not find a config file in Qwen/Qwen3-VL-2B-Instruct - will assume that the vocabulary was not modified.
+  warnings.warn(
+{"seed": 0, "episodes": 2000, "probes": 2000, "knocks": 2000, "pseudo_labels": 2000, "window": 100, "knock_rate_first": 1.0, "knock_rate_last": 1.0, "sort_accuracy": 0.8755, "sort_accuracy_last": 0.88, "final_pseudo_label_accuracy": 1.0, "final_test_accuracy": 0.835, "final_test_per_class_accuracy": {"ceramic": 0.92, "glass": 1.0, "metal": 0.62, "plastic": 0.8}, "final_test_confident_error": 0.09, "final_test_entropy": 0.17572900056044266, "final_test_would_knock": 0.03, "final_test_nll": 0.635584316377753, "final_val_accuracy": 0.83, "final_val_per_class_accuracy": {"ceramic": 0.94, "glass": 1.0, "metal": 0.78, "plastic": 0.6}, "final_val_confident_error": 0.1, "final_val_entropy": 0.18432170222738178, "final_val_would_knock": 0.015, "final_val_nll": 0.5224934958341327}
+[19:05:46] gt rc=0  1024 s  GPU peak so far 10452 MiB
+  stream {'ceramic': 500, 'glass': 500, 'metal': 500, 'plastic': 500}, val 200, test 200, cue 0.5
+  always: knocks 2000, final test 0.835, final val 0.83, test last 500 0.8205, val last 500 0.8310, per material {'ceramic': 0.9, 'glass': 1.0, 'metal': 0.77, 'plastic': 0.61}
+  adapter saved: /mnt/f/LocalFile/ShenghaoFu/Knock2See_runs/lora_cue05_20261204/adapters/gt/seed0 
+[19:05:46] ARM DONE gt
+[19:05:46] RUN always: --dataset /home/shenghaf/k2s_data/cups_s2_cam2_cs0.50 --cue-strength 0.5 --view crop --local-files-only --accept-conf 0.25 --update-every 20 --eval-every 50 --seeds 0 --probe always --labels audio_hard --save-dir /mnt/f/LocalFile/ShenghaoFu/Knock2See_runs/lora_cue05_20261204/adapters/always
+/home/shenghaf/venvs/knock2see/lib/python3.11/site-packages/peft/utils/save_and_load.py:286: UserWarning: Could not find a config file in Qwen/Qwen3-VL-2B-Instruct - will assume that the vocabulary was not modified.
+  warnings.warn(
+{"seed": 0, "episodes": 2000, "probes": 2000, "knocks": 2000, "pseudo_labels": 2000, "window": 100, "knock_rate_first": 1.0, "knock_rate_last": 1.0, "sort_accuracy": 0.8645, "sort_accuracy_last": 0.87, "final_pseudo_label_accuracy": 0.963, "final_test_accuracy": 0.795, "final_test_per_class_accuracy": {"ceramic": 0.78, "glass": 0.94, "metal": 0.74, "plastic": 0.72}, "final_test_confident_error": 0.07, "final_test_entropy": 0.3446620277883992, "final_test_would_knock": 0.115, "final_test_nll": 0.6002352957121438, "final_val_accuracy": 0.775, "final_val_per_class_accuracy": {"ceramic": 0.74, "glass": 1.0, "metal": 0.74, "plastic": 0.62}, "final_val_confident_error": 0.11, "final_val_entropy": 0.3113708022561955, "final_val_would_knock": 0.075, "final_val_nll": 0.6558582379663582}
+[19:23:07] always rc=0  1041 s  GPU peak so far 10631 MiB
+  stream {'ceramic': 500, 'glass': 500, 'metal': 500, 'plastic': 500}, val 200, test 200, cue 0.5
+  always: knocks 2000, final test 0.795, final val 0.775, test last 500 0.7945, val last 500 0.8120, per material {'ceramic': 0.78, 'glass': 0.98, 'metal': 0.8, 'plastic': 0.61}
+  adapter saved: /mnt/f/LocalFile/ShenghaoFu/Knock2See_runs/lora_cue05_20261204/adapters/always/seed0 
+[19:23:07] ARM DONE always

@@ -1,6 +1,6 @@
 # LoRA student with the new wrist camera, 2026-12-04
 
-Online learning with `lora.py`: Qwen3-VL-2B, LoRA rank 8 on the language model's q/k/v/o plus a linear head; the vision encoder and Qwen's own weights stay frozen. Crop view, cue strength 1.0, new wrist camera (commit 40308c3). The stream is 2000 cups, each seen once in a seeded order. Test and val are 200 cups each (50 per material, dataset seeds 2000 and 3000) and always balanced; val is only watched during training.
+Online learning with `lora.py`: Qwen3-VL-2B, LoRA rank 8 on the language model's q/k/v/o plus a linear head; the vision encoder and Qwen's own weights stay frozen. Crop view, cue strength 1.0 (0.5 in its own section below), new wrist camera (commit 40308c3). The stream is 2000 cups, each seen once in a seeded order. Test and val are 200 cups each (50 per material, dataset seeds 2000 and 3000) and always balanced; val is only watched during training.
 
 On a knock, the student gets one clip from the teacher's test-object recordings (`--teacher-splits test`, one RealImpact object per material). The teacher's top choice becomes a hard pseudo-label. `--accept-conf 0.25` keeps every label; the code default stays 0.5. Every 20 cups the student takes 30 AdamW steps of batch 8, drawn from all labels so far. Val and test are evaluated every 50 cups, vision only.
 
@@ -69,6 +69,44 @@ Knocks per material over the whole stream, and how often the student's own visio
 - The uncertainty part of balanced seed 0 reproduces the earlier standalone run (`cam2/unc05.json`) exactly, at all 41 evaluation points.
 - There are two seeds per rule, and seeds differ by up to 6 points (balanced random: 0.8875 vs 0.8290). Read the direction of the results, not the exact sizes.
 
+## Soft audio labels (balanced stream, cue 1.0, seed 0)
+
+`--labels audio_soft` trains on the teacher's probability vector instead of its top choice. `--target-temperature 0.5` squares the probabilities and renormalises them, which makes them sharper. The always-knock runs use the same cups, order and clips as the hard-label and true-label runs; only the form of the label differs.
+
+The teacher's probabilities are flat. Its mean soft label (ceramic/glass/metal/plastic) is 0.35/0.29/0.17/0.19 on ceramic cups, 0.28/0.44/0.16/0.12 on glass, 0.19/0.14/0.58/0.09 on metal and 0.15/0.12/0.12/0.61 on plastic. On the 74 cups whose top choice is wrong, the top probability is 0.30 to 0.36 (10th to 90th percentile); on right ones it averages 0.50.
+
+| rule | labels | knocks | label accuracy | test (last 500) | val (last 500) | final test | ceramic | glass | metal | plastic |
+|---|---|---|---|---|---|---|---|---|---|---|
+| every cup | true | 2000 | 1.000 | **0.9415** | 0.9430 | 0.930 | 0.98 | 1.00 | 0.92 | 0.86 |
+| every cup | audio, hard | 2000 | 0.963 | **0.9160** | 0.9260 | 0.900 | 0.89 | 1.00 | 0.90 | 0.88 |
+| every cup | audio, soft T 1.0 | 2000 | 0.963 | **0.9455** | 0.9335 | 0.940 | 0.96 | 1.00 | 0.92 | 0.91 |
+| every cup | audio, soft T 0.5 | 2000 | 0.963 | **0.9400** | 0.9450 | 0.950 | 0.96 | 1.00 | 0.95 | 0.85 |
+| uncertainty (entropy >= 0.5) | audio, hard | 188 | 0.973 | **0.9190** | 0.9110 | 0.930 | 0.98 | 0.98 | 0.81 | 0.90 |
+| uncertainty (entropy >= 0.5) | audio, soft T 1.0 | 2000 | 0.963 | **0.9455** | 0.9335 | 0.940 | 0.96 | 1.00 | 0.92 | 0.91 |
+| uncertainty (entropy >= 0.5) | audio, soft T 0.5 | 1705 | 0.956 | **0.9480** | 0.9430 | 0.955 | 0.98 | 1.00 | 0.92 | 0.89 |
+
+Label accuracy is the share of knocked cups whose top teacher choice is right.
+
+- Soft labels remove the damage of the teacher's errors. With a knock on every cup, soft labels reach 0.9455 (T 1.0) and 0.9400 (T 0.5), against 0.9160 with hard labels and 0.9415 with true labels. Ceramic goes from 0.89 back to 0.96. A wrong hard label says "100% glass"; the soft label of the same cup is close to half ceramic, half glass, and averaged over the ceramic cups ceramic still comes first (0.35 against 0.29).
+- With the uncertainty rule, soft labels teach the student the teacher's flat probabilities, so its own entropy stays high and it keeps knocking. At T 1.0 its entropy never falls below 0.84 (mean about 1.23 in every quarter of the stream): it knocks all 2000 cups, and the run is identical to the always-knock soft run (same curve at all 41 points). At T 0.5 it knocks 1705 cups (85%) and reaches 0.9480. With hard labels the entropy of most cups is below 0.01 after the first 200 cups, and the rule knocks 188 cups (9%).
+- Soft labels give the best accuracy, hard labels with the uncertainty rule the fewest knocks. Getting both needs a knock rule that does not use the student's own entropy as is.
+
+## Cue strength 0.5 (balanced stream, seed 0)
+
+Dataset `cups_s2_cam2_cs0.50`: the same cups as the cue-1.0 set (same colours, sizes and per-cup noise), with every material's cue means pulled halfway toward the mean of the four materials (`simulation/cups/make_cups.py`). Its test images match `cups_s1_cam2` at cue 0.5 pixel for pixel. All other settings as at cue 1.0. Hard audio labels.
+
+| rule | knocks | label accuracy | test (last 500) | val (last 500) | final test | ceramic | glass | metal | plastic |
+|---|---|---|---|---|---|---|---|---|---|
+| true label on every cup | 2000 | 1.000 | **0.8205** | 0.8310 | 0.835 | 0.90 | 1.00 | 0.77 | 0.61 |
+| audio label on every cup | 2000 | 0.963 | **0.7945** | 0.8120 | 0.795 | 0.78 | 0.98 | 0.80 | 0.61 |
+| uncertainty (entropy >= 0.5) | 352 | 0.966 | **0.7905** | 0.8050 | 0.820 | 0.84 | 1.00 | 0.79 | 0.54 |
+| matched random | 352 | 0.957 | **0.7710** | 0.7715 | 0.815 | 0.86 | 1.00 | 0.64 | 0.58 |
+
+- The ceiling drops from 0.9415 to 0.8205. The materials are still separable from their true cue values (`meta.json`): a linear classifier on all six cues scores 0.990 at cue 0.5 (1.000 at cue 1.0). What changes is that no single group of cues is enough any more: surface cues alone (shininess, specular, alpha, brush) give 0.920 (0.995 at cue 1.0), thicknesses alone 0.805 (0.950). Plastic, which needs several cues together, falls the most (0.61 even with true labels).
+- The uncertainty rule knocks more when vision is harder: 352 cups (18%) against 188 at cue 1.0. It knocks 88% of the first 100 cups and 6% of the last 100.
+- Measured as the share of the learnable range, (accuracy − 0.25) / (ceiling − 0.25): uncertainty knocking reaches 95% (97% at cue 1.0), audio labels on every cup 95%, matched random 91%.
+- With audio labels on every cup, ceramic drops again (0.90 to 0.78), from the same teacher errors as at cue 1.0. With 352 knocks, the uncertainty rule matches knocking every cup (0.7905 against 0.7945), as at cue 1.0 (0.9190 against 0.9160).
+
 ## Compared with 2026-11-21 (`../lora_20261121`)
 
 | | 2026-11-21 | 2026-12-04 |
@@ -92,7 +130,9 @@ Knocks per material over the whole stream, and how often the student's own visio
 ## Files
 
 - `cam2/gt.json` and `cam2/unc05.json`: balanced stream, seed 0, true labels on every cup and the uncertainty rule alone, with per-cup logs. The run log is `cam2/run.log`.
-- `stream_mix/bal_s0.json`, `bal_s1.json`, `mix_s0.json` and `mix_s1.json`: `matched_random` runs. `stream_mix/mixgt_s0.json` is the imbalanced true-label run. `stream_mix/mixunc_s0.json` is the imbalanced uncertainty rerun of seed 0, with its per-cup log. `stream_mix/balalways_s0.json` and `mixalways_s0.json` are the audio-label-on-every-cup runs (balanced and imbalanced). `stream_mix/run.log` also covers the glass render and the pixel check.
+- `stream_mix/bal_s0.json`, `bal_s1.json`, `mix_s0.json` and `mix_s1.json`: `matched_random` runs. `stream_mix/mixgt_s0.json` is the imbalanced true-label run. `stream_mix/mixunc_s0.json` is the imbalanced uncertainty rerun of seed 0, with its per-cup log. `stream_mix/balalways_s0.json` and `mixalways_s0.json` are the audio-label-on-every-cup runs (balanced and imbalanced). `stream_mix/run.log` also covers the glass render, the pixel check and the soft-label runs.
+- `soft/balsoft_s0.json` and `balsoft05_s0.json`: soft labels on every cup (T 1.0 and 0.5). `soft/balsoftunc_s0.json` and `balsoftunc05_s0.json`: uncertainty rule with soft labels (T 1.0 and 0.5).
+- `cue05/gt.json` (true labels on every cup), `cue05/always.json` (audio labels on every cup), `cue05/matched.json` (`matched_random`; the uncertainty run is its `matched_to`) and `cue05/run.log` (dataset render, checks and runs).
 - Each result file holds the configuration, the summary, the learning curve (test and val every 50 cups, per material) and the per-cup log of the saved student.
 - The adapters (about 13 MB each) are not in the repo but on [Google Drive](https://drive.google.com/drive/folders/1NiuhWPYFUAVVpBXU_MozQlG1z2cLG03_?usp=drive_link): one folder per condition with a `README.txt`. The saved student is the one after cup 2000, so it matches the "final test" column.
 - Not in the repo: the live metrics (`*.metrics.jsonl`, training loss per step). They are also in wandb, project `knock2see`.
@@ -104,6 +144,6 @@ Code: commit 8d49392 on top of 40308c3. It adds:
 - `lora.py --stream-mix` and `dataset.py --only-material`;
 - knocks from the test objects only by default (`--teacher-splits test`).
 
-The two audio-label-on-every-cup runs used commit 6ab6545, which has the same training code.
+The audio-label-on-every-cup, soft-label and cue-0.5 runs used commits 6ab6545 and 586d674, which have the same training code.
 
 Hardware: RTX 5070 Ti, peak GPU memory 10.5 GB. A `matched_random` run took about 25 min and a true-label run about 16 min.
