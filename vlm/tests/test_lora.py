@@ -101,6 +101,51 @@ class LoraStudentTest(unittest.TestCase):
         from knock2see_vlm.lora import LoraStudent
         with self.assertRaises(ValueError):
             LoraStudent([], [], model=None, steps_per_update=0)
+        with self.assertRaises(ValueError):
+            LoraStudent([], [], model=None, heads=0)
+
+    def test_ensemble_heads_start_uniform_then_differ_and_average(self):
+        stream = images(8, 21)
+        targets = np.eye(4)[[0, 1, 2, 3, 0, 1, 2, 3]]
+        student = self.student(stream, images(3, 22), heads=3)
+        np.testing.assert_allclose(student.predict_test(), 0.25)
+        np.testing.assert_allclose(student.predict_stream_members(0), 0.25)
+        self.assertEqual(student.predict_stream_members(0).shape, (3, 4))
+        for _ in range(3):
+            student.fit(range(8), targets)
+        members = student.predict_stream_members(5)
+        self.assertEqual(members.shape, (3, 4))
+        np.testing.assert_allclose(members.sum(1), 1, atol=1e-6)
+        np.testing.assert_allclose(student.predict_stream(5), members.mean(0), atol=1e-12)
+        self.assertGreater(np.abs(members - members[0]).max(), 1e-3)        # heads differ
+        masks = np.stack([student.bootstrap[i] for i in range(8)])
+        self.assertTrue(set(np.unique(masks)) <= {0.0, 1.0})
+        self.assertTrue(masks.any(1).all())                                  # every cup trains a head
+        self.assertEqual(student.state()["heads"], 3)
+        predicted = np.stack([student.predict_stream(i) for i in range(8)])
+        self.assertGreater((predicted * targets).sum(1).mean(), 0.3)          # above the uniform 0.25
+
+    def test_single_head_keeps_its_layout(self):
+        student = self.student(images(4, 23), images(2, 24))
+        self.assertEqual(tuple(student.head.weight.shape)[0], 4)
+        self.assertEqual(float(student.head.weight.abs().sum()), 0.0)        # zero start, as before
+        self.assertNotIn("heads", student.state())
+        self.assertEqual(student.predict_stream_members(0).shape, (1, 4))
+
+    def test_disagreement_rule_runs_in_the_online_loop(self):
+        stream, labels = images(8, 25), np.array([0, 1, 2, 3, 0, 1, 2, 3])
+        student = self.student(stream, images(4, 26), heads=3)
+        teacher = FakeTeacher()
+        result = run_student(student, labels, np.array([0, 1, 2, 3]), teacher,
+                             Config(uncertainty="disagreement", update_every=4, eval_every=4))
+        first = result["episodes"][:4]
+        self.assertTrue(all(e["knocked"] and e["heads_disagree"] for e in first))  # uniform = no answer
+        self.assertEqual(teacher.calls, sum(e["knocked"] for e in result["episodes"]))
+        with tempfile.TemporaryDirectory() as directory:
+            student.save(directory)
+            head = torch.load(Path(directory) / "head.pt")
+            self.assertEqual(tuple(head["head"]["weight"].shape)[0], 12)
+            self.assertEqual(head["settings"]["heads"], 3)
 
     def test_runs_in_the_online_loop_and_saves(self):
         stream, labels = images(8, 5), np.array([0, 1, 2, 3, 0, 1, 2, 3])

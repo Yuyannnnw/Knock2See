@@ -255,6 +255,31 @@ python -m knock2see_vlm.learning --features $D/features.npz --cue-strength 0.5 \
   spawn point). `features.npz` records model, versions, prompt and manifest hash.
 - Seeds vary stream order and audio draws, not the generated cups; cue strengths of the
   same cup are paired. Classification correctness is not physical sorting success.
+- H3 (decomposition), simplified without multi-object scenes in the simulator: a scene is
+  `--scene-size` (default 4) consecutive stream cups. `--scene grouped` regroups the stream so
+  each scene holds cups of one material, with every material's scenes spread evenly over the
+  stream (so early updates still see every material), and tells the robot so: after an accepted
+  knock, the scene's later uncertain cups reuse that label instead of knocking (`reused`,
+  `trained` and `label_correct` in the episode log; the reused labels also train the student
+  unless `--no-train-on-reused`). `--no-scene-reuse` keeps the grouped order without reuse, to
+  measure the effect of the order alone. `--freeze` never fits the student, so vision stays
+  uniform. The 2x2 is `--freeze` or not, times `--scene none` or `grouped`; knocks saved by
+  grouping with frozen vision are reasoning alone, those saved by learning with `--scene none`
+  are learning alone. Report accuracy next to knocks. Grouped scenes do not combine with
+  `matched_random`, `matched_errors` or `matched_material`.
+- Uncertainty rule (`--uncertainty`, used with `--probe uncertainty` and the matched probes):
+  `entropy` (default) knocks when the entropy of the student's probabilities is at least `tau`;
+  for a LoRA ensemble (`--heads` > 1, below) that is the entropy of the heads' mean.
+  `disagreement` knocks when the heads' top materials differ (untrained, uniform heads count as
+  disagreeing; `tau` is not used to decide) and needs `--heads` >= 2; the episode log then adds
+  `heads_disagree`.
+- Material-matched control (`--probe matched_material`): runs the uncertainty reference, then
+  `matched_random` (kept in the result as `block_random`), then a third fresh student whose random
+  knocks match the reference's count per material in every eval block, drawn at random from that
+  block's cups of that material (`learning.matched_material_mask`). It separates "which materials
+  get knocked" from "which cup of a material gets knocked". It reads the true labels, so it is an
+  analysis control, not a deployable policy. Every matched result keeps the reference's per-cup
+  `episodes` under `matched_to`, so its knocks per material can be counted afterwards.
 
 ### LoRA student
 
@@ -277,11 +302,32 @@ HF_HOME=/path/on/lab/storage/hf_cache python -m knock2see_vlm.lora --dataset $D 
 Defaults: attempt an update every 20 episodes and at stream end, only when the accepted
 buffer has grown; each update warm-starts AdamW for 30 mini-batches of up to 8 examples
 (LoRA lr 1e-4, head lr 1e-3, weight decay 0.01 on adapters and head). Each student reloads
-the base model. `--save-dir` writes `seed<N>/adapter/` and `seed<N>/head.pt` (for matched
-random, only the random-schedule student); use a separate directory per condition. These
+the base model. `--save-dir` writes `seed<N>/adapter/` and `seed<N>/head.pt` (the student after
+the last stream cup; for matched random, only the random-schedule student) and, when a val split
+exists, `seed<N>/best_val_<phase>/` (`adapter/`, `head.pt`, `best_val.json`): the student at the
+first best val accuracy of each phase (`always`, `uncertainty`, `matched_random`, ...), so the
+uncertainty student of a matched run is kept too. The folder is written whole and then swapped in,
+and a run clears its own `best_val_<phase>` folders when it starts. The summary reports the same
+point as `best_val_episode`, `best_val_knocks` and `best_val_test_accuracy`. Use a separate
+directory per condition. These
 are inference artifacts, not resumable checkpoints, and no physics adapter loads them yet.
 The installed `qwen` extra includes `peft`. `tests/test_lora.py` exercises the wiring on a tiny random Qwen3-VL on
 CPU (it needs the cached processor files); it says nothing about model quality.
+
+Other LoRA options:
+
+- `--stream-mix glass=1400,ceramic=200,metal=200,plastic=200` builds an imbalanced stream: it
+  keeps the first N stream cups (by index) of each listed material and drops unlisted ones.
+  Test and val stay as rendered (balanced). `--limit-stream/--limit-test/--limit-val` take the
+  first cups for smoke tests.
+- `--heads N` (default 1) turns the head into an ensemble of N linear heads on the shared
+  adapters. Each head starts from its own random weights and each accepted cup trains a fixed
+  random half of the heads (bootstrap, at least one); the adapters learn from all of them.
+  Predictions are the heads' mean probability; `--uncertainty disagreement` reads the heads
+  one by one. `--heads 1` is the single zero-initialized head, unchanged. Saved heads record
+  `heads` in `head.pt`'s settings.
+- With `--probe matched_material` the best-val folders are `best_val_uncertainty`,
+  `best_val_matched_random` and `best_val_matched_material`.
 
 Trained adapters of the 2026-11-21 runs (results in `results/lora_20261121/summary.md`) are on
 [Google Drive](https://drive.google.com/drive/folders/1Kl8dWJpJg0sFLS5QOHI_je2O-3eyVMMP?usp=drive_link), one folder per condition with a `README.txt` listing what each one is.
